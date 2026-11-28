@@ -30,6 +30,8 @@ with $M < s+t \le 2n+2$) are used as stated there.
 | **Corollary L.** For every $n < 2^{157}$ (about $1.8 \cdot 10^{47}$): $v_n \le 1.93n$ implies lonely. With $1.95n$ the same holds except that $n = 94$ and $n = 124$ are not covered | computed for $n \le 28560$, proved for $28560 \le n < 2^{157}$ |
 | A range $\alpha n$ with $\alpha > 1.47$ valid for **every** $n$ | **not achieved**: the explicit argument here stops somewhere near $n \approx e^{300}$ (§7); the block table was computed only to $2^{157}$ |
 
+*Follow-up (draft, 2026-11-28):* [general-n-all.md](general-n-all.md) reaches a range valid for every $n$ by a much simpler route: pairing $s \leftrightarrow P - s$ with one prime $P$ near $2n$ (Lemma P), plus an explicit prime-gap theorem, gives $v_n \le 1.93n$, and $v_n \le 1.9435n$, for every $n$ (proved outside a finite list of $n \le 679$, which rest on the computations here).
+
 So the answer to "can Theorem 1 be made significantly stronger?" is: yes in a
 huge but bounded range ($1.93n$, and $2n - n^{0.6}$, for every $n$ below
 $1.8 \cdot 10^{47}$), not yet for all $n$.

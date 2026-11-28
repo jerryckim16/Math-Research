@@ -1,0 +1,27 @@
+alpha = 193/100, sieve range n <= 5000000
+Theorem P fails at 57 values of n <= L; largest: 679
+  covered by DW        18 values: [4, 7, 10, 12, 13, 16, 17, 19, 22, 24, 25, 27, 28, 32, 38, 43, 46, 47]
+  covered by DW195      3 values: [58, 59, 60]
+  covered by LemmaC    36 values: [61, 62, 67, 71, 72, 73, 77, 80, 85, 93, 94, 102, 103, 104, 108, '...', 452, 676, 677, 678, 679]
+  NOT covered: []
+tail n > L (Dusart / Schoenfeld inequalities): True
+RESULT alpha=193/100: ALL n COVERED
+
+alpha = 3887/2000, sieve range n <= 5000000
+Theorem P fails at 78 values of n <= L; largest: 679
+  covered by DW        20 values: [4, 7, 10, 12, 13, 16, 17, 19, 22, 24, 25, 27, 28, 31, 32, 34, 38, 43, 46, 47]
+  covered by DW195      3 values: [58, 59, 60]
+  covered by LemmaC    55 values: [61, 62, 67, 71, 72, 73, 77, 80, 85, 88, 92, 93, 94, 101, 102, '...', 675, 676, 677, 678, 679]
+  NOT covered: []
+tail n > L (Dusart / Schoenfeld inequalities): True
+RESULT alpha=3887/2000: ALL n COVERED
+
+alpha = 39/20, sieve range n <= 5000000
+Theorem P fails at 95 values of n <= L; largest: 679
+  covered by DW        22 values: [4, 7, 10, 12, 13, 16, 17, 19, 22, 24, 25, 27, 28, 31, 32, 34, 37, 38, 40, 43, 46, 47]
+  covered by DW195      3 values: [58, 59, 60]
+  covered by LemmaC    68 values: [61, 62, 67, 71, 72, 73, 77, 80, 85, 88, 92, 93, 101, 102, 103, '...', 675, 676, 677, 678, 679]
+  NOT covered: [94, 124]
+tail n > L (Dusart / Schoenfeld inequalities): True
+RESULT alpha=39/20: NOT ALL n
+

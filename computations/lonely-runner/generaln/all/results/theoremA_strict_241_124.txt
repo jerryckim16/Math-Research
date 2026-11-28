@@ -1,0 +1,8 @@
+alpha = 241/124 (v_n < alpha n), sieve range n <= 5000000
+Theorem P fails at 79 values of n <= L; largest: 679
+  covered by DW        20 values: [4, 7, 10, 12, 13, 16, 17, 19, 22, 24, 25, 27, 28, 31, 32, 34, 38, 43, 46, 47]
+  covered by DW195      3 values: [58, 59, 60]
+  covered by LemmaC    56 values: [61, 62, 67, 71, 72, 73, 77, 80, 85, 88, 92, 93, 94, 101, 102, '...', 675, 676, 677, 678, 679]
+  NOT covered: []
+tail n > L (Dusart / Schoenfeld inequalities): True
+RESULT alpha=241/124: ALL n COVERED
