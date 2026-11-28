@@ -108,8 +108,9 @@ def test_lemma_m_slices_vs_xcasc(bins, k, p, l):
     if p == 251:
         recs = [json.loads(x) for x in gzip.open(os.path.join(HERE, "results", "p251_ge9_level6.jsonl.gz"), "rt")]
         bases = [tuple(r["base"]) for r in rng.sample(recs, 15)]
-        bases += [tuple(sorted(rng.sample(range(1, 126), 17))) for _ in range(400)]
-        bases = [b for b in bases if slices.covers(b, k, p)][:40]
+        sampled = [json.loads(x) for x in gzip.open(os.path.join(LR, "midp17", "results", "ad2_p251.jsonl.gz"), "rt")]
+        bases += [tuple(r["base"]) for r in rng.sample(sampled, 25)]   # ladder samples (midprimes17.md section 3)
+        assert all(slices.covers(b, k, p) for b in bases)
     else:
         bases = rng.sample(covering_bases(k, p), 60)
     inp = "\n".join(" ".join(map(str, b)) for b in bases) + "\n"
@@ -144,3 +145,31 @@ def test_tau_cover_bases_have_retained_2lift(bins):
     inp = "\n".join(" ".join(map(str, b)) for b in bases) + "\n"
     o = subprocess.run([bins["xcasc"], "17", "251", "2"], input=inp, capture_output=True, text=True, check=True).stdout
     assert all(json.loads(x)["trace"][0][1] > 0 for x in o.splitlines())
+
+
+@pytest.mark.parametrize("k,p", [(7, 37), (7, 43), (8, 47)])
+def test_tmax_cover_enumeration(bins, tmp_path, k, p):
+    """TMAX=s at level 1 lists every orbit of covers by s classes (s = the covering number)."""
+    import itertools
+    h = (p - 1) // 2
+    s0 = next(s for s in range(1, h + 1)
+              if any(slices.covers(c, k, p) for c in itertools.combinations(range(1, h + 1), s)))
+    brute = set(canon(c, p) for c in itertools.combinations(range(1, h + 1), s0) if slices.covers(c, k, p))
+    env = dict(os.environ, TMAX=str(s0))
+    out = subprocess.run([bins["jc"], str(k), str(p), "1", "F"], capture_output=True, text=True, check=True, env=env).stdout
+    f = tmp_path / "c.txt"
+    f.write_text(out)
+    got = set(canon(c, p) for r, c in read_leaves(str(f)))
+    assert got == brute and len(brute) > 0
+
+
+def test_p251_cover15_orbits_and_tier1_record():
+    """The 897 orbits of 15-covers at 251 (gate251.md lists 897 covers of size 15), and the tier-1 record."""
+    covs = [tuple(map(int, l.split())) for l in open(os.path.join(HERE, "results", "p251_cover15_orbits.txt"))]
+    assert len(covs) == 897 == len(set(covs))
+    rng = random.Random(11)
+    for c in rng.sample(covs, 40):
+        assert len(c) == 15 and slices.covers(c, 17, 251) and canon(c, 251) == c
+    rec = json.loads(open(os.path.join(HERE, "results", "p251_tier1.txt")).readline())
+    assert rec["equal"] and rec["cover15_orbits_processed"] == 897
+    assert rec["tier1_orbits_found"] == rec["tier1_orbits_production_all"] == 59439

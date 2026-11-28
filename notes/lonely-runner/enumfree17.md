@@ -24,14 +24,17 @@ obtained:
   *every* level of a chosen set matter;
 - a computed fact about $p=251$: **every base of $I(17,251,1)$ other than the
   tight orbit closes at level 2, 3 or 6**, i.e. the tight orbit is the only base
-  with a retained 6-lift;
+  with a retained 6-lift (computed from the production run of `gate251.md`,
+  re-checked by two programs);
 - a split of the remaining set into a part that can be computed without level
   one (bases containing a cover of size $\tau_{17}(p)=15$, "tier 1") and a
   small rest (732 orbits at 251, "tier 2") for which no level-one-free method
-  was found;
+  was found. At 251, tier 1 (59,439 orbits) was recomputed from the 15-covers
+  alone in about 1.6 CPU-h and matches the production run exactly;
 - the main computational idea, a direct search for the bases with retained
-  lifts, **fails**: it is $10^{3}$–$10^{7}$ times larger than level one, for a
-  reason that is explained (§6.1).
+  lifts, **fails**: its tree is about 600 ($L=2$) to $2.4\cdot10^{6}$ ($L=6$)
+  times larger than level one with the same code, for a reason that is
+  explained (§6.1).
 
 ## Summary
 
@@ -42,7 +45,7 @@ obtained:
 | 3 | `jointcov.c`: an exact search for $\mathcal F_L$ and $\mathcal F_{\{2,3\}}$ that never enumerates level one. Equal to brute force at 9 small $(k,p,L)$; two negative controls caught | **proved** (completeness argument) and **computed** (tests) |
 | 4 | At $p=251$: the 60,760 distinct bases of the production level $\ge9$ file are exactly $\mathcal F_{\{2,3\}}(251)$ (60,171 unit orbits); re-run to level 6, **all but the tight orbit close at 6**. So $\mathcal F_6(251)=\{(1,\dots,17)\}$ | **computed** (two programs; rests on the production's level-one completeness) |
 | 5 | Of the 60,760, 60,021 (98.8%) contain a cover by 15 classes (tier 1); 739 (732 orbits, the tight orbit among them) do not (tier 2) | **computed** |
-| 6 | Proposition T: when $\tau_{17}(p)\le15$, every base containing a cover of size $\le15$ has a retained 2-lift. So at a $\tau=15$ prime tier 1 is decided by level 3 alone, and tier 1 can be computed from the 15-covers, without level one | **proved**; the 251 run in §5 is **computed** |
+| 6 | Proposition T: when $\tau_{17}(p)\le15$, every base containing a cover of size $\le15$ has a retained 2-lift. So at a $\tau=15$ prime tier 1 is decided by level 3 alone, and tier 1 can be computed from the 15-covers, without level one | **proved**; at 251 (§5.1) the 897 cover orbits, expanded to 7,063,875 bases and tested at level 3, give 59,439 orbits, **equal to the tier-1 part of the production file**: **computed**, about 1.6 CPU-h, no level one; none of them has a retained 6-lift |
 | 7 | The direct search costs $1.3\cdot10^{15}$ ($L=2$) to $5.2\cdot10^{18}$ ($L=6$) nodes at 251, against $2.2\cdot10^{12}$ for level one with the same code (Knuth estimates). Explained by the scale invariance of the covering density | failed route; the estimates are **heuristic** (Knuth sampling) |
 | 8 | Tier 2 by a near-cover search, and by a counting contradiction: neither beats level one | failed routes |
 
@@ -277,7 +280,34 @@ containing class 1). Expanding each by two classes and testing level 3 with
 
 ### 5.1 The tier-1 run
 
-TIER1_PLACEHOLDER
+Steps (`tier1.py`; computed):
+
+1. **The 15-covers.** `TMAX=15 jointcov 17 251 1 F` lists every set of at most
+   15 classes that contains class 1 and covers $[1,h]$: $4.21\cdot10^{9}$
+   nodes (the Knuth estimate was $3.9\cdot10^{9}$), 38 min on one core,
+   13,455 covers, all of size 15. They form **897 unit orbits**, each met
+   exactly 15 times (once per class of the cover, as the stabilisers are
+   trivial). This agrees with the 897 covers of size 15 of the production run
+   (`gate251.md` §0), found there by a different program (`covergen.c`, orderly
+   rule). Completeness rests on the argument of §4 and on
+   `test_tmax_cover_enumeration`.
+2. **Expansion.** Each orbit representative $C$ gives the bases $C+\{x,y\}$,
+   $1\le x\le y\le125$: $897\cdot7{,}875=7{,}063{,}875$ bases (with
+   repeats). Up to units, every base that contains a 15-cover is one of them.
+3. **Level 3.** Each is tested with `lift1 17 251 3` (Lemma M).
+   It took 2,590 s on one core (0.37 ms per base).
+   **59,439 orbits have a retained 3-lift. This set equals, orbit for orbit,
+   the set of orbits of the production level $\ge9$ file that contain a
+   15-cover** (`results/p251_tier1.txt`: none missing on either side).
+4. **Level 6.** The 59,439 orbit representatives found in step 3 were tested
+   with `lift1 17 251 6`: **none has a retained 6-lift** (8 min on two
+   cores). So every tier-1 base closes at level 3 or 6 (never at 2, by
+   Proposition T), by a computation that never touches level one.
+
+So tier 1 of the gate 251 is recomputed **without enumerating level one**, at
+about 1.6 CPU-h in all (38, 43 and 16 CPU-min for the three steps),
+against 63 CPU-h for the production run. What
+the production run adds is tier 2.
 
 ## 6. Failed routes (kept)
 
@@ -306,8 +336,10 @@ needed $1.05\cdot10^{11}$ nodes at 251). At 251, about 4 µs per node at $L=6$.
 - Every element has $L$ times as many candidate items: for $s$ a unit mod $L$,
   about $14L$ items (at most one residue per class; 78–83 at $L=6$, $p=251$)
   instead of 13.
-- So the tree grows roughly like $L^{\text{depth}}$, while the number of
-  solutions falls. Far fewer solutions do not make a smaller tree.
+- So the branching grows by about a factor $L$ at every node while the cuts
+  do not get stronger. The measured growth over level one is a factor of
+  about 600 ($L=2$) to $2.4\cdot10^{6}$ ($L=6$) at 251. Far fewer solutions do
+  not make a smaller tree.
 
 ### 6.2 Tier 2 by a near-cover search
 
@@ -358,8 +390,19 @@ made of defect families, i.e. tier 2.
   $\tau_{17}\le15$ is known).
 - At 251, after tier 1, what is left is tier 2: **732 orbits out of about
   $6.2\cdot10^{8}$**. A method that finds tier 2 without level one would close
-  the gate at the cost of the 15-cover search plus tier 1, i.e. a few CPU-hours
-  instead of 63.
+  the gate at the cost of the 15-cover search plus tier 1 (§5.1), instead of 63
+  CPU-h.
+- The 15-cover search is cheap at the other $\tau=15$ primes too. Knuth
+  estimates for `TMAX=15 jointcov 17 p 1 F` (3,000 probes per root branch;
+  heuristic), against the level-one cost model of `midprimes17.md` §3.2:
+
+  | $p$ | 251 | 263 | 269 | 277 |
+  | --- | --- | --- | --- | --- |
+  | 15-cover search, nodes | $3.9\cdot10^{9}$ | $1.2\cdot10^{10}$ | $5.9\cdot10^{9}$ | $2.9\cdot10^{10}$ |
+  | level one, CPU-h (model) | 78 | 270 | 150 | 510 |
+
+  At the speed of the 251 run (0.54 µs per node, §5.1) this is 0.6–4.3
+  CPU-h, before any orderly-rule saving.
 
 ## 8. Next steps
 
@@ -386,7 +429,7 @@ Files in `computations/lonely-runner/enumfree/`:
 | `slices.py` | the same in Python (used in the tests) |
 | `tier1.py` | tier 1 at 251 from the 15-covers (§5.1) |
 | `test_enumfree.py` | the tests, with the negative controls |
-| `results/` | `p251_ge9_level6.jsonl.gz` (the level-6 re-run of §5), `p251_cover15_orbits.txt`, `p251_tier1.txt` |
+| `results/` | `p251_ge9_level6.jsonl.gz` (the level-6 re-run of §5), `p251_cover15_orbits.txt` (the 897 orbits), `p251_tier1_orbits.txt.gz` (the 59,439 tier-1 orbits of §5.1), `p251_tier1.txt` (the comparison record) |
 
 Commands, from `computations/lonely-runner/enumfree/` (at most 2 processes):
 
@@ -398,6 +441,8 @@ cc -O3 -march=native -o xcasc ../midp17/xcasc.c
 ./lift1 17 251 6 < ge9.txt
 KNUTH=2000 ./jointcov 17 251 6 F        # the estimates of section 6.1
 TMAX=15 ./jointcov 17 251 1 F > cov15.txt
-python3 tier1.py cov15.txt
+LIFT1=./lift1 python3 tier1.py run cov15.txt t1 2
+python3 tier1.py compare t1
+./lift1 17 251 6 < t1.found
 python3 -m pytest -q test_enumfree.py
 ```

@@ -1,0 +1,1 @@
+{"cover15_orbits_processed": 897, "expanded_bases": 7063875, "lift1_wall_s": 2590, "tier1_orbits_found": 59439, "tier1_orbits_production_restricted": 59439, "tier1_orbits_production_all": 59439, "equal": true, "found_minus_prod": 0, "prod_minus_found": 0}
