@@ -2,7 +2,7 @@
 
 *Best read on the [progress site](https://jerryckim16.github.io/Math-Research/notes/lonely-runner/enumfree17.html), where all the math is typeset. GitHub's own preview does not render the math in long files.*
 
-> **Draft, work in progress.** This page is written by a research agent and has not yet been reviewed by the coordinator. Treat its claims as unreviewed until this notice is removed.
+> **Partly reviewed by the coordinator (2026-11-28).** The proofs of Lemma M, Corollaries M2 and M3, Lemma J and Proposition T were checked step by step by reading, and the 27 tests were re-run (all pass). The $p = 251$ results of §5 are *computed* with our own tested code; they rest on the production run's level-one completeness, and tier 1 also on the completeness argument of §4. **No gate is closed by this note**: tier 2 (732 orbits at 251) still needs level one.
 
 Track notes of the enumeration-free-gates agent (2026-11-28). The aim was a
 theorem of the form "if $p$ has a checkable property, every level-one base
