@@ -2,7 +2,7 @@
 
 *Best read on the [progress site](https://jerryckim16.github.io/Math-Research/notes/lonely-runner/general-n-all.html), where all the math is typeset. GitHub's own preview does not render the math in long files.*
 
-> **Draft, work in progress.** Not yet reviewed by the coordinator. The proofs of Lemma P, Lemma P⁺ and Theorem P are complete and short (§2); Theorem A combines them with one published explicit prime-gap theorem (§3) and with earlier *computed* small-$n$ results (§4). Labels follow the README: *proved* (complete written proof here), *computed* (exact integer arithmetic, our own tested code, not formally verified), *heuristic*.
+> **Reviewed by the coordinator (2026-11-28).** The proofs of Lemma P, Lemma P⁺ and Theorem P were re-derived step by step. The forced interval from Lemma A is disjoint from the $\lfloor M/2\rfloor$ pairs $\{s, P-s\}$ because $P - s \ge n+2$. In Lemma P⁺, $u = P - M$ is forced by Lemma B with the coprime non-speed pair $(u, P)$, whose sum $2P - M$ lies in $(M, 2n+2]$. An independent sieve reproduces the exception lists: 57, 78 and 79 values, largest $679$. All 12 tests pass. The small-$n$ exceptions rest on the earlier *computed* results, and the large-$n$ tail on Dusart's published theorem.
 
 Track notes (general-$n$ "all $n$" agent, 2026-11-28). Continues
 [general-n.md](general-n.md) (Theorem 1: $v_n \le 1.47n$ for every $n$) and
