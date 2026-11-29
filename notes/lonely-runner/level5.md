@@ -2,7 +2,7 @@
 
 *Best read on the [progress site](https://jerryckim16.github.io/Math-Research/notes/lonely-runner/level5.html), where all the math is typeset. GitHub's own preview does not render the math in long files.*
 
-> **Draft, work in progress.** Not reviewed. **No theorem that characterises $\mathcal F_5(p)$ without level one was found, and no gate is closed by this note.** What is here: four short proved statements (§2, §3), exact censuses at 10 and 12 runners (§4), a full computation at $p = 251$, an exact search around the tight orbit at every prime from 251 to 1021, and samples (§5), a conjecture (§6), and the failed routes (§7). One computed fact contradicts the lead as it was stated: $\mathcal F_5(263)$ is not the tight orbit alone.
+> **Partly reviewed by the coordinator (2026-11-29).** The 42 tests were re-run and all pass, including the negative controls. The statements and labels were read; the proofs of Lemma Q, Lemma D, Proposition A and Theorem H were **not** re-derived line by line yet. **No gate is closed by this note.** Conjecture N is unproved.
 
 Track notes of the level-5 agent (2026-11-29). They continue `enumfree17.md`
 (Lemma M, Lemma J) and `enumfree17b.md` (Corollary $\mathrm M_q$, the level-5
