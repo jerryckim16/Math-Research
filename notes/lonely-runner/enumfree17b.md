@@ -2,7 +2,7 @@
 
 *Best read on the [progress site](https://jerryckim16.github.io/Math-Research/notes/lonely-runner/enumfree17b.html), where all the math is typeset. GitHub's own preview does not render the math in long files.*
 
-> **Draft, work in progress.** This page is written by a research agent and has not yet been reviewed by the coordinator. Treat its claims as unreviewed until this notice is removed.
+> **Partly reviewed by the coordinator (2026-11-29).** Lemma Z and Corollary $\mathrm M_q$ were read: they restate Corollary M2 and Lemma S at $d = q$, where $c(1) = \lceil 2q/18\rceil = 1$ for $q \le 7$. The 35 tests were re-run and all pass. The cost comparisons are **heuristic** Knuth estimates. The level-5 observations at $251$ are computed on samples and on tier 2 only; for tier 1 they are heuristic. This note is mainly a record of **failed routes**: no defect search found is cheaper than level one by a factor of 10.
 
 Continuation of `enumfree17.md` (Lemma M, Corollaries M2 and M3, Lemma J,
 Proposition T; notation as there). Code: `computations/lonely-runner/enumfree/`
