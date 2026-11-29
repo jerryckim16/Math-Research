@@ -1,0 +1,95 @@
+{
+ "st437": {
+  "run": "N=437, JF_DUAL=0, seeds 11 and 12, prefix depth 8 (runs stopped early; printed bases lost)",
+  "samples": 589,
+  "sub_nodes_total": 506942399,
+  "bases_found": 74,
+  "canonical_found": 1,
+  "samples_with_a_base": 35,
+  "est_nodes": [
+   217400000000000.0,
+   10200000000000.0
+  ],
+  "est_bases_with_class_1": [
+   27670000.0,
+   6730000.0
+  ],
+  "est_orbits": [
+   296300.0,
+   296000.0
+  ]
+ },
+ "st433": {
+  "run": "N=433, JF_DUAL=0, seed 11, prefix depth 8, 420 s",
+  "samples": 449,
+  "sub_nodes_total": 814711522,
+  "bases_found": 627,
+  "canonical_found": 36,
+  "samples_with_a_base": 66,
+  "est_nodes": [
+   900500000000000.0,
+   60400000000000.0
+  ],
+  "est_bases_with_class_1": [
+   423600000.0,
+   220000000.0
+  ],
+  "est_orbits": [
+   36240000.0,
+   21700000.0
+  ]
+ },
+ "st439": {
+  "run": "N=439, JF_DUAL=0, seed 11, prefix depth 8, 420 s",
+  "samples": 618,
+  "sub_nodes_total": 805308303,
+  "bases_found": 227,
+  "canonical_found": 6,
+  "samples_with_a_base": 41,
+  "est_nodes": [
+   626300000000000.0,
+   38400000000000.0
+  ],
+  "est_bases_with_class_1": [
+   137200000.0,
+   40500000.0
+  ],
+  "est_orbits": [
+   7021000.0,
+   5230000.0
+  ]
+ },
+ "st437c": {
+  "run": "N=437, JF_DUAL=1, JF_ALL=1, seed 21, prefix depth 8, 2500 samples",
+  "samples": 2500,
+  "sub_nodes_total": 764093871,
+  "bases_found": 1231,
+  "canonical_found": 87,
+  "samples_with_a_base": 215,
+  "est_nodes": [
+   76940000000000.0,
+   1930000000000.0
+  ],
+  "est_bases_with_class_1": [
+   106100000.0,
+   14800000.0
+  ],
+  "est_orbits": [
+   8300000.0,
+   2740000.0
+  ]
+ },
+ "cascade_on_st437c": {
+  "bases": 1231,
+  "chain": "2,3,3",
+  "empty_at": {
+   "2": 1231
+  },
+  "lvl1_witness": 0,
+  "max_retained": 0,
+  "distinct_classes": {
+   "17": 1231
+  },
+  "seconds": 0.005
+ }
+}
