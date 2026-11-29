@@ -28,6 +28,8 @@ all $v \in V$. Integers not in $V$ are *non-speeds*.
 | $\alpha = 1.95$ for every $n$ | **not reached**: $n = 94$ and $n = 124$ stay open, exactly as in general-n-explicit.md |
 | The Bohman–Peng zooming step made explicit | **not attempted**: Theorem P makes it unnecessary for every linear range $\alpha < 2$ (§6) |
 
+*Follow-up (draft, 2026-11-28):* [general-n-window.md](general-n-window.md) closes $n = 94$ and $n = 124$ with fractional hitting certificates (Lemma F), so $v_n \le 1.95n$, and in fact $v_n \le 1.98n$, is lonely for every $n$ (proved outside a finite list of $n$, computed on it), and extends the dense window $[1, 2n]$ to every $n \le 128$ (computed).
+
 So the goal of this track, an explicit $\alpha > 1.47$ valid for every $n$, is met
 with $\alpha = 1.93$ and in fact with $\alpha = 1.9435$. The argument for large $n$ is
 much simpler than the Hall-type route of general-n-explicit.md: one prime close to
