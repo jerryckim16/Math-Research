@@ -2,7 +2,7 @@
 
 *Best read on the [progress site](https://jerryckim16.github.io/Math-Research/notes/lonely-runner/general-n-window.html), where all the math is typeset. GitHub's own preview does not render the math in long files.*
 
-> **Draft, work in progress.** Not yet reviewed by the coordinator. Lemma F and Lemma F′ (§1) are proved and short. Everything that uses them for a particular $(n, M)$ is *computed*: a finite certificate found with an LP solver and re-checked exactly by our own independent checker. Labels follow the README: *proved* (complete written proof here), *computed* (exact integer arithmetic, our own tested code, not formally verified), *heuristic*.
+> **Reviewed by the coordinator (2026-11-29).** The proofs of Lemma F and Lemma F′ were checked step by step. The 13 tests were re-run and all pass, including the exact re-check of every stored certificate by the independent checker `check_frac.py`. The certificates were *found* with an LP solver, but each one is verified in exact arithmetic. Small-$n$ cases are *computed*.
 
 Track notes (general-$n$ "window" agent, 2026-11-28). Continues
 [general-n-all.md](general-n-all.md) (Theorem P, Theorem A: $v_n \le 1.9435\,n$ for every $n$),
