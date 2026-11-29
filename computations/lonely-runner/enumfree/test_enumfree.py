@@ -173,3 +173,79 @@ def test_p251_cover15_orbits_and_tier1_record():
     rec = json.loads(open(os.path.join(HERE, "results", "p251_tier1.txt")).readline())
     assert rec["equal"] and rec["cover15_orbits_processed"] == 897
     assert rec["tier1_orbits_found"] == rec["tier1_orbits_production_all"] == 59439
+
+
+# ---------------------------------------------------------------------------
+# enumfree17b.md: near-covers (defcov.c)
+
+def _defcov_check(exe, k, p, S, D, pairs):
+    import itertools
+    h = (p - 1) // 2
+    N = {v: frozenset(a for a in range(1, h + 1) if (k + 1) * min(a * v % p, p - a * v % p) < p) for v in range(1, h + 1)}
+    Hs = {v: frozenset(a for a in range(1, h + 1) if (k + 1) * abs((2 * a * v) % (2 * p) - p) < p) for v in range(1, h + 1)}
+    Ds = [(N[x] & Hs[y]) | (N[y] & Hs[x]) for x in range(1, h + 1) for y in range(x + 1, h + 1)]
+    full = frozenset(range(1, h + 1))
+
+    def U(Z):
+        c = set()
+        for v in Z:
+            c |= N[v]
+        return full - c
+
+    def okE(E):
+        return (not pairs) or any(E <= d for d in Ds)
+
+    env = dict(os.environ)
+    env.pop("PAIRS", None)
+    if pairs:
+        env["PAIRS"] = "1"
+    out = subprocess.run([exe, str(k), str(p), str(S), str(D)], capture_output=True, text=True, check=True, env=env).stdout
+    leaves = []
+    for line in out.splitlines():
+        if line.startswith("NEAR"):
+            a, b = line.split("|")
+            T = frozenset(map(int, a.split()[3:]))
+            E = frozenset(map(int, b.split()))
+            assert okE(E) and U(T) == E and 1 in T and len(T) <= S and len(E) <= D
+            leaves.append((T, E))
+    n = 0
+    for s in range(1, S + 1):
+        for Z in itertools.combinations(range(2, h + 1), s - 1):
+            Z = frozenset((1,) + Z)
+            u = U(Z)
+            if len(u) <= D and okE(u):
+                n += 1
+                if not any(T <= Z and E == u for T, E in leaves):
+                    return False, n
+    return True, n
+
+
+@pytest.fixture(scope="module")
+def defbins():
+    return {"dc": _cc(os.path.join(HERE, "defcov.c"), "defcov"),
+            "noexc": _cc(os.path.join(HERE, "defcov.c"), "defcov_noexc", "-DNOEXC")}
+
+
+@pytest.mark.parametrize("k,p,S,D,pairs", [(7, 37, 5, 2, False), (7, 37, 6, 4, False), (8, 47, 6, 3, False),
+                                           (5, 31, 3, 5, False), (7, 37, 6, 4, True), (8, 47, 6, 3, True)])
+def test_defcov_complete(defbins, k, p, S, D, pairs):
+    ok, n = _defcov_check(defbins["dc"], k, p, S, D, pairs)
+    assert ok and n > 0
+
+
+def test_defcov_negative_control(defbins):
+    ok, n = _defcov_check(defbins["noexc"], 7, 37, 6, 4, False)
+    assert not ok
+
+
+def test_p251_tier2_level5_record(bins):
+    """enumfree17b.md section 4: of the 739 tier-2 bases at 251, only the tight orbit has a retained 5-lift."""
+    recs = [json.loads(x) for x in gzip.open(os.path.join(HERE, "results", "p251_tier2_level5.jsonl.gz"), "rt")]
+    assert len(recs) == 739 and not any(r["capped"] for r in recs)
+    ret = [r["base"] for r in recs if r["trace"][0][1] > 0]
+    assert ret == [list(range(1, 18))]
+    rng = random.Random(5)
+    sample = rng.sample([r for r in recs if r["trace"][0][1] == 0], 2) + [r for r in recs if r["trace"][0][1] > 0]
+    inp = "\n".join(" ".join(map(str, r["base"])) for r in sample) + "\n"
+    o = subprocess.run([bins["xcasc"], "17", "251", "5"], input=inp, capture_output=True, text=True, check=True).stdout
+    assert [json.loads(x)["trace"][0][1] for x in o.splitlines()] == [r["trace"][0][1] for r in sample]
