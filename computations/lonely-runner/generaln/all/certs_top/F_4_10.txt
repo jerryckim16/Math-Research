@@ -1,0 +1,10 @@
+# Lemma F certificate: n M, then lines q a y_num y_den
+4 10
+3 1 1 3
+4 1 1 3
+8 3 2 3
+9 2 1 3
+9 4 1 3
+13 1 1 3
+13 2 2 3
+15 7 1 3
