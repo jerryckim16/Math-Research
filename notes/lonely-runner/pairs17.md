@@ -2,7 +2,7 @@
 
 *Best read on the [progress site](https://jerryckim16.github.io/Math-Research/notes/lonely-runner/pairs17.html), where all the math is typeset. GitHub's own preview does not render the math in long files.*
 
-> **Draft, work in progress.** This note audits Lemmas J, JD, JR and JT of `new-ideas17.md` §5 and pilots the pair-certificate design at the smallest pair, $N = 437 = 19 \cdot 23$, for $k = 17$. The lemmas hold. The pilot fails on cost: the joint level one at $437$ is a search of about $10^{13}$ to $10^{14}$ nodes, not under $10^{11}$, so no full enumeration and no certificate was produced. Every number below carries its label: proved, computed, or heuristic.
+> **Partly reviewed by the coordinator (2026-11-29).** The tests were re-run and pass, and the statements and labels were read. **Verdict: failed route.** Pair certificates do not beat single gates, because the joint level one behaves like a single prime of size $pq$. The cost numbers are heuristic Knuth estimates.
 
 Source of the idea: `notes/lonely-runner/new-ideas17.md` §5 (a Draft). Setting and notation: `notes/lonely-runner/midprimes17.md` §1. Code: `computations/lonely-runner/pairs17/`.
 
