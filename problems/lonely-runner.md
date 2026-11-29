@@ -927,6 +927,16 @@ See `notes/lonely-runner/enumfree17.md`.
 
 **Follow-up (2026-11-29): failed route.** At the expensive primes (313 and above), exact "defect" searches built on these lemmas cost about as much as level one (Knuth estimates). So they give no shortcut. A by-product, computed at $251$: almost no base has a retained 5-lift. Of the tier-2 bases only the tight orbit does, which makes the level-5 structure a lead for a future theorem. See `notes/lonely-runner/enumfree17b.md`.
 
+**Level 5 (2026-11-29; draft, not reviewed).** No theorem describing the bases with a retained 5-lift without level one was found, and no gate is closed.
+- **Computed at $p = 251$:** of the 60,760 bases with a retained 2-lift and a retained 3-lift, only the tight orbit has a retained 5-lift (all tested; this rests on the production run's level-one completeness).
+- **Computed, and against the lead as stated:** at $p = 263$ and $p = 317$ the near-tight tuple $(1,\dots,15,17,32)$, with $\mathrm{ML} = 2/35$, is a base with a retained 5-lift. It has no retained 3-lift there. So "only the tight orbit has a retained 5-lift" is false for level 5 alone, and still open for levels 2, 3 and 5 together.
+- **Computed at every prime $251 \le p \le 1021$, without level one:** among the bases that share at least 15 of their 17 classes with the tight orbit (10,368 bases), the tight orbit is the only one with retained 2-, 3- and 5-lifts.
+- **Computed at 10 and 12 runners:** full censuses of the bases with a retained 5-lift. Besides the tight orbit they are reductions of near-tight integer tuples, such as $(1,5,6,7,8,11,13,19,54)$ with $\mathrm{ML} = 8/73$, which still occurs at $p = 163$ for 10 runners.
+- **Proved:** a retained-lift criterion at prime levels; no Lemma T family exists at level 5 when $\tau_{17}(p) \ge 13$; an integer tuple gives a retained lift exactly when its lonely times miss the grid; a low-height tuple at a modulus $N \ge 18H^2$ is witness-free only if it is an integer tight instance (vacuous for the gate range, where it needs $p \ge 1041$).
+- **Failed routes:** averaging over the shifts, a transference bound, a real-time shift lemma, slice-first and low-height searches.
+
+See `notes/lonely-runner/level5.md`.
+
 **First closed 18-runner gate: $p = 251$** (2026-11-27). Every one of the $482{,}629{,}287$ minimal-cover orbits of $I(17,251,1)$ was expanded ($647{,}472{,}221$ level-one bases, with repeats), and every base closes under the extended cascade, at level 2, 3, 9 or 18. By Remark L, $251$ divides $v_1\cdots v_{17}$ for every counterexample to $\mathrm{LRC}(17)$.
 - **Label:** certificate-checked computation.
 - **Dependencies:** Lemma S, which needs $\mathrm{LRC}(m)$ for $m \le 15$ (Allikvere's unrefereed claim); `covergen`'s search completeness (tested); Toner's Lemma B.1, checked on data at $k = 17$ but with no full independent orbit count at 251; and the cascade code, with an independent 1% re-check plus every base at level $\ge 9$.
