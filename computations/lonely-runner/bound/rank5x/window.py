@@ -260,7 +260,7 @@ def section_fast(classes, r):
     ok = np.all((vals == 0) | (vals == d) | (vals == -d), axis=0)
     sup = ((vals != 0) * mult[:, None]).sum(axis=0)
     # each projective line appears twice (x and -x)
-    return sorted(int(s) for s in sup[ok])[::2] if False else _halve(sup[ok], vals[:, ok])
+    return _halve(sup[ok], vals[:, ok])
 
 
 def _halve(sup, vals):
@@ -273,15 +273,6 @@ def _halve(sup, vals):
         seen.add(col)
         out.append(int(sup[j]))
     return out
-
-
-def no_short_kernel(classes, r):
-    """Cheap necessary test: (exact) the row space contains e_i or e_i +- e_j
-    for two columns of the SAME class trivially?  Columns in one class are
-    equal, so e_i - e_j (support 2) is in the row-space annihilator... no:
-    equal columns i, j give e_i - e_j orthogonal to every row, i.e. NOT a
-    relation.  So no shortcut here; kept for documentation."""
-    return True
 
 
 def leaf_test_fast(classes, prof, n=17, rej=2):
