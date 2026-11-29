@@ -2,7 +2,7 @@
 
 *Best read on the [progress site](https://jerryckim16.github.io/Math-Research/notes/lonely-runner/bound-rank5-deep.html), where all the math is typeset. GitHub's own preview does not render the math in long files.*
 
-> **Draft, work in progress.** This page is written by a research agent and has not yet been reviewed by the coordinator. Treat its claims as unreviewed until this notice is removed.
+> **Reviewed by the coordinator (2026-11-29).** The proof of Lemma W was checked step by step: Fischer and Hadamard, greedy minimality, the counting lemma, and the summation by parts in the tail bound. The 18 tests were re-run and all pass; the full production re-run is opt-in and was not repeated. The target $634.881845$ and the 99-gate count were recomputed. The result rests on LRC($m$) for $m \le 16$ and the inputs of `bound-rank5.md` and `bound-rank4-exclusion.md`; the margin below the gate line is $0.53$.
 
 Scope: the relation-rank bound for LRC(17) (18 runners) after `bound-rank4-exclusion.md`, where the target is $641.293533$ with 100 gates. The goal here is the second gate: a target below $635.412$, which means $J\ge60.48$ at every rank. The binding cells are rank 5 at supports $a=10,11$ (coarse) and rank 6 at $a=8,10$ (coarse). A full section census there is too large (§3). Instead, a short lemma (Lemma W, §2) reduces the question to an enumeration of nearly orthogonal ternary greedy bases inside a Hadamard window. With two exact pruning rules (partial sections and a tail Riesz bound) that enumeration is small, except for one cell, which the existing census handles.
 
