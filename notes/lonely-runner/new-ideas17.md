@@ -115,6 +115,8 @@ $\tau_2 = \tau_k - 2$ at every prime in the table, so order 2 has one more free 
 
 ## 5. Pair certificates (idea 1): the promising route
 
+> **Pilot result (added later; see `pairs17.md`).** Lemmas J, JD, JR and JT pass an audit, and $\tau_{\mathrm{joint}}(437) \ge 16$ is now computed. But the joint level one at $N = 437$ is a search of about $7.6 \cdot 10^{13}$ nodes, close to that of a prime of the same size, so the cost model of §5.5 does not hold and scenarios B and C fail. Only a small clique such as $\{19, 23, 29, 31\}$ remains as a lead.
+
 ### 5.1 Statements (proved)
 
 Let $N$ be squarefree with every prime factor greater than $k + 1$. A **joint base** at $N$ is a sorted $k$-multiset of folded units of $\mathbb Z_N$ with no witness on $\frac1N\mathbb Z$. Here *every* nonzero time $a \in \mathbb Z_N$ must be covered, including those with $\gcd(a, N) > 1$. Its cascade is the extended cascade of `midprimes17.md` §1 at the moduli $LN$, with $\gcd(L, N) = 1$.
