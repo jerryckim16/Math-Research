@@ -1,0 +1,883 @@
+\documentclass[11pt]{amsart}
+
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage[margin=1.15in]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{computed}[theorem]{Computed result}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\norm}[1]{\lVert #1 \rVert}
+\newcommand{\ML}{\mathrm{ML}}
+\newcommand{\DW}{\mathrm{DW}}
+\newcommand{\repo}[1]{\texttt{#1}}
+
+\title{Lonely runners with bounded speeds}
+
+% Author(s) to be added before circulation.
+\author{}
+
+\date{Draft, 30 November 2026}
+
+
+\begin{document}
+
+\begin{abstract}
+The lonely runner conjecture asserts that for every set $V$ of $n$ distinct
+positive integers there is a real $t$ with $\norm{vt} \ge 1/(n+1)$ for all
+$v \in V$. Tao proved this when all speeds are at most $1.2n$, and Bohman--Peng
+and Pomerance proved it when $n < v_n \le 2n - c(\log n)^2$ and $n$ is
+sufficiently large, with constants that are not explicit. We give an elementary
+argument that pairs $s$ with $P - s$ for a single prime $P$: if $P$ is the
+largest prime with $P \le 2n+1$, then every $n$-set with largest element at most
+$2P - 2n - 3$ satisfies the conjecture. Combined with Dusart's explicit
+prime-gap estimate, this proves the conjecture whenever $v_n \le 1.98\,n$, for
+every $n$ outside a finite list of values $n \le 2810$; on that list the
+statement rests on exact computations, most of them checkable certificates that
+an independent program verifies in exact arithmetic. The same method gives
+$v_n \le 1.93\,n$ with a shorter computed list ($57$ values, all $n \le 679$).
+By computation we also confirm that every $n$-subset of $[1,2n]$ satisfies the
+conjecture for every $n \le 128$, and we show by computation that for composite
+$2n+1$ and $n \le 40$ no argument that only uses times with denominator at
+most $2n+2$ can reach the window $[1, 2n-1]$.
+\end{abstract}
+
+\maketitle
+
+% ---------------------------------------------------------------------------
+\section{Introduction}
+
+For a real number $x$ let $\norm{x}$ be its distance to the nearest integer.
+For a finite set $V$ of positive integers put
+\[
+  \ML(V) = \sup_{t \in \mathbb{R}} \min_{v \in V} \norm{vt}.
+\]
+Let $V = \{v_1 < \dots < v_n\}$ be $n$ distinct positive integers (the
+\emph{speeds}). We call $V$ \emph{lonely} if $\ML(V) \ge 1/(n+1)$, that is, if
+some $t$, a \emph{witness}, has $\norm{vt} \ge 1/(n+1)$ for every $v \in V$
+(the supremum is attained, since $t \mapsto \min_v \norm{vt}$ is continuous and
+periodic). The \emph{lonely runner conjecture} of Wills~\cite{Wills} and
+Cusick~\cite{Cusick} states that every set of $n$ distinct positive integers is
+lonely. In the language of runners, $n+1$ runners with distinct constant speeds
+on a circle of length one each become, at some time, at distance at least
+$1/(n+1)$ from all others. The bound is attained by $V = \{1, \dots, n\}$.
+We refer to the survey~\cite{PS} for the history; the conjecture is known for
+small $n$, with refereed proofs now covering $n \le 9$~\cite{Rosenfeld,Trak}.
+
+\subsection*{Bounded speeds}
+Tao~\cite[Prop.~1.5]{Tao} proved that $V$ is lonely whenever all speeds are at
+most $1.2n$, for every $n$. His argument injects $[1, n+1]$ into $V$ by
+$j \mapsto j$ or $2j$, using times $1/q$ and small perturbations of them.
+Bohman and Peng~\cite[Thm.~1.2]{BP} proved that for all sufficiently large $n$,
+if $n < v_n \le 2n - \exp(C(\log\log n)^2)$, then the instance is \emph{loose}:
+some $t$ has $\norm{vt} > 1/(n+1)$ for all $v$. Pomerance~\cite{Pom} improved
+the range to $2n - c(\log n)^2$, again for $n$ sufficiently large. Both rest on
+coprime mappings between intervals and on bounds for Jacobsthal's function with
+unspecified constants, and neither gives an explicit $n_0$ or an explicit
+constant. Pandey's results on dense subsets of arithmetic progressions are
+discussed in~\cite{PS}. Recently Bonfioli~\cite{Bonfioli} proved the
+\emph{dense window} statement when $2n+1$ is prime: if $n \ge 2$ and $2n+1$ is
+prime, every $n$ integers in $[1,2n]$ form a lonely instance. His preprint also
+reports Lean-verified certificates for the composite cases $n \le 126$, which we
+did not rebuild. We checked his written proof for the prime case and found it
+correct; it is recovered as a special case below (Remark~\ref{rem:bonfioli}).
+
+In the literature we searched (arXiv and Zenodo full-text searches, the
+survey~\cite{PS}, and the papers above read in source) we did not find an
+explicit range $v_n \le \alpha n$ with $\alpha > 1.2$ that is stated for every
+$n$. The search was bounded, and the main lemma below is elementary, so it may
+well be known.
+
+\subsection*{Results}
+Labels follow one rule throughout. A statement called \emph{Theorem},
+\emph{Lemma} or \emph{Corollary} has a complete written proof here, possibly
+together with a cited published theorem and an exact finite check that we
+describe. A \emph{computed result} rests on our own programs, run in exact
+integer or rational arithmetic; the programs are tested but not formally
+verified. When a theorem is proved for all $n$ outside a finite list and
+computed on that list, we say so.
+
+Our basic result uses one prime.
+
+\begin{theorem}[Theorem~\ref{thm:P}]\label{thm:intro-P}
+Let $n \ge 1$, let $P$ be the largest prime with $P \le 2n+1$, and put
+\[
+  B_P(n) =
+  \begin{cases}
+    \min(2n,\ 2P - 2n - 1) & \text{if } 2P \ge 3n + 4, \\
+    2P - 2n - 3 & \text{otherwise.}
+  \end{cases}
+\]
+Every set of $n$ distinct positive integers with $v_n \le B_P(n)$ is lonely.
+In particular $v_n \le 2P - 2n - 3$ suffices.
+\end{theorem}
+
+If $g = 2n + 1 - P$ is the distance from $2n+1$ down to the largest prime, then
+$B_P(n) = 2n - 1 - 2g$ (capped at $2n$) whenever $2P \ge 3n+4$. So
+Theorem~\ref{thm:intro-P} gives $v_n \le 2n - O(\text{prime gap near } 2n)$.
+With Dusart's explicit prime-gap theorem~\cite[Prop.~6.8]{Dusart} it gives the
+following.
+
+\begin{theorem}[Theorem~\ref{thm:A}]\label{thm:intro-A}
+For every $n \ge 1$, every set of $n$ distinct positive integers with
+$v_n \le 1.93\,n$ is lonely. The same holds with $1.9435\,n$, and for every
+$v_n < \tfrac{241}{124}\,n$.
+\end{theorem}
+
+\emph{Status.} Proved for all $n$ except $57$ values of $n$ (for $1.93$),
+resp.\ $78$ and $79$ values (for $1.9435$ and $241/124$), all with $n \le 679$.
+For those values the statement is computed (Section~\ref{sec:computations}).
+
+\begin{theorem}[Theorem~\ref{thm:B}]\label{thm:intro-B}
+For every $n \ge 1$, every set of $n$ distinct positive integers with
+$v_n \le 1.98\,n$ is lonely.
+\end{theorem}
+
+\emph{Status.} Proved for all $n$ except $341$ values $n \le 2810$; computed on
+those. Of the $341$, $63$ values ($58 \le n \le 349$) use the fractional hitting
+certificates of Section~\ref{sec:computations}, all of which an independent
+checker accepts in exact arithmetic.
+
+\begin{corollary}[Corollary~\ref{cor:P2}]\label{cor:intro-P2}
+For every $n \ge 4 \cdot 10^6$, every set of $n$ distinct positive integers with
+$v_n \le 2n - \dfrac{n+1}{6 \ln^2 (n+1)}$ is lonely.
+\end{corollary}
+
+Corollary~\ref{cor:intro-P2} is far weaker asymptotically than Bohman--Peng and
+Pomerance; its point is that it is explicit.
+
+\begin{computed}[Section~\ref{sec:computations}]\label{comp:intro}
+\leavevmode
+\begin{enumerate}
+\item For every $n \le 128$, every set of $n$ distinct positive integers in
+  $[1, 2n]$ is lonely, whether $2n+1$ is prime or composite.
+\item For every $3 \le n \le 40$, every set of $n$ distinct positive integers
+  with $v_n \le 2n + 2$ is lonely.
+\end{enumerate}
+\end{computed}
+
+Section~\ref{sec:limits} describes the limits of the method: for composite
+$2n+1$ Theorem~\ref{thm:intro-P} stops at $2n - 3$; by computation, for
+every $n \le 40$ with $2n+1$ composite, no argument that only uses times $a/q$
+with $q \le 2n+2$ proves even $v_n \le 2n - 1$; and the strict (``loose'') form
+of the statement fails at $v_n = 2n$.
+
+\begin{remark}\label{rem:earlier}
+Theorem~\ref{thm:intro-P} together with the exact sieve check of
+Section~\ref{sec:dusart} also shows that $v_n \le 1.5\,n$ implies lonely for
+every $n \ne 4$ (and $n = 4$ is classical). This supersedes an earlier argument
+of ours that reached $v_n \le 1.47\,n$ for every $n$ by bounding Jacobsthal's
+function. In a companion note we also prove, by an explicit Hall-type lemma and
+an exact finite check, that $v_n \le 2n - n^{0.6}$ implies lonely for
+$2^{19} \le n < 2^{157}$; we do not reproduce that argument here.
+\end{remark}
+
+% ---------------------------------------------------------------------------
+\section{Two basic lemmas}\label{sec:basic}
+
+Throughout, $V$ is a set of $n$ distinct positive integers and $M = v_n = \max V$.
+Integers not in $V$ are \emph{non-speeds}; every integer above $M$ is a
+non-speed. If $M \le n$ then $V = \{1, \dots, n\}$ and $t = 1/(n+1)$ is a
+witness, so only $M \ge n+1$ is of interest.
+
+\begin{lemma}[Divisibility; {\cite[Lemma~5.1(i)]{Tao}}]\label{lem:A}
+If some $q \in [2, n+1]$ divides no element of $V$, then $t = 1/q$ is a witness.
+\end{lemma}
+
+\begin{proof}
+If $q \nmid v$ then $\norm{v/q} \ge 1/q \ge 1/(n+1)$.
+\end{proof}
+
+\begin{lemma}[Coprime pair of non-speeds]\label{lem:B}
+Let $s, t$ be positive non-speeds with $\gcd(s,t) = 1$ and
+$M < s + t \le 2n + 2$. Put $N = s + t$ and let $c$ be the inverse of $s$
+modulo $N$. Then $c/N$ is a witness.
+\end{lemma}
+
+\begin{proof}
+Since $\gcd(s, N) = \gcd(s, t) = 1$, the inverse $c$ exists and is a unit
+modulo $N$. Let $v \in V$. As $1 \le v \le M < N$, we have
+$vc \not\equiv 0 \pmod N$. Also $vc \equiv 1$ iff $v \equiv s$, and
+$vc \equiv -1$ iff $v \equiv -s \equiv t \pmod N$; since $1 \le v < N$, this
+means $v \in \{s, t\}$, which is impossible because $s, t$ are non-speeds. So
+$vc \bmod N \in [2, N-2]$ and $\norm{vc/N} \ge 2/N \ge 2/(2n+2) = 1/(n+1)$.
+\end{proof}
+
+The time $q/(s+t)$ is the device of Bohman and Peng~\cite[\S3]{BP}. They use
+$s + t \le 2n$, which gives a strict inequality; for the non-strict statement
+the moduli $N = 2n+1$ and $N = 2n+2$ are also allowed, and these are the ones
+Bonfioli's prime case uses.
+
+% ---------------------------------------------------------------------------
+\section{Pairing with one prime}\label{sec:prime}
+
+\begin{lemma}\label{lem:P}
+Let $n \ge 1$ and let $V$ be a set of $n$ distinct positive integers with
+maximum $M$. If there is a prime $P$ with
+\[
+  n + 2 + \Bigl\lfloor \frac M2 \Bigr\rfloor \le P \le 2n + 2,
+\]
+then $V$ is lonely. Equivalently, it suffices that $M \le 2P - 2n - 3$ for some
+prime $P \le 2n+2$.
+\end{lemma}
+
+\begin{proof}
+If $M \le n$, then $t = 1/(n+1)$ is a witness. So let $M \ge n + 1$, put
+$A = \lfloor M/2 \rfloor \ge 1$, and suppose that $V$ has no witness.
+
+\emph{Step 1.} From $n + 2 + A \le P \le 2n + 2$ we get $A \le n$. Since
+$M \le 2A + 1 < n + 2 + A \le P$, we have $P > M$.
+
+\emph{Step 2 (top part).} Let $A + 1 \le j \le n + 1$. Then $j \ge 2$ and
+$2j \ge 2A + 2 > M$, so the only multiple of $j$ that can lie in $V$ is $j$.
+If $j \notin V$, Lemma~\ref{lem:A} gives the witness $1/j$. Hence
+$[A + 1, n + 1] \subseteq V$.
+
+\emph{Step 3 (pairs).} Let $1 \le s \le A$ and $t = P - s$. Then
+$n + 2 \le P - A \le t \le P - 1$, so $t > s$. Since $0 < s < P$ and $P$ is
+prime, $\gcd(s, t) = \gcd(s, P) = 1$, and $s + t = P$ with $M < P \le 2n + 2$.
+If neither $s$ nor $t$ were in $V$, Lemma~\ref{lem:B} would give a witness. So
+each pair $\{s, P - s\}$, $1 \le s \le A$, contains an element of $V$.
+
+\emph{Step 4 (counting).} The $A$ pairs are pairwise disjoint (their small
+elements are distinct in $[1, A]$, their large elements distinct in
+$[n + 2, P - 1]$) and disjoint from $[A + 1, n + 1]$. So
+$\lvert V \rvert \ge A + (n + 1 - A) = n + 1$, a contradiction.
+
+Finally, $\lfloor M/2 \rfloor \le P - n - 2$ iff $M \le 2(P - n - 2) + 1$.
+\end{proof}
+
+Step~3 is the pigeonhole on the classes $\{s, P - s\}$ from Bonfioli's prime
+case, with the modulus $P$ allowed below $2n + 1$; Step~2 removes the top of
+$[1, n+1]$ from the count, and this is what makes a smaller prime usable. One
+more step is available when $\lfloor M/2 \rfloor = P - n - 1$.
+
+\begin{lemma}\label{lem:Pplus}
+Let $n \ge 1$, let $P \le 2n + 1$ be a prime, and let $V$ be a set of $n$
+distinct positive integers with maximum $M$, where $n + 2 \le M \le 2n$ and
+$\lfloor M/2 \rfloor = P - n - 1$. Then $V$ is lonely.
+\end{lemma}
+
+\begin{proof}
+Put $A = \lfloor M/2 \rfloor = P - n - 1$ and suppose that $V$ has no witness.
+Since $M \ge n + 2 \ge 3$ we have $A \ge 1$, and $A \le n$ because
+$P \le 2n + 1$.
+
+\emph{Step 1: $P > M$.} If $P = 2n + 1$ this is $M \le 2n$. Otherwise
+$P \le 2n - 1$ and $M \le 2A + 1 = 2P - 2n - 1 < P$.
+
+\emph{Step 2.} As in Step~2 of Lemma~\ref{lem:P}, $[A + 1, n + 1] \subseteq V$.
+
+\emph{Step 3.} As in Step~3 of Lemma~\ref{lem:P}, for $1 \le s \le A$ the pair
+$\{s, P - s\}$ contains an element of $V$. Now $P - s$ runs over $[n + 1, P - 1]$,
+and the pair for $s = A$ is $\{A, n + 1\}$.
+
+\emph{Step 4: a pair with two speeds.} Put $u = P - M$. By Step~1, $u \ge 1$, and
+$u \le A - 1$ because $M \ge n + 2 = P - A + 1$. So $\{u, M\}$ is one of the
+pairs of Step~3, and $M \in V$. We claim $u \in V$. Otherwise $u$ and $P$ are
+coprime non-speeds ($P > M$ and $0 < u < P$), and their sum $u + P = 2P - M$
+satisfies $2P - M > M$ (as $P > M$) and $2P - M \le 2n + 2$ (as
+$M \ge 2A = 2P - 2n - 2$). Lemma~\ref{lem:B} gives a witness. So $u$ and $M$
+are both speeds, and $u \ne M$ since $u \le A - 1 < M$.
+
+\emph{Step 5: counting.} The interval $[1, P - 1]$ is the disjoint union of
+$[A + 1, n]$, which lies in $V$ by Step~2, and the $A$ pairs $\{s, P - s\}$,
+$1 \le s \le A$, which cover $[1, A] \cup [n + 1, P - 1]$. Each pair contains a
+speed and the pair $\{u, M\}$ contains two. So
+$\lvert V \rvert \ge (n - A) + A + 1 = n + 1$, a contradiction.
+\end{proof}
+
+\begin{theorem}\label{thm:P}
+Let $n \ge 1$, let $P$ be the largest prime with $P \le 2n + 1$, and define
+$B_P(n)$ as in Theorem~\ref{thm:intro-P}. Every set of $n$ distinct positive
+integers with $v_n \le B_P(n)$ is lonely.
+\end{theorem}
+
+\begin{proof}
+Let $M = v_n \le B_P(n)$. If $\lfloor M/2 \rfloor \le P - n - 2$,
+Lemma~\ref{lem:P} applies, as $P \le 2n + 1 \le 2n + 2$. Otherwise
+$M \le B_P(n) \le 2P - 2n - 1$ forces $\lfloor M/2 \rfloor = P - n - 1$; this is
+impossible in the second case of the definition, where $B_P(n) = 2P - 2n - 3$.
+So $2P \ge 3n + 4$, hence $M \le 2n$ and $M \ge 2(P - n - 1) \ge n + 2$, and
+Lemma~\ref{lem:Pplus} applies.
+\end{proof}
+
+\begin{remark}[Bonfioli's theorem]\label{rem:bonfioli}
+If $2n + 1$ is prime and $n \ge 2$, then $P = 2n + 1$, $2P = 4n + 2 \ge 3n + 4$
+and $B_P(n) = 2n$: every $n$-subset of $[1, 2n]$ is lonely. This is
+Bonfioli's dense-window theorem for prime $2n+1$~\cite{Bonfioli}, and Step~4 of
+Lemma~\ref{lem:Pplus} is his forced pair in a general form.
+\end{remark}
+
+The first values are $B_P(n) = 1, 4, 6, 3, 10, 12, 11, 16, 18, 17$ for
+$n = 1, \dots, 10$.
+
+\begin{remark}[Machine check of the case split; computed]
+A procedure that follows the proofs of Lemmas~\ref{lem:P} and~\ref{lem:Pplus}
+step by step and returns the witness each case produces was run on every
+$n$-subset of $[1, B_P(n)]$ for $n \le 11$, and on every prime $P \le 2n+1$ and
+every admissible $M$ for $n \le 8$. Each witness was re-verified by an
+independent exact routine. As negative controls, the procedure fails, as it
+must, on some set with maximum $B_P(n) + 1$ for $n = 7, 10, 13$ (those sets are
+still lonely), and with the composite modulus $15$ on Bonfioli's example
+$V = \{1, 2, 4, 5, 6, 7, 8\}$, which is lonely but has no witness of the form
+$c/15$.
+\end{remark}
+
+% ---------------------------------------------------------------------------
+\section{Explicit prime gaps and Theorem~\ref{thm:intro-A}}\label{sec:dusart}
+
+We use one published explicit prime-gap theorem.
+
+\begin{proposition}[Dusart {\cite[Prop.~6.8]{Dusart}}]\label{prop:dusart}
+For all $x \ge 396\,738$ there exists a prime $p$ with
+$x < p \le x \bigl(1 + \frac{1}{25 \ln^2 x}\bigr)$.
+\end{proposition}
+
+We read this in the arXiv source (arXiv:1002.0442v1). Dusart's proof is analytic
+for $\ln x \ge 28$ and uses a table of maximal prime gaps for
+$x \ge 3.8 \cdot 10^6$; the range $396\,738 \le x < 3.8 \cdot 10^6$ is not argued
+in that source, and we never use it. We did not read the refereed version of
+Dusart's work. As an independent second route for Theorem~\ref{thm:A} (not for
+Corollary~\ref{cor:P2}), Schoenfeld's theorem~\cite{Schoenfeld}, as quoted
+in~\cite[\S6.1]{Dusart}, that $(x, x + x/16597)$ contains a prime for
+$x \ge 2\,010\,759.9$, would serve equally; we did not read Schoenfeld's paper.
+
+\begin{proposition}[Large $n$]\label{prop:tail}
+Let $0 < \alpha \le 1.99$ and $n > L = 5 \cdot 10^6$. Every set of $n$ distinct
+positive integers with $v_n \le \alpha n$ is lonely.
+\end{proposition}
+
+\begin{proof}
+Let $M = v_n \le \lfloor \alpha n \rfloor$ and put
+$x = n + 1 + \bigl\lfloor \lfloor \alpha n \rfloor / 2 \bigr\rfloor$, an integer
+with $n + 1 \le x \le n + 1 + cn$, where $c = \alpha/2 < 1$. Since
+$x \ge L + 2 > e^{15}$ (indeed $2.71829^{15} < 5 \cdot 10^6$ and $e < 2.71829$),
+we have $\ln x > 15$ and $1/(25 \ln^2 x) < d := 1/5625$. As
+$c \le 0.995$, we have $d(1 + c) \le 1 - c$, and therefore
+\[
+  x(1 + d) \le n(1 + c)(1 + d) + (1 + d) \le n(1+c) + n(1-c) + 2 = 2n + 2 .
+\]
+Since $x \ge 3.8 \cdot 10^6$, Proposition~\ref{prop:dusart} gives a prime $P$
+with $x < P \le 2n + 2$. Then
+$P \ge x + 1 = n + 2 + \lfloor \lfloor \alpha n \rfloor / 2 \rfloor
+\ge n + 2 + \lfloor M/2 \rfloor$, and Lemma~\ref{lem:P} applies.
+\end{proof}
+
+\begin{theorem}\label{thm:A}
+For every $n \ge 1$, every set of $n$ distinct positive integers with
+$v_n \le 1.93\,n$ is lonely. The same holds with $1.9435\,n$, and for every
+$v_n < \frac{241}{124}\, n$. The statement is proved for every $n$ outside the
+exception lists below, and computed on them.
+\end{theorem}
+
+\begin{proof}
+For $n > L$ this is Proposition~\ref{prop:tail}. For $n \le L$ we sieve the
+primes up to $2L + 2$ and compare, for each $n$, the largest admissible $v_n$
+(that is $\lfloor 193n/100 \rfloor$, $\lfloor 3887n/2000 \rfloor$, or the largest
+integer below $241n/124$) with $B_P(n)$. This finite check is exact. By
+Theorem~\ref{thm:P}, the statement holds for every $n \le L$ except the
+following, where $B_P(n)$ is too small.
+\begin{itemize}
+\item For $1.93\,n$: $57$ values, namely
+  $4, 7, 10, 12, 13, 16, 17, 19, 22, 24, 25, 27, 28, 32, 38, 43, 46, 47$,
+  $58, 59, 60$, and
+  $61, 62, 67, 71, 72, 73, 77, 80, 85, 93, 94, 102, 103, 104, 108, 109, 110,
+  123, 124, 145, 150, 151, 152, 162, 163, 164, 172, 238, 267, 268, 269, 452,
+  676, 677, 678, 679$.
+\item For $1.9435\,n$: $78$ values; for $v_n < \frac{241}{124}n$: $79$ values.
+  In both cases the largest is $679$ (the prime gap from $1327$ to $1361$).
+\end{itemize}
+The exceptions are covered by the computations of
+Section~\ref{sec:computations}, as follows.
+\begin{itemize}
+\item $n \le 51$: the dense window $\DW(n)$ (Computed
+  result~\ref{comp:dwsolve}). For $1.93\,n$, all of these except
+  $n = 7, 10, 12, 13, 17, 25, 28, 32, 38$ are also covered by the matching
+  criterion (Lemma~\ref{lem:C}); for $1.9435\,n$ the values $16, 43, 46, 47$ are
+  added to that list.
+\item $n = 58, 59, 60$: the window $[1, \lfloor 1.95 n \rfloor]$ by exhaustive
+  search (Computed result~\ref{comp:dwsolve}); for $1.9435\,n$ also by
+  Lemma~\ref{lem:C}.
+\item All other exceptions ($61 \le n \le 679$; $36$ values for $1.93$, $55$ for
+  $1.9435$, $56$ for $241/124$): a matching certificate for Lemma~\ref{lem:C}
+  at the required $M$ (Computed result~\ref{comp:matching}).
+\end{itemize}
+For $v_n < \frac{241}{124} n$ the binding case is $n = 124$, where the largest
+such $v_n$ is $240$, the largest $M$ for which Lemma~\ref{lem:C} applies.
+\end{proof}
+
+The numbers $\frac{241}{124}$ and $1.9435$ mark where Theorem~\ref{thm:P} and
+Lemma~\ref{lem:C} together stop: at $n = 124$ and $n = 94$ both fall one short
+of $\lfloor 1.95 n \rfloor$. Section~\ref{sec:computations} closes these two
+cases with fractional certificates, which gives Theorem~\ref{thm:B}.
+
+For orientation, Table~\ref{tab:nP} lists, for several $\alpha$, the least
+$n_P(\alpha)$ such that Theorem~\ref{thm:P} alone covers $v_n \le \alpha n$ for
+every $n \ge n_P(\alpha)$ (by the exact sieve check for $n \le L$ and
+Proposition~\ref{prop:tail} beyond).
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{lcccccccccccc}
+\toprule
+$\alpha$ & 1.47 & 1.5 & 1.6 & 1.7 & 1.8 & 1.9 & 1.93 & 1.9435 & 1.95 & 1.97 & 1.98 & 1.99 \\
+\midrule
+exceptions $n \le L$ & 1 & 1 & 2 & 4 & 11 & 34 & 57 & 78 & 95 & 196 & 341 & 843 \\
+$n_P(\alpha)$ & 5 & 5 & 14 & 63 & 63 & 270 & 680 & 680 & 680 & 1649 & 2811 & 7863 \\
+\bottomrule
+\end{tabular}
+\caption{Coverage of $v_n \le \alpha n$ by Theorem~\ref{thm:P} alone. For
+$\alpha \le 1.5$ the only exception is $n = 4$.}
+\label{tab:nP}
+\end{table}
+
+\begin{corollary}\label{cor:P2}
+For every $n \ge 4 \cdot 10^6$, every set of $n$ distinct positive integers with
+\[
+  v_n \le 2n + 1 - \frac{4(n+1)}{25 \ln^2(n+1)},
+  \quad\text{in particular with}\quad
+  v_n \le 2n - \frac{n+1}{6 \ln^2(n+1)},
+\]
+is lonely.
+\end{corollary}
+
+\begin{proof}
+Put $y = 2n + 2$, $\delta = 1/(25 \ln^2(n+1))$ and $x = y/(1 + \delta)$. Then
+$x \ge n + 1 \ge 3.8 \cdot 10^6$, so $\ln x \ge \ln(n+1)$ and
+$1/(25 \ln^2 x) \le \delta$. Proposition~\ref{prop:dusart} gives a prime $P$ with
+$x < P \le x(1 + \delta) = y$. Then $P > y/(1 + \delta) > y(1 - \delta)$, and
+\[
+  2P - 2n - 3 > 2y(1 - \delta) - 2n - 3 = 2n + 1 - 2y\delta
+  = 2n + 1 - \frac{4(n+1)}{25 \ln^2(n+1)} .
+\]
+So every $M = v_n$ in the stated range has $M \le 2P - 2n - 3$, and
+Lemma~\ref{lem:P} applies. The second form implies the first because
+$4/25 < 1/6$.
+\end{proof}
+
+With a prime-gap bound $x^{\theta}$ (Baker--Harman--Pintz, $\theta = 0.525$, not
+explicit) the same proof would give the deficiency $O(n^{0.525})$; we do not use
+it. Since prime gaps are unbounded, Theorem~\ref{thm:P} can never give a constant
+deficiency $2n - v_n$.
+
+% ---------------------------------------------------------------------------
+\section{Certificates and the finite computations}\label{sec:computations}
+
+This section contains everything that rests on computation. All programs are
+our own, are in the repository of this project (paths below are relative to
+\repo{computations/lonely-runner/}), use exact integer or rational arithmetic,
+and are covered by test suites with negative controls. None is formally verified.
+
+\subsection{Bad sets and fractional hitting}
+
+Fix $n$ and $M$. For a real $t$ the \emph{bad set} is
+\[
+  B(t) = \{ x \in [1, M] : \norm{xt} < 1/(n+1) \}.
+\]
+A set $V$ with maximum $M$ is lonely iff some $t$ has $V \cap B(t) = \emptyset$.
+For example $B(1/q)$ is the set of multiples of $q$ in $[1, M]$ when
+$q \le n+1$, and the time $c/N$ of Lemma~\ref{lem:B} has
+$B(c/N) \subseteq \{s, t\}$.
+
+\begin{lemma}[Fractional hitting]\label{lem:F}
+Let $n \ge 1$ and $M \ge 2$. Let $t_1, \dots, t_r$ be times with
+$M \notin B(t_i)$ and let $y_1, \dots, y_r \ge 0$. For $1 \le x < M$ put
+$c_x = \sum_{i : x \in B(t_i)} y_i$, and
+\[
+  \beta = \sum_{i} y_i - \sum_{1 \le x < M} \max(0, c_x - 1).
+\]
+If $\beta > n - 1$, then every set $V$ of $n$ distinct positive integers with
+$\max V = M$ is lonely.
+\end{lemma}
+
+\begin{proof}
+Suppose $V$ has no witness. Then $V$ meets every $B(t_i)$, and since
+$M \notin B(t_i)$, so does $W = V \setminus \{M\} \subseteq [1, M - 1]$. As
+$\min(c_x, 1) = c_x - \max(0, c_x - 1) \le 1$,
+\[
+  \lvert W \rvert \ge \sum_{x \in W} \min(c_x, 1)
+  \ge \sum_{x \in W} c_x - \sum_{x < M} \max(0, c_x - 1)
+  = \sum_i y_i \lvert W \cap B(t_i) \rvert - \sum_{x < M} \max(0, c_x - 1)
+  \ge \beta > n - 1 .
+\]
+So $\lvert W \rvert \ge n$ and $\lvert V \rvert \ge n + 1$, a contradiction.
+\end{proof}
+
+\begin{lemma}[Branching]\label{lem:Fprime}
+Consider a finite binary tree whose internal nodes are labelled by integers
+$x \in [1, M - 1]$, the two children of a node standing for ``$x \in V$'' and
+``$x \notin V$''. A leaf thus carries disjoint sets $I$ (forced in) and $O$
+(forced out). Suppose that at every leaf there are times $t_i$ with
+$M \notin B(t_i)$ and $B(t_i) \cap I = \emptyset$, and weights $y_i \ge 0$, such
+that $\beta$, computed as in Lemma~\ref{lem:F} with each $B(t_i)$ replaced by
+$B(t_i) \setminus O$ and with $c_x$ only for
+$x \notin I \cup O \cup \{M\}$, satisfies $\beta > n - 1 - \lvert I \rvert$.
+Then every set of $n$ distinct positive integers with maximum $M$ is lonely.
+\end{lemma}
+
+\begin{proof}
+A set $V$ with no witness determines a root-to-leaf path, and at its leaf
+$I \subseteq V$ and $V \cap O = \emptyset$. Each $B(t_i)$ is met by $V$, and not
+at $M$, not in $I$ and not in $O$; so $W = V \setminus (I \cup \{M\})$ meets
+every $B(t_i) \setminus O$. The computation in the proof of Lemma~\ref{lem:F}
+gives $\lvert W \rvert > n - 1 - \lvert I \rvert$, so
+$\lvert V \rvert \ge \lvert W \rvert + \lvert I \rvert + 1 \ge n + 1$.
+\end{proof}
+
+A $0/1$ special case uses only the times of Lemmas~\ref{lem:A} and~\ref{lem:B},
+organised as a matching.
+
+\begin{definition}
+For $n \ge 1$ and $n + 1 \le M \le 2n$ put $A = \lfloor M/2 \rfloor$. Let
+$G(n, M)$ be the bipartite graph with left side $[1, A]$, right side
+$[n + 2, 2n + 2]$, and edges (a) $s \sim t$ when $\gcd(s, t) = 1$ and
+$M < s + t \le 2n + 2$; (b) $s \sim 2s$ when $s \ge 2$, $3s > M$ and
+$2s \ge n + 2$.
+\end{definition}
+
+\begin{lemma}[Matching criterion]\label{lem:C}
+If $G(n, M)$ has a matching $\tau$ that saturates $[1, A]$, then every set of
+$n$ distinct positive integers with maximum $M$ is lonely. If such a matching
+exists for $M$, one exists for every $M'$ with $n + 1 \le M' \le M$.
+\end{lemma}
+
+\begin{proof}
+Suppose $V$ has no witness. Let $x = \max([1, n+1] \setminus V)$, which exists
+since $\lvert V \cap [1, n+1] \rvert \le n$. If $x > M/2$, then $x \ge 2$ and the
+only multiple of $x$ in $[1, M]$ is $x \notin V$, so Lemma~\ref{lem:A} gives a
+witness; hence $[A + 1, n + 1] \subseteq V$. Let $s \in [1, A] \setminus V$ and
+$t = \tau(s)$. For an edge of type (a) with $t \notin V$, Lemma~\ref{lem:B}
+gives a witness. For an edge of type (b) with $2s \notin V$, the multiples of
+$s$ in $[1, M]$ are $s$ and $2s$ (as $3s > M$), and $2 \le s \le A \le n$, so
+Lemma~\ref{lem:A} gives a witness. Hence $\tau(s) \in V$. The map $f$ on
+$[1, n + 1]$ with $f(j) = j$ for $j \in V$ and $f(j) = \tau(j)$ otherwise maps
+into $V$; its values at most $n + 1$ are fixed points and its values at least
+$n + 2$ are distinct values of $\tau$. So $f$ is injective and
+$\lvert V \rvert \ge n + 1$, a contradiction. For the monotonicity, restrict
+$\tau$ to $[1, \lfloor M'/2 \rfloor]$: every edge for $M$ is an edge for $M'$.
+\end{proof}
+
+Lemma~\ref{lem:P} is the case of Lemma~\ref{lem:C} in which every edge of type
+(a) has the same prime sum $P$. Lemma~\ref{lem:F} allows fractional weights and
+arbitrary times, including times $a/q$ with $n + 1 < q \le M$ and $q > 2n + 2$;
+for a fixed family of times the best $\beta$ is a linear program.
+
+\subsection{How certificates are found and checked}
+
+A \emph{flat certificate} (for Lemma~\ref{lem:F}) is a file with a header ``$n$ $M$'' and lines
+``$q$ $a$ $y_{\mathrm{num}}$ $y_{\mathrm{den}}$'', one time $a/q$ with weight
+$y > 0$ per line; a \emph{tree certificate} (for Lemma~\ref{lem:Fprime}) is a tree with such a list at
+every leaf. Certificates are \emph{found} by \repo{generaln/all/fraccert.py},
+which generates the bad sets of all $a/q$ with $q \le Q$, drops those containing
+$M$, and solves the linear-programming relaxation with the HiGHS solver (through
+SciPy), branching on the most fractional variable when needed. The solver is used
+only as an oracle: its dual values are rounded to rationals.
+
+Certificates are \emph{checked} by \repo{generaln/all/check\_frac.py}, which
+shares no code with the search. It recomputes each bad set from the definition,
+$x \in B(a/q)$ iff $(n+1) \min(r, q - r) < q$ with $r = xa \bmod q$, for every
+$x \le M$; rejects any entry whose bad set contains $M$ (or meets $I$); and
+recomputes $\beta$ in exact rational arithmetic, accepting iff
+$\beta > n - 1$ (resp.\ $\beta > n - 1 - \lvert I \rvert$ at every leaf). Only
+this checker and Lemmas~\ref{lem:F} and~\ref{lem:Fprime} need to be trusted.
+Its tests include corrupted certificates (truncated, an entry whose bad set
+contains $M$, a zero weight, a tree with a missing leaf), all rejected, and the
+threshold $1/n$ in place of $1/(n+1)$, where the analogue of the conjecture is
+false and the pipeline produces no certificate.
+
+Lemma~\ref{lem:C} matchings are found by \repo{generaln/matchcrit.c} (a C
+program) and re-checked by \repo{generaln/check\_matching.py}, which shares no
+code with it and checks every edge condition and the saturation directly. The
+matchings are not stored; the test suites regenerate and re-check them.
+
+\begin{remark}[A certificate that can be checked by hand]
+For $(n, M) = (124, 241)$ the certificate (\repo{generaln/all/certs/F\_124\_241.txt})
+is integral and consists of $124$ pairwise disjoint bad sets in $[1, 240]$, so
+$V \setminus \{241\}$ needs one element from each and $\lvert V \rvert \ge 125$.
+The sets are: the sets $\{81, 162\}$, $\{83, 166\}$, $\{84, 168\}$,
+$\{91, 182\}$, $\{120, 240\}$ and $\{q\}$ for $121 \le q \le 125$ (Lemma~\ref{lem:A},
+times $1/q$); the set $B(94/195) = \{56, 139, 195\}$ (here $56 \cdot 94 \equiv -1$ and
+$139 \cdot 94 \equiv 1 \pmod{195}$); and $113$ pairs $\{s, N - s\}$ with
+$\gcd(s, N) = 1$ (Lemma~\ref{lem:B}), for the following moduli $N$ and values of $s$:
+\begin{center}
+\small
+\begin{tabular}{rrp{0.72\textwidth}}
+\toprule
+$N$ & count & $s$ \\
+\midrule
+243 & 12 & 1, 8, 14, 50, 65, 73, 74, 79, 80, 85, 110, 116 \\
+245 & 31 & 2, 3, 6, 11, 12, 17, 26, 29, 32, 36, 39, 47, 51, 54, 57, 62, 66, 69, 71, 78, 86, 89, 92, 93, 96, 104, 107, 108, 113, 114, 117 \\
+247 & 46 & 4, 5, 9, 10, 15, 16, 20, 21, 22, 23, 24, 25, 27, 30, 33, 35, 37, 40, 42, 43, 44, 45, 46, 48, 55, 58, 60, 61, 63, 67, 70, 72, 75, 82, 87, 90, 97, 99, 100, 101, 102, 103, 105, 111, 112, 118 \\
+248 & 1 & 77 \\
+249 & 23 & 7, 13, 19, 28, 31, 34, 38, 41, 49, 52, 53, 59, 64, 68, 76, 88, 94, 95, 98, 106, 109, 115, 119 \\
+\bottomrule
+\end{tabular}
+\end{center}
+These sets cover $238$ distinct elements of $[1, 240]$, all but $18$ and $126$.
+Five moduli in $(M, 2n+2] = (241, 250]$ are used together, and one time with
+denominator in $(n+1, M]$. When $N - s > M$, the bad set within $[1, M]$ is just
+$\{s\}$; this happens for six of the pairs, for example $s = 1$, $N = 243$.
+\end{remark}
+
+\subsection{The computations}
+
+\begin{computed}[Exhaustive search]\label{comp:dwsolve}
+\leavevmode
+\begin{enumerate}
+\item For every $2 \le n \le 51$, every $n$-subset of $[1, 2n]$ is lonely
+  ($\DW(n)$).
+\item For $n = 58, 59, 60$, every $n$-subset of $[1, \lfloor 1.95n \rfloor]$ is
+  lonely.
+\end{enumerate}
+\end{computed}
+
+These rest on the C program \repo{generaln/dwsolve.c}. It enumerates the hitting
+sets of size at most $n$ of the bad sets of all $a/q$ with $q \le Q$ ($Q = 4n$
+for part (1)), gives each one found a complete witness search (exact), adds the
+bad set of any witness found and continues; the statement is decided when no
+hitting set survives. This search produces \emph{no checkable certificate}. Its
+evidence is: a completeness test against brute force for
+$(n, Q) = (7, 16), (10, 22), (12, 26)$; agreement with a second, independent
+program (\repo{generaln/dw\_bruteforce.py}, pure Python, each witness re-verified)
+for $n \le 13$, which for $n = 13$ means $10\,400\,600$ sets; and negative
+controls at the threshold $1/n$. Data: \repo{generaln/results/dw\_full\_m2\_47.txt},
+\repo{dw\_full\_m48\_plus.txt}, \repo{dw\_bruteforce\_m1\_13.txt},
+\repo{window\_195\_100\_extra.txt}. Part (1) independently confirms Bonfioli's
+dense-window statement for $n \le 51$, including the composite values of $2n + 1$.
+
+\begin{computed}[Matchings]\label{comp:matching}
+Let $M^*(n)$ be the largest $M \le 2n$ for which $G(n, M)$ has a matching
+saturating $[1, \lfloor M/2 \rfloor]$. For every $n \le 12000$ we have
+$2n - M^*(n) \le 12$, and $M^*(n) = 2n$ exactly when $2n + 1$ is prime or $n = 4$.
+\end{computed}
+
+Data: \repo{generaln/results/matchcrit\_scan\_1\_12000.txt}. The matchings used
+in Theorems~\ref{thm:A} and~\ref{thm:B} are regenerated and re-checked by
+\repo{check\_matching.py} in the test suites
+(\repo{generaln/all/test\_all.py}, \repo{test\_window.py}).
+
+\begin{computed}[Fractional certificates]\label{comp:frac}
+Every certificate below is accepted by \repo{check\_frac.py}.
+\begin{enumerate}
+\item $(n, M) = (94, 183)$: a flat certificate with $\beta = 93.5 > 93$,
+  using $101$ times with weights $1$ and $1/2$ ($91$ Lemma~\ref{lem:B} pairs,
+  $8$ Lemma~\ref{lem:A} sets and the two times $49/156$ and $25/182$);
+  $(124, 241)$: the integral certificate above.
+\item The $114$ pairs $(n, M)$ with $58 \le n \le 349$,
+  $\max(B_P(n), M^*(n)) < M \le \lfloor 1.98 n \rfloor$, each with a flat or
+  tree certificate (trees of at most $17$ nodes) using denominators
+  $q \le 4n$.
+\item For every $52 \le n \le 128$ and every $M$ with $M^*(n) < M \le 2n$, a
+  flat or tree certificate with $q \le 4n$. The largest trees have
+  $209$ nodes, at $(127, 254)$.
+\item For every $3 \le n \le 40$, certificates for $M = 2n+1$ and $M = 2n+2$
+  with $q \le 4n$; $63$ of these $76$ needed a tree, the largest, $(37, 76)$,
+  with $277$ nodes.
+\end{enumerate}
+\end{computed}
+
+Data: \repo{generaln/all/certs/} ($265$ files for items (1)--(3)) and
+\repo{generaln/all/certs\_top/} ($76$ files for item (4)); summaries in
+\repo{generaln/all/results/dw\_frac\_52\_100.txt}, \repo{dw\_frac\_101\_128.txt}
+and \repo{top\_2n1\_2n2.txt}. Every stored certificate is re-checked by the test
+suite \repo{generaln/all/test\_window.py}.
+
+\begin{theorem}\label{thm:B}
+For every $n \ge 1$, every set of $n$ distinct positive integers with
+$v_n \le 1.98\,n$ is lonely. The statement is proved for every $n$ outside a
+list of $341$ values $n \le 2810$, and computed on that list. In particular
+$v_n \le 1.95\,n$ implies lonely for every $n$ (proved outside $95$ values
+$n \le 679$, computed on them).
+\end{theorem}
+
+\begin{proof}
+By Proposition~\ref{prop:tail} and the exact sieve check (Table~\ref{tab:nP}),
+Theorem~\ref{thm:P} covers every $n$ except $341$ values $n \le 2810$. Of these,
+$25$ are at most $51$ and are covered by Computed result~\ref{comp:dwsolve}(1),
+and $253$ are covered by Lemma~\ref{lem:C}, as
+$M^*(n) \ge \lfloor 1.98 n \rfloor$. For each of the remaining $63$ values, the
+values $M \le \max(B_P(n), M^*(n))$ are covered by Theorem~\ref{thm:P} and
+Lemma~\ref{lem:C}, and the others by Computed result~\ref{comp:frac}(2). For
+$1.95$ the same argument needs only the two certificates of Computed
+result~\ref{comp:frac}(1) beyond the data of Theorem~\ref{thm:A}.
+\end{proof}
+
+\begin{proof}[Proof of Computed result~\ref{comp:intro}]
+Part (1): Computed result~\ref{comp:dwsolve}(1) for $n \le 51$; for
+$52 \le n \le 128$, Lemma~\ref{lem:C} for $M \le M^*(n)$ and Computed
+result~\ref{comp:frac}(3) above (a set of fewer than $n$ elements of $[1, 2n]$
+extends to an $n$-set). Part (2): part (1) together with Computed
+result~\ref{comp:frac}(4).
+\end{proof}
+
+The binding case for the method of Theorem~\ref{thm:B} is $(n, M) = (203, 402)$,
+which we did not attempt, so the largest $\alpha$ covered for every $n$ is
+$402/203 \approx 1.9803$. For $1.99$ the run certified every needed pair with
+$n \le 182$ and was stopped by its time limit with about $250$ pairs left
+($183 \le n \le 697$); nothing suggests that $1.99$ fails. The linear programs
+for $q \le 4n$ have of order $n^2$ rows, which is what limits this route.
+
+% ---------------------------------------------------------------------------
+\section{Limits}\label{sec:limits}
+
+\subsection{Theorem~\ref{thm:P} for composite $2n+1$}
+If $2n + 1$ is composite, then $P \le 2n - 1$ and Theorem~\ref{thm:P} gives at
+most $v_n \le 2P - 2n - 1 \le 2n - 3$. Lemma~\ref{lem:Pplus} gains one forced
+pair; a second pair with two speeds would gain two more, but we found no general
+reason for one. Since prime gaps are unbounded, the deficiency $2n - B_P(n)$ is
+unbounded.
+
+\subsection{An obstruction for small denominators}
+Every time used by Lemmas~\ref{lem:A}, \ref{lem:B}, \ref{lem:P}, \ref{lem:Pplus}
+and~\ref{lem:C} has denominator at most $2n + 2$, and so has every time $a/q$
+with $n + 1 < q \le M$.
+
+\begin{definition}
+A \emph{$Q$-transversal} for $(n, M)$ is a set $V$ of $n$ distinct positive
+integers with $\max V = M$ that meets $B(a/q)$ for every $a/q$ with $q \le Q$.
+\end{definition}
+
+If a $Q$-transversal exists, no argument that only uses times with denominator
+at most $Q$ can show that every $n$-set with maximum $M$ is lonely.
+
+\begin{computed}[Obstruction]\label{comp:obstruct}
+Let $5 \le n \le 40$.
+\begin{enumerate}
+\item If $2n + 1$ is prime, there is no $(2n+2)$-transversal with
+  $M \in [n + 2, 2n]$. (This also follows from the proof of
+  Theorem~\ref{thm:P}, which only uses such times.)
+\item If $2n + 1$ is composite, there is a $(2n+2)$-transversal with
+  $M = 2n - 1$ for $n = 7, 10, 12, 13, 16, 19, 22, 24, 25, 27, 28, 31, 34, 37, 40$,
+  with $M = 2n - 2$ for $n = 17$, and with $M = 2n - 3$ for $n = 32, 38$.
+  For example, for $n = 7$, $V = \{1, 5, 6, 7, 8, 11, 13\}$ meets the bad set
+  of every $a/q$ with $q \le 16$.
+\end{enumerate}
+\end{computed}
+
+The transversals were found with a mixed-integer solver used as a search oracle,
+and every set found was re-verified from the definition over all $q \le 2n+2$
+and all $a$ coprime to $q$ (\repo{generaln/all/obstruct.py};
+data \repo{generaln/all/results/obstruct\_2n2\_5\_40.txt}). So for these $n$,
+the several-moduli generalisation of Lemma~\ref{lem:P}, even in the fractional
+form of Lemma~\ref{lem:F} restricted to such times, cannot prove
+$v_n \le 2n - 1$; at the top of the window it is no stronger than the prime case.
+Earlier exhaustive runs found $(2n+2)$-transversals inside $[1, 2n]$ for every
+composite $2n + 1$ with $15 \le 2n + 1 \le 75$, and found that the least $Q$
+that rules out all transversals inside $[1, 2n]$ is $2n + c$ with $c$ between $5$
+and $15$ in that range, tending to grow. Times with denominator above $2n + 2$ are needed,
+and with $q \le 4n$ Lemma~\ref{lem:Fprime} closes $[1, 2n]$ for $n \le 128$
+(Computed result~\ref{comp:intro}); but we have no argument that bounds the
+necessary denominators, or the size of the trees, for every $n$. We therefore
+have no statement of the form $v_n \le 2n - c$ for every $n$ with a constant $c$.
+
+\subsection{The strict form fails at $2n$}
+All our statements are non-strict. The strict form, asking for $t$ with
+$\norm{vt} > 1/(n+1)$ for all $v \in V$, fails already at $v_n = 2n$.
+
+\begin{proposition}
+For every $n \ge 1$, $\ML(\{2, 4, \dots, 2n\}) = 1/(n+1)$.
+\end{proposition}
+
+\begin{proof}
+For every $t$, the $n + 1$ points $0, 2t, 4t, \dots, 2nt$ modulo $1$ lie on a
+circle of length $1$, so two of them, say $2it$ and $2jt$ with $0 \le i < j \le n$,
+are at distance at most $1/(n+1)$, and then $\norm{2(j - i)t} \le 1/(n+1)$ with
+$1 \le j - i \le n$. Equality is attained at $t = 1/(2n+2)$.
+\end{proof}
+
+Computation for $n \le 7$ (\repo{generaln/all/strict\_small.py}) finds further
+sets $V$ with $n < v_n \le 2n + 2$ and $\ML(V) = 1/(n+1)$ exactly, for example
+$\{1, 3, 4, 7\}$, $\{1, 3, 4, 5, 9\}$, $\{1, 4, 5, 6, 7, 11, 13\}$ and
+$\{3, 6\}$. This is why the loose statements of Bohman--Peng and Pomerance need
+$v_n \le 2n - \varepsilon(n)$. The bound of Lemma~\ref{lem:A} is strict unless
+$q = n + 1$, and that of Lemma~\ref{lem:B} unless $N = 2n + 2$.
+
+\subsection{What remains}
+The computed parts of Theorems~\ref{thm:A} and~\ref{thm:B} for $n \le 51$ (nine
+values of $n$ for $1.93$ are covered by the exhaustive search alone) rest on a
+search that emits no checkable certificate; producing tree certificates
+for them would make every computed step checkable by \repo{check\_frac.py} or
+\repo{check\_matching.py}. Beyond that, the natural open problems are the window
+$v_n \le 2n$ for all $n$, and any explicit deficiency $2n - v_n$ that is $o(n)$
+for every $n$ and better than that of Corollary~\ref{cor:P2}.
+
+\subsection*{Acknowledgements and disclosure}
+The arguments, programs and this draft were developed with substantial assistance
+from an AI system (Claude, Anthropic). Every proof was re-checked step by step in a
+separate review pass, which was itself AI-assisted; the paper has not been
+refereed. The computations were run on one core and can be
+reproduced with the commands in the repository notes.
+
+% ---------------------------------------------------------------------------
+\begin{thebibliography}{99}
+
+\bibitem{BP}
+T.~Bohman and F.~Peng,
+\emph{Coprime mappings and lonely runners},
+Mathematika \textbf{68} (2022), 784--804; arXiv:2109.09860.
+(We read the arXiv version; volume and pages are as given in~\cite{PS}.)
+
+\bibitem{Bonfioli}
+V.~Bonfioli,
+\emph{Instances of the lonely runner conjecture for integer speeds in $[1,2m]$},
+preprint, Zenodo record 24189338, version~1.6.0 (2026).
+
+\bibitem{Cusick}
+T.~W.~Cusick,
+\emph{View-obstruction problems},
+Aequationes Math. \textbf{9} (1973), 165--170.
+
+\bibitem{Dusart}
+P.~Dusart,
+\emph{Estimates of some functions over primes without R.H.},
+arXiv:1002.0442 (2010).
+
+\bibitem{PS}
+G.~Perarnau and O.~Serra,
+\emph{The lonely runner conjecture turns 60},
+arXiv:2409.20160v3.
+
+\bibitem{Pom}
+C.~Pomerance,
+\emph{Coprime matchings},
+arXiv:2111.07157 (2021); published in Integers.
+
+\bibitem{Rosenfeld}
+M.~Rosenfeld,
+[the conjecture for eight runners],
+arXiv:2509.14111v2; Math. Comp. (2026).
+
+\bibitem{Schoenfeld}
+L.~Schoenfeld,
+\emph{Sharper bounds for the Chebyshev functions $\theta(x)$ and $\psi(x)$. II},
+Math. Comp. \textbf{30} (1976), 337--360.
+
+\bibitem{Tao}
+T.~Tao,
+\emph{Some remarks on the lonely runner conjecture},
+Contrib. Discrete Math. \textbf{13} (2018), 1--31; arXiv:1701.02048.
+
+\bibitem{Trak}
+T.~Trakulthongchai,
+[the conjecture for nine and ten runners],
+arXiv:2511.22427v2; Electron. J. Combin. \textbf{33}(2) (2026), P2.46.
+
+\bibitem{Wills}
+J.~M.~Wills,
+\emph{Zwei S\"atze \"uber inhomogene diophantische Approximation von
+Irrationalzahlen},
+Monatsh. Math. \textbf{71} (1967), 263--269.
+
+\end{thebibliography}
+
+\end{document}
