@@ -538,6 +538,14 @@ int main(int argc, char **argv) {
     for (int v = 1; v <= h; v++) { int c = popc(&cov[v]); if (c > maxcov) maxcov = c; }
     qk = qs(k);
     kmax = k;
+    /* LRC_KMAX=s (s <= k, not with LRC_TWOBRANCH): print only the minimal covers with |C| <= s, the
+     * relation staying (k+1) d_p < p.  Same mechanism as branch 2 of LRC_TWOBRANCH (depth limit and
+     * gain bound use s).  Added for the Silver audit (silver/gates): <= 16-class orbit sets at k = 17. */
+    if (getenv("LRC_KMAX") && !twob) {
+        kmax = atoi(getenv("LRC_KMAX"));
+        if (kmax < 1 || kmax > k) { fprintf(stderr, "LRC_KMAX must be in [1, k]\n"); return 2; }
+        qk = qs(kmax);
+    }
     memset(&others, 0, sizeof others);
     bs U, A; memset(&U, 0, sizeof U); memset(&A, 0, sizeof A);
     for (int a = 1; a <= h; a++) { U.w[a >> 6] |= 1ULL << (a & 63); A.w[a >> 6] |= 1ULL << (a & 63); }
