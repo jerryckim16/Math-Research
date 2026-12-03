@@ -943,6 +943,14 @@ See `notes/lonely-runner/enumfree17.md`.
 
 See `notes/lonely-runner/level5.md`.
 
+**Asymptotic gates (2026-12-03; draft, not reviewed): failed route, with a map of the regimes.** Is there a theorem "every prime $p \ge P_0$ is a gate"? Not within reach, and no gate is closed.
+- **Computed, $k = 4,\dots,9$, every prime up to 647–997 (857 exact runs):** every prime above 23 is a gate; from $p \approx 100$ on the hard part is the tight instances alone; level one then shrinks to the tight instances plus a few reductions of fixed small integer tuples, and to the tight instances alone above $131, 181, 757, 617, 577, 617$. The search cost keeps growing while its output shrinks to a handful of tuples.
+- **Computed, $k = 17$:** the near-tight tuple $(1,\dots,15,17,32)$ is a level-one base at 136 primes, the largest being $1693$. So "level one is the tight orbit for $p \ge P_0$" needs $P_0 > 1693$, beyond the gate range. At 19 runners the same scan ends at $647$.
+- **Computed, $p = 251, 269$:** the hard bases have generic height and share no integer pattern except the tight orbit, so they are not a $p$-independent family.
+- **Proved:** for $k = 17$ and $p \ge 353$, $p$ is a gate as soon as every base other than the tight orbit closes (assembly of Theorem K and Remark L); an inclusion–exclusion lemma that is vacuous for $p \le 59{,}049$.
+
+See `notes/lonely-runner/asymptotic17.md`.
+
 **First closed 18-runner gate: $p = 251$** (2026-11-27). Every one of the $482{,}629{,}287$ minimal-cover orbits of $I(17,251,1)$ was expanded ($647{,}472{,}221$ level-one bases, with repeats), and every base closes under the extended cascade, at level 2, 3, 9 or 18. By Remark L, $251$ divides $v_1\cdots v_{17}$ for every counterexample to $\mathrm{LRC}(17)$.
 - **Label:** certificate-checked computation.
 - **Dependencies:** Lemma S, which needs $\mathrm{LRC}(m)$ for $m \le 15$ (Allikvere's unrefereed claim); `covergen`'s search completeness (tested); Toner's Lemma B.1, checked on data at $k = 17$ but with no full independent orbit count at 251; and the cascade code, with an independent 1% re-check plus every base at level $\ge 9$.
