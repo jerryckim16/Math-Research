@@ -26,6 +26,43 @@ Evidence labels used below:
 
 All downloaded material was treated as data. No code from any archive was run.
 
+## 1.1 Update (2026-12-03): an 18-runner claim
+
+A web search on 2026-12-03 found a claim for $\mathrm{LRC}(17)$, posted four days after our 18-runner work began to produce gates. The source is D. H. Silver, *Unconditional computer-assisted proofs and Lean 4 verification of the lonely runner conjecture up to 18 runners*, Zenodo 10.5281/zenodo.24641893. Version 1.0.1 is record 24662550, dated 2026-11-29. The companion repository is `github.com/silverdavi/lonely-runner`. It is not refereed.
+
+We read the 11-page manuscript. Its SHA-256 matches the record's `SHA256SUMS.txt`. The certificates (about 12 GB in total) and the Lean sources were **not** downloaded, run or checked. A pull request to google-deepmind/formal-conjectures (#8676, open on 2026-12-03) cites the same claim. There, a reviewer asked that the proof boundary be made explicit: Lean covers $K \le 7$, and $8 \le K \le 17$ are computer-assisted, with the certificates taken as hypotheses.
+
+What the manuscript claims (our summary of its text, not checked here):
+
+- **18 runners ($K = 17$).**
+  - Bound: $\log\prod v < 561.98$, down from a flag bound of $686.60$. This uses six refinements on Allikvere's framework:
+    - integer-relation sharpening;
+    - relation-cell classification;
+    - "Theorem K and further cells";
+    - prefix inequalities via Theorems P and P1;
+    - multi-step flag bounds (Theorem G, Lemma X);
+    - Lemma PB with "$R^{++}$" staged closure, with an internal scenario ceiling of $551.074377$.
+  - Forced divisor: $D_2 = 1{,}764{,}322{,}560 = 2^8\cdot3^4\cdot5\cdot7\cdot11\cdot13\cdot17$.
+  - Gates: 91 primes, $\{31,53,71\}\cup([173,719]\setminus\{181\})$, with $\log D_2+\sum\log q = 561.989374$. The margin is $0.0094$ nats, so every prime is load-bearing. The cost was 39,200 core-hours.
+  - Search: a new engine (`sbdd4`) with a "weighted gain" bound reports 21–63 times fewer nodes. Gate cost is fitted as $19.2\,(q/331)^{7.80}$ core-hours.
+- **17 runners ($K = 16$).**
+  - Bound $487.82$, divisor $D_1 = 882{,}161{,}280$, and all 76 primes in $[257,733]$, with a margin of $0.0077$ nats.
+  - Its covers are reported to match Toner's manifests hash for hash.
+- **$K \le 15$:** all 387 earlier gate primes re-run with open covers.
+- **Lean 4:** $K \le 7$ is proved in the kernel. For $K = 8$–$17$, the "master theorems take the external certificates and geometry-of-numbers inputs as hypotheses".
+- **General $n$:**
+  - a "prime reflection" lemma: if $q$ is prime with $(3n+4)/2 \le q \le 2n+1$, every $n$-set in $[1,q-1]$ is lonely;
+  - lonely whenever $\max V \le 1.9n$, for every $n$;
+  - all two-entry modifications of $[n]$; at most three doubling chains;
+  - Zhang's Question 8.4.
+- **19 runners ($K = 18$):** stated open. The text says that closing it "requires further product-bound reductions or stronger pruning".
+
+**Relation to our work.**
+
+1. Their gate list contains our closed gates 251 and 269 and the running gate 277. Our runs are independent recomputations of those three gates with our own code.
+2. Their bound, $561.98$, is about 89 nats below ours, $651.2$ (target $634.88$ plus $\ln 12252240$). Their forced divisor also exceeds our $\operatorname{lcm}(2,\ldots,18)$ by a factor of $144$. None of these refinements has been checked here.
+3. Our general-$n$ results (`general-n-all.md`, posted 2026-11-28) and theirs overlap. Our Theorem P uses the same threshold $2P \ge 3n+4$. Their reflection lemma, as stated, allows $\max V \le q-1$, which is larger than our $B_P(n) = \min(2n, 2P-2n-1)$ when $P < 2n$. For $n \le 128$ their statement is implied by our computation that every $n$-subset of $[1,2n]$ is lonely. Our headline range $1.98n$ is wider than their $1.9n$. The two were found independently, a day apart. Any write-up must cite both.
+
 ## 1. Search method and what was unreachable
 
 Searches made on 2026-11-25:
@@ -65,7 +102,8 @@ Unreachable hosts:
 | 14, 15 | 13, 14 | preprint, claim (cert.) | Allikvere, arXiv:2609.02604v2 (24 Sep 2026) [src]; re-checked here (Approach 7 of the problem file). Independent audit of the $\mathrm{LRC}(13)$ part: D. M. Thornton, Zenodo 10.5281/zenodo.22974881 (26 Sep 2026) [abs]. |
 | **16** | **15** | **claim (cert.), Zenodo only** | **J. Allikvere, "Sixteen lonely runners: manuscript, prime certificates, geometric proof sources, and audit code", Zenodo 10.5281/zenodo.23304361 (concept 10.5281/zenodo.23304360), created 2026-10-11, updated 2026-10-12, one version** [src: README, `paper.tex`, `main_*.tex`, `constants.tex`] |
 | **17** | **16** | **claim (cert.), conditional on 16** | **W. Toner, "Seventeen Lonely Runners, Assuming Sixteen", Zenodo 10.5281/zenodo.23552885, v1, 2026-10-22** [full PDF text] |
-| 18 | 17 | **open: no claim located** | — |
+| **18** | **17** | **claim (cert.), Zenodo only (found 2026-12-03)** | **D. H. Silver, "Unconditional computer-assisted proofs and Lean 4 verification of the lonely runner conjecture up to 18 runners", Zenodo 10.5281/zenodo.24641893 (v1.0.1, record 24662550, 2026-11-29)** [full PDF text; see §1.1] |
+| 19 | 18 | **open: no claim located** (2026-12-03) | — |
 
 Neither ProofAtlas nor the munim repository knows about the 16- and 17-runner
 claims:

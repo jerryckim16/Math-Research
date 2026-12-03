@@ -66,7 +66,8 @@ Literature checked on 2026-11-23. In step 2, arxiv.org and zenodo.org became rea
 | 15 | 14 | claimed (computer-assisted preprint) | Allikvere, same v2. Certificates: Zenodo 10.5281/zenodo.22667683. 2,137 CPU-hours | **[read]**; 4 of 71 gate certificates spot-checked (below) |
 | 16 | 15 | claimed (computer-assisted, Zenodo preprint) | J. Allikvere, *Sixteen lonely runners*, Zenodo 10.5281/zenodo.23304361 (2026-10-11) | metadata and manuscript source read (`notes/lonely-runner/literature.md`); all 59 gate certificates re-checked (rows, cascade, totals; `notes/lonely-runner/cert15.md`); level-one completeness independently checked at $p = 269, 281, 311, 313, 317, 331, 347, 349, 367$ (Approach 15) |
 | 17 | 16 | claimed, conditional on 16 runners (Zenodo preprint) | W. Toner, *Seventeen lonely runners, assuming sixteen*, Zenodo 10.5281/zenodo.23552885 (2026-10-22) | metadata and PDF read; not re-checked |
-| 18 | 17 | **open** (no located claim, 2026-11-25) | — | |
+| 18 | 17 | claimed (computer-assisted, Zenodo preprint, found 2026-12-03) | D. H. Silver, *Unconditional computer-assisted proofs and Lean 4 verification of the lonely runner conjecture up to 18 runners*, Zenodo 10.5281/zenodo.24641893 (v1.0.1, 2026-11-29): bound 561.98, divisor 1,764,322,560, 91 gates $\{31,53,71\}\cup([173,719]\setminus\{181\})$ | manuscript read (`notes/lonely-runner/literature.md` §1.1); certificates not checked. Our gates 251, 269 (and 277, running) are independent recomputations of three of its gates |
+| 19 | 18 | **open** (no located claim, 2026-12-03) | — | |
 
 Details from the primary texts:
 
@@ -105,7 +106,7 @@ Details from the primary texts:
 - Bedert (arXiv:2511.16636, 2025) proved $1/(2n) + 1/n^{5/3+o(1)}$. Cited in the [read] intro of arXiv:2604.23906.
 - Hu–Jing, "Near optimal gap in the lonely runner conjecture", arXiv:2610.23790 (Oct 2026), reportedly proves $(1+c)/(2n)$. [abstract]: seen via MathWorld only, not read.
 - None of these settles any finite case.
-- **Bounded speeds.** Tao (2018, Prop. 1.5): lonely if $v_n \le 1.2\,n$, for every $n$. Bohman–Peng and Pomerance: lonely if $n < v_n \le 2n - c(\log n)^2$, for sufficiently large $n$ (constants not explicit). Bonfioli (Zenodo 24189338, unrefereed): every $n$-set in $[1,2n]$ is lonely when $2n+1$ is prime (refereed here, correct). **Ours** (2026-11-26, proved): lonely if $v_n \le 2n+2-E(n) \approx \tfrac32 n$, hence if $v_n \le 1.47\,n$, for every $n$. Computed: every $n$-set in $[1,2n]$ is lonely for $n \le 51$. Details in `notes/lonely-runner/general-n.md`.
+- **Bounded speeds.** Tao (2018, Prop. 1.5): lonely if $v_n \le 1.2\,n$, for every $n$. Bohman–Peng and Pomerance: lonely if $n < v_n \le 2n - c(\log n)^2$, for sufficiently large $n$ (constants not explicit). Bonfioli (Zenodo 24189338, unrefereed): every $n$-set in $[1,2n]$ is lonely when $2n+1$ is prime (refereed here, correct). Silver (Zenodo 24641893, 2026-11-29, unrefereed, read): lonely if $\max V \le 1.9n$ for every $n$, via a "prime reflection" lemma; this was found independently of our Theorem P a day after it, and overlaps it (`literature.md` §1.1). **Ours** (2026-11-26, proved): lonely if $v_n \le 2n+2-E(n) \approx \tfrac32 n$, hence if $v_n \le 1.47\,n$, for every $n$. Computed: every $n$-set in $[1,2n]$ is lonely for $n \le 51$. Details in `notes/lonely-runner/general-n.md`.
 
 ### The finite reduction (exact hypotheses, from the read texts)
 
@@ -897,6 +898,8 @@ Scope: J. Allikvere's computer-assisted proofs of $\mathrm{LRC}(13)$ and $\mathr
 Our code is tested against brute force, but not formally verified. These reproduce *known* cases only. Nothing new is claimed.
 
 ## $\mathrm{LRC}(17)$ (18 runners): progress toward the first unclaimed case
+
+> **Update (2026-12-03).** $\mathrm{LRC}(17)$ is no longer unclaimed. D. H. Silver's Zenodo preprint 10.5281/zenodo.24641893 (2026-11-29, unrefereed) claims it with a product bound of $561.98$ and 91 gates (`notes/lonely-runner/literature.md` §1.1). The work below stays valid as independent work. Our closed gates 251 and 269 independently recompute two of its gates. The first case with no located claim is now $\mathrm{LRC}(18)$ (19 runners).
 
 Started 2026-11-25. This is the current focus. The results below were reviewed by the coordinator, with key steps re-derived and the checks re-run. Details are in the linked notes. Pages under `notes/lonely-runner/` that are marked **Draft** are not yet reviewed.
 
