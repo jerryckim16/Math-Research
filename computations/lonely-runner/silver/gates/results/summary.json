@@ -1,0 +1,5127 @@
+{
+ "clean_replays": {
+  "347": {
+   "bases": 71900,
+   "capped": 0,
+   "closing_level_hist": {
+    "2": 71215,
+    "3": 685
+   },
+   "covcheck": "COVCHECK k=17 p=347 rows 133547575 ok 133547575 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 16:35106 17:133512469",
+   "covcheck_rc": 0,
+   "his_orbits16": 30712,
+   "his_orbits17": 117996034,
+   "lvl1_witness": 0,
+   "open_after_all": 0,
+   "orbits_match": null,
+   "orbits_replayed": 20300,
+   "our_orbits16": -1,
+   "our_orbits17": -1,
+   "our_orbits_lt16": 0,
+   "pass": true,
+   "pipeline_rc": 0,
+   "q": 347,
+   "sample": "rows:20000/300",
+   "x2_bases": 71900,
+   "x2_open": 685,
+   "x3_bases": 685,
+   "x3_open": 0
+  },
+  "349": {
+   "bases": 72200,
+   "capped": 0,
+   "closing_level_hist": {
+    "2": 71741,
+    "3": 459
+   },
+   "covcheck": "COVCHECK k=17 p=349 rows 84989850 ok 84989850 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 16:19173 17:84970677",
+   "covcheck_rc": 0,
+   "his_orbits16": 17479,
+   "his_orbits17": 76570711,
+   "lvl1_witness": 0,
+   "open_after_all": 0,
+   "orbits_match": null,
+   "orbits_replayed": 20300,
+   "our_orbits16": -1,
+   "our_orbits17": -1,
+   "our_orbits_lt16": 0,
+   "pass": true,
+   "pipeline_rc": 0,
+   "q": 349,
+   "sample": "rows:20000/300",
+   "x2_bases": 72200,
+   "x2_open": 459,
+   "x3_bases": 459,
+   "x3_open": 0
+  },
+  "353": {
+   "bases": 72800,
+   "capped": 0,
+   "closing_level_hist": {
+    "2": 72394,
+    "3": 406
+   },
+   "covcheck": "COVCHECK k=17 p=353 rows 21832070 ok 21832070 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 16:3843 17:21828227",
+   "covcheck_rc": 0,
+   "his_orbits16": 3422,
+   "his_orbits17": 19537118,
+   "lvl1_witness": 0,
+   "open_after_all": 0,
+   "orbits_match": null,
+   "orbits_replayed": 20300,
+   "our_orbits16": -1,
+   "our_orbits17": -1,
+   "our_orbits_lt16": 0,
+   "pass": true,
+   "pipeline_rc": 0,
+   "q": 353,
+   "sample": "rows:20000/300",
+   "x2_bases": 72800,
+   "x2_open": 406,
+   "x3_bases": 406,
+   "x3_open": 0
+  },
+  "359": {
+   "bases": 73700,
+   "capped": 0,
+   "closing_level_hist": {
+    "2": 72898,
+    "3": 802
+   },
+   "covcheck": "COVCHECK k=17 p=359 rows 11818245 ok 11818245 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 16:3523 17:11814722",
+   "covcheck_rc": 0,
+   "his_orbits16": 3124,
+   "his_orbits17": 10580882,
+   "lvl1_witness": 0,
+   "open_after_all": 0,
+   "orbits_match": null,
+   "orbits_replayed": 20300,
+   "our_orbits16": -1,
+   "our_orbits17": -1,
+   "our_orbits_lt16": 0,
+   "pass": true,
+   "pipeline_rc": 0,
+   "q": 359,
+   "sample": "rows:20000/300",
+   "x2_bases": 73700,
+   "x2_open": 802,
+   "x3_bases": 802,
+   "x3_open": 0
+  },
+  "373": {
+   "bases": 75800,
+   "capped": 0,
+   "closing_level_hist": {
+    "2": 75457,
+    "3": 343
+   },
+   "covcheck": "COVCHECK k=17 p=373 rows 23558634 ok 23558634 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 16:3554 17:23555080",
+   "covcheck_rc": 0,
+   "his_orbits16": 3130,
+   "his_orbits17": 21262414,
+   "lvl1_witness": 0,
+   "open_after_all": 0,
+   "orbits_match": null,
+   "orbits_replayed": 20300,
+   "our_orbits16": -1,
+   "our_orbits17": -1,
+   "our_orbits_lt16": 0,
+   "pass": true,
+   "pipeline_rc": 0,
+   "q": 373,
+   "sample": "rows:20000/300",
+   "x2_bases": 75800,
+   "x2_open": 343,
+   "x3_bases": 343,
+   "x3_open": 0
+  },
+  "383": {
+   "bases": 77300,
+   "capped": 0,
+   "closing_level_hist": {
+    "2": 76672,
+    "3": 628
+   },
+   "covcheck": "COVCHECK k=17 p=383 rows 108701525 ok 108701525 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 16:22590 17:108678935",
+   "covcheck_rc": 0,
+   "his_orbits16": 21093,
+   "his_orbits17": 101201126,
+   "lvl1_witness": 0,
+   "open_after_all": 0,
+   "orbits_match": null,
+   "orbits_replayed": 20300,
+   "our_orbits16": -1,
+   "our_orbits17": -1,
+   "our_orbits_lt16": 0,
+   "pass": true,
+   "pipeline_rc": 0,
+   "q": 383,
+   "sample": "rows:20000/300",
+   "x2_bases": 77300,
+   "x2_open": 628,
+   "x3_bases": 628,
+   "x3_open": 0
+  },
+  "389": {
+   "bases": 78200,
+   "capped": 0,
+   "closing_level_hist": {
+    "2": 77706,
+    "3": 494
+   },
+   "covcheck": "COVCHECK k=17 p=389 rows 26117445 ok 26117445 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 16:4428 17:26113017",
+   "covcheck_rc": 0,
+   "his_orbits16": 3986,
+   "his_orbits17": 23529408,
+   "lvl1_witness": 0,
+   "open_after_all": 0,
+   "orbits_match": null,
+   "orbits_replayed": 20300,
+   "our_orbits16": -1,
+   "our_orbits17": -1,
+   "our_orbits_lt16": 0,
+   "pass": true,
+   "pipeline_rc": 0,
+   "q": 389,
+   "sample": "rows:20000/300",
+   "x2_bases": 78200,
+   "x2_open": 494,
+   "x3_bases": 494,
+   "x3_open": 0
+  },
+  "401": {
+   "bases": 80000,
+   "capped": 0,
+   "closing_level_hist": {
+    "2": 79250,
+    "3": 750
+   },
+   "covcheck": "COVCHECK k=17 p=401 rows 43892620 ok 43892620 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 16:6450 17:43886170",
+   "covcheck_rc": 0,
+   "his_orbits16": 5811,
+   "his_orbits17": 39605029,
+   "lvl1_witness": 0,
+   "open_after_all": 0,
+   "orbits_match": null,
+   "orbits_replayed": 20300,
+   "our_orbits16": -1,
+   "our_orbits17": -1,
+   "our_orbits_lt16": 0,
+   "pass": true,
+   "pipeline_rc": 0,
+   "q": 401,
+   "sample": "rows:20000/300",
+   "x2_bases": 80000,
+   "x2_open": 750,
+   "x3_bases": 750,
+   "x3_open": 0
+  },
+  "409": {
+   "bases": 81200,
+   "capped": 0,
+   "closing_level_hist": {
+    "2": 81071,
+    "3": 129
+   },
+   "covcheck": "COVCHECK k=17 p=409 rows 3405961 ok 3405961 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 16:332 17:3405629",
+   "covcheck_rc": 0,
+   "his_orbits16": 301,
+   "his_orbits17": 3100278,
+   "lvl1_witness": 0,
+   "open_after_all": 0,
+   "orbits_match": true,
+   "orbits_replayed": 20300,
+   "our_orbits16": 301,
+   "our_orbits17": 3100278,
+   "our_orbits_lt16": 0,
+   "pass": true,
+   "pipeline_rc": 0,
+   "q": 409,
+   "sample": "20000/300",
+   "x2_bases": 81200,
+   "x2_open": 129,
+   "x3_bases": 129,
+   "x3_open": 0
+  },
+  "419": {
+   "bases": 82700,
+   "capped": 0,
+   "closing_level_hist": {
+    "2": 82537,
+    "3": 163
+   },
+   "covcheck": "COVCHECK k=17 p=419 rows 7717279 ok 7717279 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 16:661 17:7716618",
+   "covcheck_rc": 0,
+   "his_orbits16": 618,
+   "his_orbits17": 7135175,
+   "lvl1_witness": 0,
+   "open_after_all": 0,
+   "orbits_match": true,
+   "orbits_replayed": 20300,
+   "our_orbits16": 618,
+   "our_orbits17": 7135175,
+   "our_orbits_lt16": 0,
+   "pass": true,
+   "pipeline_rc": 0,
+   "q": 419,
+   "sample": "20000/300",
+   "x2_bases": 82700,
+   "x2_open": 163,
+   "x3_bases": 163,
+   "x3_open": 0
+  },
+  "421": {
+   "bases": 83000,
+   "capped": 0,
+   "closing_level_hist": {
+    "2": 82799,
+    "3": 201
+   },
+   "covcheck": "COVCHECK k=17 p=421 rows 4673381 ok 4673381 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 16:386 17:4672995",
+   "covcheck_rc": 0,
+   "his_orbits16": 364,
+   "his_orbits17": 4341885,
+   "lvl1_witness": 0,
+   "open_after_all": 0,
+   "orbits_match": true,
+   "orbits_replayed": 20300,
+   "our_orbits16": 364,
+   "our_orbits17": 4341885,
+   "our_orbits_lt16": 0,
+   "pass": true,
+   "pipeline_rc": 0,
+   "q": 421,
+   "sample": "20000/300",
+   "x2_bases": 83000,
+   "x2_open": 201,
+   "x3_bases": 201,
+   "x3_open": 0
+  },
+  "431": {
+   "bases": 159360,
+   "capped": 0,
+   "closing_level_hist": {
+    "18": 1,
+    "2": 159354,
+    "3": 5
+   },
+   "covcheck": "COVCHECK k=17 p=431 rows 178004 ok 178004 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 16:7 17:177997",
+   "covcheck_rc": 0,
+   "his_orbits16": 7,
+   "his_orbits17": 157855,
+   "lvl1_witness": 0,
+   "open_after_all": 0,
+   "orbits_match": true,
+   "orbits_replayed": 157862,
+   "our_orbits16": 7,
+   "our_orbits17": 157855,
+   "our_orbits_lt16": 0,
+   "pass": true,
+   "pipeline_rc": 0,
+   "q": 431,
+   "sample": "all/all",
+   "x2_bases": 159360,
+   "x2_open": 6,
+   "x3_bases": 6,
+   "x3_open": 0
+  },
+  "433": {
+   "bases": 84800,
+   "capped": 0,
+   "closing_level_hist": {
+    "2": 84383,
+    "3": 417
+   },
+   "covcheck": "COVCHECK k=17 p=433 rows 44892235 ok 44892235 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 16:5217 17:44887018",
+   "covcheck_rc": 0,
+   "his_orbits16": 4696,
+   "his_orbits17": 40723029,
+   "lvl1_witness": 0,
+   "open_after_all": 0,
+   "orbits_match": null,
+   "orbits_replayed": 20300,
+   "our_orbits16": -1,
+   "our_orbits17": -1,
+   "our_orbits_lt16": 0,
+   "pass": true,
+   "pipeline_rc": 0,
+   "q": 433,
+   "sample": "rows:20000/300",
+   "x2_bases": 84800,
+   "x2_open": 417,
+   "x3_bases": 417,
+   "x3_open": 0
+  },
+  "439": {
+   "bases": 85700,
+   "capped": 0,
+   "closing_level_hist": {
+    "2": 85559,
+    "3": 141
+   },
+   "covcheck": "COVCHECK k=17 p=439 rows 8833675 ok 8833675 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 16:634 17:8833041",
+   "covcheck_rc": 0,
+   "his_orbits16": 612,
+   "his_orbits17": 8363606,
+   "lvl1_witness": 0,
+   "open_after_all": 0,
+   "orbits_match": true,
+   "orbits_replayed": 20300,
+   "our_orbits16": 612,
+   "our_orbits17": 8363606,
+   "our_orbits_lt16": 0,
+   "pass": true,
+   "pipeline_rc": 0,
+   "q": 439,
+   "sample": "20000/300",
+   "x2_bases": 85700,
+   "x2_open": 141,
+   "x3_bases": 141,
+   "x3_open": 0
+  },
+  "443": {
+   "bases": 61327,
+   "capped": 0,
+   "closing_level_hist": {
+    "2": 61267,
+    "3": 60
+   },
+   "covcheck": "COVCHECK k=17 p=443 rows 3279912 ok 3279912 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 16:199 17:3279713",
+   "covcheck_rc": 0,
+   "his_orbits16": 187,
+   "his_orbits17": 3011939,
+   "lvl1_witness": 0,
+   "open_after_all": 0,
+   "orbits_match": true,
+   "orbits_replayed": 20187,
+   "our_orbits16": 187,
+   "our_orbits17": 3011939,
+   "our_orbits_lt16": 0,
+   "pass": true,
+   "pipeline_rc": 0,
+   "q": 443,
+   "sample": "20000/300",
+   "x2_bases": 61327,
+   "x2_open": 60,
+   "x3_bases": 60,
+   "x3_open": 0
+  },
+  "449": {
+   "bases": 816273,
+   "capped": 0,
+   "closing_level_hist": {
+    "18": 1,
+    "2": 816138,
+    "3": 134
+   },
+   "covcheck": "COVCHECK k=17 p=449 rows 927154 ok 927154 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 16:62 17:927092",
+   "covcheck_rc": 0,
+   "his_orbits16": 54,
+   "his_orbits17": 804177,
+   "lvl1_witness": 0,
+   "open_after_all": 0,
+   "orbits_match": true,
+   "orbits_replayed": 804231,
+   "our_orbits16": 54,
+   "our_orbits17": 804177,
+   "our_orbits_lt16": 0,
+   "pass": true,
+   "pipeline_rc": 0,
+   "q": 449,
+   "sample": "all/all",
+   "x2_bases": 816273,
+   "x2_open": 135,
+   "x3_bases": 135,
+   "x3_open": 0
+  },
+  "457": {
+   "bases": 1442534,
+   "capped": 0,
+   "closing_level_hist": {
+    "18": 1,
+    "2": 1442474,
+    "3": 59
+   },
+   "covcheck": "COVCHECK k=17 p=457 rows 1569463 ok 1569463 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 16:102 17:1569361",
+   "covcheck_rc": 0,
+   "his_orbits16": 74,
+   "his_orbits17": 1425662,
+   "lvl1_witness": 0,
+   "open_after_all": 0,
+   "orbits_match": true,
+   "orbits_replayed": 1425736,
+   "our_orbits16": 74,
+   "our_orbits17": 1425662,
+   "our_orbits_lt16": 0,
+   "pass": true,
+   "pipeline_rc": 0,
+   "q": 457,
+   "sample": "all/all",
+   "x2_bases": 1442534,
+   "x2_open": 60,
+   "x3_bases": 60,
+   "x3_open": 0
+  },
+  "461": {
+   "bases": 1152307,
+   "capped": 0,
+   "closing_level_hist": {
+    "18": 1,
+    "2": 1152226,
+    "3": 80
+   },
+   "covcheck": "COVCHECK k=17 p=461 rows 1243646 ok 1243646 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 16:103 17:1243543",
+   "covcheck_rc": 0,
+   "his_orbits16": 86,
+   "his_orbits17": 1132527,
+   "lvl1_witness": 0,
+   "open_after_all": 0,
+   "orbits_match": true,
+   "orbits_replayed": 1132613,
+   "our_orbits16": 86,
+   "our_orbits17": 1132527,
+   "our_orbits_lt16": 0,
+   "pass": true,
+   "pipeline_rc": 0,
+   "q": 461,
+   "sample": "all/all",
+   "x2_bases": 1152307,
+   "x2_open": 81,
+   "x3_bases": 81,
+   "x3_open": 0
+  },
+  "463": {
+   "bases": 424701,
+   "capped": 0,
+   "closing_level_hist": {
+    "18": 1,
+    "2": 424696,
+    "3": 4
+   },
+   "covcheck": "COVCHECK k=17 p=463 rows 480265 ok 480265 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 16:7 17:480258",
+   "covcheck_rc": 0,
+   "his_orbits16": 7,
+   "his_orbits17": 423084,
+   "lvl1_witness": 0,
+   "open_after_all": 0,
+   "orbits_match": true,
+   "orbits_replayed": 423091,
+   "our_orbits16": 7,
+   "our_orbits17": 423084,
+   "our_orbits_lt16": 0,
+   "pass": true,
+   "pipeline_rc": 0,
+   "q": 463,
+   "sample": "all/all",
+   "x2_bases": 424701,
+   "x2_open": 5,
+   "x3_bases": 5,
+   "x3_open": 0
+  },
+  "467": {
+   "bases": 79303,
+   "capped": 0,
+   "closing_level_hist": {
+    "18": 1,
+    "2": 79302
+   },
+   "covcheck": "COVCHECK k=17 p=467 rows 88795 ok 88795 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 16:3 17:88792",
+   "covcheck_rc": 0,
+   "his_orbits16": 2,
+   "his_orbits17": 78837,
+   "lvl1_witness": 0,
+   "open_after_all": 0,
+   "orbits_match": true,
+   "orbits_replayed": 78839,
+   "our_orbits16": 2,
+   "our_orbits17": 78837,
+   "our_orbits_lt16": 0,
+   "pass": true,
+   "pipeline_rc": 0,
+   "q": 467,
+   "sample": "all/all",
+   "x2_bases": 79303,
+   "x2_open": 1,
+   "x3_bases": 1,
+   "x3_open": 0
+  },
+  "479": {
+   "bases": 181229,
+   "capped": 0,
+   "closing_level_hist": {
+    "18": 1,
+    "2": 181154,
+    "3": 74
+   },
+   "covcheck": "COVCHECK k=17 p=479 rows 188091 ok 188091 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 16:26 17:188065",
+   "covcheck_rc": 0,
+   "his_orbits16": 25,
+   "his_orbits17": 175254,
+   "lvl1_witness": 0,
+   "open_after_all": 0,
+   "orbits_match": true,
+   "orbits_replayed": 175279,
+   "our_orbits16": 25,
+   "our_orbits17": 175254,
+   "our_orbits_lt16": 0,
+   "pass": true,
+   "pipeline_rc": 0,
+   "q": 479,
+   "sample": "all/all",
+   "x2_bases": 181229,
+   "x2_open": 75,
+   "x3_bases": 75,
+   "x3_open": 0
+  },
+  "487": {
+   "bases": 729156,
+   "capped": 0,
+   "closing_level_hist": {
+    "18": 1,
+    "2": 729134,
+    "3": 20,
+    "9": 1
+   },
+   "covcheck": "COVCHECK k=17 p=487 rows 788281 ok 788281 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 16:44 17:788237",
+   "covcheck_rc": 0,
+   "his_orbits16": 40,
+   "his_orbits17": 719436,
+   "lvl1_witness": 0,
+   "open_after_all": 0,
+   "orbits_match": true,
+   "orbits_replayed": 719476,
+   "our_orbits16": 40,
+   "our_orbits17": 719436,
+   "our_orbits_lt16": 0,
+   "pass": true,
+   "pipeline_rc": 0,
+   "q": 487,
+   "sample": "all/all",
+   "x2_bases": 729156,
+   "x2_open": 22,
+   "x3_bases": 22,
+   "x3_open": 0
+  },
+  "491": {
+   "bases": 194518,
+   "capped": 0,
+   "closing_level_hist": {
+    "18": 1,
+    "2": 194499,
+    "3": 18
+   },
+   "covcheck": "COVCHECK k=17 p=491 rows 206653 ok 206653 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 16:6 17:206647",
+   "covcheck_rc": 0,
+   "his_orbits16": 6,
+   "his_orbits17": 193048,
+   "lvl1_witness": 0,
+   "open_after_all": 0,
+   "orbits_match": true,
+   "orbits_replayed": 193054,
+   "our_orbits16": 6,
+   "our_orbits17": 193048,
+   "our_orbits_lt16": 0,
+   "pass": true,
+   "pipeline_rc": 0,
+   "q": 491,
+   "sample": "all/all",
+   "x2_bases": 194518,
+   "x2_open": 19,
+   "x3_bases": 19,
+   "x3_open": 0
+  },
+  "499": {
+   "bases": 22474,
+   "capped": 0,
+   "closing_level_hist": {
+    "18": 1,
+    "2": 22473
+   },
+   "covcheck": "COVCHECK k=17 p=499 rows 24874 ok 24874 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 16:6 17:24868",
+   "covcheck_rc": 0,
+   "his_orbits16": 3,
+   "his_orbits17": 21727,
+   "lvl1_witness": 0,
+   "open_after_all": 0,
+   "orbits_match": true,
+   "orbits_replayed": 21730,
+   "our_orbits16": 3,
+   "our_orbits17": 21727,
+   "our_orbits_lt16": 0,
+   "pass": true,
+   "pipeline_rc": 0,
+   "q": 499,
+   "sample": "all/all",
+   "x2_bases": 22474,
+   "x2_open": 1,
+   "x3_bases": 1,
+   "x3_open": 0
+  },
+  "503": {
+   "bases": 2659,
+   "capped": 0,
+   "closing_level_hist": {
+    "18": 1,
+    "2": 2657,
+    "3": 1
+   },
+   "covcheck": "COVCHECK k=17 p=503 rows 2831 ok 2831 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 17:2831",
+   "covcheck_rc": 0,
+   "his_orbits16": 0,
+   "his_orbits17": 2659,
+   "lvl1_witness": 0,
+   "open_after_all": 0,
+   "orbits_match": true,
+   "orbits_replayed": 2659,
+   "our_orbits16": 0,
+   "our_orbits17": 2659,
+   "our_orbits_lt16": 0,
+   "pass": true,
+   "pipeline_rc": 0,
+   "q": 503,
+   "sample": "all/all",
+   "x2_bases": 2659,
+   "x2_open": 2,
+   "x3_bases": 2,
+   "x3_open": 0
+  },
+  "509": {
+   "bases": 153419,
+   "capped": 0,
+   "closing_level_hist": {
+    "18": 1,
+    "2": 153417,
+    "3": 1
+   },
+   "covcheck": "COVCHECK k=17 p=509 rows 165102 ok 165102 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 16:7 17:165095",
+   "covcheck_rc": 0,
+   "his_orbits16": 7,
+   "his_orbits17": 151641,
+   "lvl1_witness": 0,
+   "open_after_all": 0,
+   "orbits_match": true,
+   "orbits_replayed": 151648,
+   "our_orbits16": 7,
+   "our_orbits17": 151641,
+   "our_orbits_lt16": 0,
+   "pass": true,
+   "pipeline_rc": 0,
+   "q": 509,
+   "sample": "all/all",
+   "x2_bases": 153419,
+   "x2_open": 2,
+   "x3_bases": 2,
+   "x3_open": 0
+  },
+  "521": {
+   "bases": 3319,
+   "capped": 0,
+   "closing_level_hist": {
+    "18": 1,
+    "2": 3318
+   },
+   "covcheck": "COVCHECK k=17 p=521 rows 3487 ok 3487 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 17:3487",
+   "covcheck_rc": 0,
+   "his_orbits16": 0,
+   "his_orbits17": 3319,
+   "lvl1_witness": 0,
+   "open_after_all": 0,
+   "orbits_match": true,
+   "orbits_replayed": 3319,
+   "our_orbits16": 0,
+   "our_orbits17": 3319,
+   "our_orbits_lt16": 0,
+   "pass": true,
+   "pipeline_rc": 0,
+   "q": 521,
+   "sample": "all/all",
+   "x2_bases": 3319,
+   "x2_open": 1,
+   "x3_bases": 1,
+   "x3_open": 0
+  },
+  "523": {
+   "bases": 60621,
+   "capped": 0,
+   "closing_level_hist": {
+    "18": 1,
+    "2": 60610,
+    "3": 10
+   },
+   "covcheck": "COVCHECK k=17 p=523 rows 63168 ok 63168 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 16:3 17:63165",
+   "covcheck_rc": 0,
+   "his_orbits16": 3,
+   "his_orbits17": 59838,
+   "lvl1_witness": 0,
+   "open_after_all": 0,
+   "orbits_match": true,
+   "orbits_replayed": 59841,
+   "our_orbits16": 3,
+   "our_orbits17": 59838,
+   "our_orbits_lt16": 0,
+   "pass": true,
+   "pipeline_rc": 0,
+   "q": 523,
+   "sample": "all/all",
+   "x2_bases": 60621,
+   "x2_open": 11,
+   "x3_bases": 11,
+   "x3_open": 0
+  },
+  "541": {
+   "bases": 79054,
+   "capped": 0,
+   "closing_level_hist": {
+    "18": 1,
+    "2": 79052,
+    "9": 1
+   },
+   "covcheck": "COVCHECK k=17 p=541 rows 83263 ok 83263 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 17:83263",
+   "covcheck_rc": 0,
+   "his_orbits16": 0,
+   "his_orbits17": 79054,
+   "lvl1_witness": 0,
+   "open_after_all": 0,
+   "orbits_match": true,
+   "orbits_replayed": 79054,
+   "our_orbits16": 0,
+   "our_orbits17": 79054,
+   "our_orbits_lt16": 0,
+   "pass": true,
+   "pipeline_rc": 0,
+   "q": 541,
+   "sample": "all/all",
+   "x2_bases": 79054,
+   "x2_open": 2,
+   "x3_bases": 2,
+   "x3_open": 0
+  },
+  "547": {
+   "bases": 9355,
+   "capped": 0,
+   "closing_level_hist": {
+    "18": 1,
+    "2": 9354
+   },
+   "covcheck": "COVCHECK k=17 p=547 rows 10128 ok 10128 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 17:10128",
+   "covcheck_rc": 0,
+   "his_orbits16": 0,
+   "his_orbits17": 9355,
+   "lvl1_witness": 0,
+   "open_after_all": 0,
+   "orbits_match": true,
+   "orbits_replayed": 9355,
+   "our_orbits16": 0,
+   "our_orbits17": 9355,
+   "our_orbits_lt16": 0,
+   "pass": true,
+   "pipeline_rc": 0,
+   "q": 547,
+   "sample": "all/all",
+   "x2_bases": 9355,
+   "x2_open": 1,
+   "x3_bases": 1,
+   "x3_open": 0
+  },
+  "557": {
+   "bases": 1747,
+   "capped": 0,
+   "closing_level_hist": {
+    "18": 1,
+    "2": 1745,
+    "3": 1
+   },
+   "covcheck": "COVCHECK k=17 p=557 rows 1836 ok 1836 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 17:1836",
+   "covcheck_rc": 0,
+   "his_orbits16": 0,
+   "his_orbits17": 1747,
+   "lvl1_witness": 0,
+   "open_after_all": 0,
+   "orbits_match": true,
+   "orbits_replayed": 1747,
+   "our_orbits16": 0,
+   "our_orbits17": 1747,
+   "our_orbits_lt16": 0,
+   "pass": true,
+   "pipeline_rc": 0,
+   "q": 557,
+   "sample": "all/all",
+   "x2_bases": 1747,
+   "x2_open": 2,
+   "x3_bases": 2,
+   "x3_open": 0
+  },
+  "563": {
+   "bases": 2797,
+   "capped": 0,
+   "closing_level_hist": {
+    "18": 1,
+    "2": 2796
+   },
+   "covcheck": "COVCHECK k=17 p=563 rows 2912 ok 2912 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 17:2912",
+   "covcheck_rc": 0,
+   "his_orbits16": 0,
+   "his_orbits17": 2797,
+   "lvl1_witness": 0,
+   "open_after_all": 0,
+   "orbits_match": true,
+   "orbits_replayed": 2797,
+   "our_orbits16": 0,
+   "our_orbits17": 2797,
+   "our_orbits_lt16": 0,
+   "pass": true,
+   "pipeline_rc": 0,
+   "q": 563,
+   "sample": "all/all",
+   "x2_bases": 2797,
+   "x2_open": 1,
+   "x3_bases": 1,
+   "x3_open": 0
+  },
+  "569": {
+   "bases": 591,
+   "capped": 0,
+   "closing_level_hist": {
+    "18": 1,
+    "2": 590
+   },
+   "covcheck": "COVCHECK k=17 p=569 rows 315 ok 315 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 16:1 17:314",
+   "covcheck_rc": 0,
+   "his_orbits16": 1,
+   "his_orbits17": 307,
+   "lvl1_witness": 0,
+   "open_after_all": 0,
+   "orbits_match": true,
+   "orbits_replayed": 308,
+   "our_orbits16": 1,
+   "our_orbits17": 307,
+   "our_orbits_lt16": 0,
+   "pass": true,
+   "pipeline_rc": 0,
+   "q": 569,
+   "sample": "all/all",
+   "x2_bases": 591,
+   "x2_open": 1,
+   "x3_bases": 1,
+   "x3_open": 0
+  },
+  "571": {
+   "bases": 363,
+   "capped": 0,
+   "closing_level_hist": {
+    "18": 1,
+    "2": 362
+   },
+   "covcheck": "COVCHECK k=17 p=571 rows 384 ok 384 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 17:384",
+   "covcheck_rc": 0,
+   "his_orbits16": 0,
+   "his_orbits17": 363,
+   "lvl1_witness": 0,
+   "open_after_all": 0,
+   "orbits_match": true,
+   "orbits_replayed": 363,
+   "our_orbits16": 0,
+   "our_orbits17": 363,
+   "our_orbits_lt16": 0,
+   "pass": true,
+   "pipeline_rc": 0,
+   "q": 571,
+   "sample": "all/all",
+   "x2_bases": 363,
+   "x2_open": 1,
+   "x3_bases": 1,
+   "x3_open": 0
+  },
+  "577": {
+   "bases": 3949,
+   "capped": 0,
+   "closing_level_hist": {
+    "18": 1,
+    "2": 3948
+   },
+   "covcheck": "COVCHECK k=17 p=577 rows 4309 ok 4309 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 17:4309",
+   "covcheck_rc": 0,
+   "his_orbits16": 0,
+   "his_orbits17": 3949,
+   "lvl1_witness": 0,
+   "open_after_all": 0,
+   "orbits_match": true,
+   "orbits_replayed": 3949,
+   "our_orbits16": 0,
+   "our_orbits17": 3949,
+   "our_orbits_lt16": 0,
+   "pass": true,
+   "pipeline_rc": 0,
+   "q": 577,
+   "sample": "all/all",
+   "x2_bases": 3949,
+   "x2_open": 1,
+   "x3_bases": 1,
+   "x3_open": 0
+  },
+  "587": {
+   "bases": 182,
+   "capped": 0,
+   "closing_level_hist": {
+    "18": 1,
+    "2": 181
+   },
+   "covcheck": "COVCHECK k=17 p=587 rows 185 ok 185 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 17:185",
+   "covcheck_rc": 0,
+   "his_orbits16": 0,
+   "his_orbits17": 182,
+   "lvl1_witness": 0,
+   "open_after_all": 0,
+   "orbits_match": true,
+   "orbits_replayed": 182,
+   "our_orbits16": 0,
+   "our_orbits17": 182,
+   "our_orbits_lt16": 0,
+   "pass": true,
+   "pipeline_rc": 0,
+   "q": 587,
+   "sample": "all/all",
+   "x2_bases": 182,
+   "x2_open": 1,
+   "x3_bases": 1,
+   "x3_open": 0
+  },
+  "593": {
+   "bases": 55,
+   "capped": 0,
+   "closing_level_hist": {
+    "18": 1,
+    "2": 54
+   },
+   "covcheck": "COVCHECK k=17 p=593 rows 55 ok 55 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 17:55",
+   "covcheck_rc": 0,
+   "his_orbits16": 0,
+   "his_orbits17": 55,
+   "lvl1_witness": 0,
+   "open_after_all": 0,
+   "orbits_match": true,
+   "orbits_replayed": 55,
+   "our_orbits16": 0,
+   "our_orbits17": 55,
+   "our_orbits_lt16": 0,
+   "pass": true,
+   "pipeline_rc": 0,
+   "q": 593,
+   "sample": "all/all",
+   "x2_bases": 55,
+   "x2_open": 1,
+   "x3_bases": 1,
+   "x3_open": 0
+  },
+  "599": {
+   "bases": 201,
+   "capped": 0,
+   "closing_level_hist": {
+    "18": 1,
+    "2": 200
+   },
+   "covcheck": "COVCHECK k=17 p=599 rows 214 ok 214 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 17:214",
+   "covcheck_rc": 0,
+   "his_orbits16": 0,
+   "his_orbits17": 201,
+   "lvl1_witness": 0,
+   "open_after_all": 0,
+   "orbits_match": true,
+   "orbits_replayed": 201,
+   "our_orbits16": 0,
+   "our_orbits17": 201,
+   "our_orbits_lt16": 0,
+   "pass": true,
+   "pipeline_rc": 0,
+   "q": 599,
+   "sample": "all/all",
+   "x2_bases": 201,
+   "x2_open": 1,
+   "x3_bases": 1,
+   "x3_open": 0
+  },
+  "601": {
+   "bases": 160,
+   "capped": 0,
+   "closing_level_hist": {
+    "18": 1,
+    "2": 159
+   },
+   "covcheck": "COVCHECK k=17 p=601 rows 166 ok 166 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 17:166",
+   "covcheck_rc": 0,
+   "his_orbits16": 0,
+   "his_orbits17": 160,
+   "lvl1_witness": 0,
+   "open_after_all": 0,
+   "orbits_match": true,
+   "orbits_replayed": 160,
+   "our_orbits16": 0,
+   "our_orbits17": 160,
+   "our_orbits_lt16": 0,
+   "pass": true,
+   "pipeline_rc": 0,
+   "q": 601,
+   "sample": "all/all",
+   "x2_bases": 160,
+   "x2_open": 1,
+   "x3_bases": 1,
+   "x3_open": 0
+  },
+  "607": {
+   "bases": 93,
+   "capped": 0,
+   "closing_level_hist": {
+    "18": 1,
+    "2": 92
+   },
+   "covcheck": "COVCHECK k=17 p=607 rows 97 ok 97 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 17:97",
+   "covcheck_rc": 0,
+   "his_orbits16": 0,
+   "his_orbits17": 93,
+   "lvl1_witness": 0,
+   "open_after_all": 0,
+   "orbits_match": true,
+   "orbits_replayed": 93,
+   "our_orbits16": 0,
+   "our_orbits17": 93,
+   "our_orbits_lt16": 0,
+   "pass": true,
+   "pipeline_rc": 0,
+   "q": 607,
+   "sample": "all/all",
+   "x2_bases": 93,
+   "x2_open": 1,
+   "x3_bases": 1,
+   "x3_open": 0
+  },
+  "613": {
+   "bases": 1835,
+   "capped": 0,
+   "closing_level_hist": {
+    "18": 1,
+    "2": 1833,
+    "3": 1
+   },
+   "covcheck": "COVCHECK k=17 p=613 rows 1858 ok 1858 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 17:1858",
+   "covcheck_rc": 0,
+   "his_orbits16": 0,
+   "his_orbits17": 1835,
+   "lvl1_witness": 0,
+   "open_after_all": 0,
+   "orbits_match": true,
+   "orbits_replayed": 1835,
+   "our_orbits16": 0,
+   "our_orbits17": 1835,
+   "our_orbits_lt16": 0,
+   "pass": true,
+   "pipeline_rc": 0,
+   "q": 613,
+   "sample": "all/all",
+   "x2_bases": 1835,
+   "x2_open": 2,
+   "x3_bases": 2,
+   "x3_open": 0
+  },
+  "617": {
+   "bases": 1738,
+   "capped": 0,
+   "closing_level_hist": {
+    "18": 1,
+    "2": 1737
+   },
+   "covcheck": "COVCHECK k=17 p=617 rows 1443 ok 1443 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 16:1 17:1442",
+   "covcheck_rc": 0,
+   "his_orbits16": 1,
+   "his_orbits17": 1430,
+   "lvl1_witness": 0,
+   "open_after_all": 0,
+   "orbits_match": true,
+   "orbits_replayed": 1431,
+   "our_orbits16": 1,
+   "our_orbits17": 1430,
+   "our_orbits_lt16": 0,
+   "pass": true,
+   "pipeline_rc": 0,
+   "q": 617,
+   "sample": "all/all",
+   "x2_bases": 1738,
+   "x2_open": 1,
+   "x3_bases": 1,
+   "x3_open": 0
+  },
+  "619": {
+   "bases": 464,
+   "capped": 0,
+   "closing_level_hist": {
+    "18": 1,
+    "2": 461,
+    "3": 2
+   },
+   "covcheck": "COVCHECK k=17 p=619 rows 469 ok 469 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 17:469",
+   "covcheck_rc": 0,
+   "his_orbits16": 0,
+   "his_orbits17": 464,
+   "lvl1_witness": 0,
+   "open_after_all": 0,
+   "orbits_match": true,
+   "orbits_replayed": 464,
+   "our_orbits16": 0,
+   "our_orbits17": 464,
+   "our_orbits_lt16": 0,
+   "pass": true,
+   "pipeline_rc": 0,
+   "q": 619,
+   "sample": "all/all",
+   "x2_bases": 464,
+   "x2_open": 3,
+   "x3_bases": 3,
+   "x3_open": 0
+  },
+  "631": {
+   "bases": 176,
+   "capped": 0,
+   "closing_level_hist": {
+    "18": 1,
+    "2": 175
+   },
+   "covcheck": "COVCHECK k=17 p=631 rows 180 ok 180 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 17:180",
+   "covcheck_rc": 0,
+   "his_orbits16": 0,
+   "his_orbits17": 176,
+   "lvl1_witness": 0,
+   "open_after_all": 0,
+   "orbits_match": true,
+   "orbits_replayed": 176,
+   "our_orbits16": 0,
+   "our_orbits17": 176,
+   "our_orbits_lt16": 0,
+   "pass": true,
+   "pipeline_rc": 0,
+   "q": 631,
+   "sample": "all/all",
+   "x2_bases": 176,
+   "x2_open": 1,
+   "x3_bases": 1,
+   "x3_open": 0
+  },
+  "641": {
+   "bases": 96,
+   "capped": 0,
+   "closing_level_hist": {
+    "18": 1,
+    "2": 95
+   },
+   "covcheck": "COVCHECK k=17 p=641 rows 96 ok 96 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 17:96",
+   "covcheck_rc": 0,
+   "his_orbits16": 0,
+   "his_orbits17": 96,
+   "lvl1_witness": 0,
+   "open_after_all": 0,
+   "orbits_match": true,
+   "orbits_replayed": 96,
+   "our_orbits16": 0,
+   "our_orbits17": 96,
+   "our_orbits_lt16": 0,
+   "pass": true,
+   "pipeline_rc": 0,
+   "q": 641,
+   "sample": "all/all",
+   "x2_bases": 96,
+   "x2_open": 1,
+   "x3_bases": 1,
+   "x3_open": 0
+  },
+  "643": {
+   "bases": 41,
+   "capped": 0,
+   "closing_level_hist": {
+    "18": 1,
+    "2": 39,
+    "3": 1
+   },
+   "covcheck": "COVCHECK k=17 p=643 rows 41 ok 41 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 17:41",
+   "covcheck_rc": 0,
+   "his_orbits16": 0,
+   "his_orbits17": 41,
+   "lvl1_witness": 0,
+   "open_after_all": 0,
+   "orbits_match": true,
+   "orbits_replayed": 41,
+   "our_orbits16": 0,
+   "our_orbits17": 41,
+   "our_orbits_lt16": 0,
+   "pass": true,
+   "pipeline_rc": 0,
+   "q": 643,
+   "sample": "all/all",
+   "x2_bases": 41,
+   "x2_open": 2,
+   "x3_bases": 2,
+   "x3_open": 0
+  },
+  "647": {
+   "bases": 10,
+   "capped": 0,
+   "closing_level_hist": {
+    "18": 1,
+    "2": 9
+   },
+   "covcheck": "COVCHECK k=17 p=647 rows 11 ok 11 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 17:11",
+   "covcheck_rc": 0,
+   "his_orbits16": 0,
+   "his_orbits17": 10,
+   "lvl1_witness": 0,
+   "open_after_all": 0,
+   "orbits_match": true,
+   "orbits_replayed": 10,
+   "our_orbits16": 0,
+   "our_orbits17": 10,
+   "our_orbits_lt16": 0,
+   "pass": true,
+   "pipeline_rc": 0,
+   "q": 647,
+   "sample": "all/all",
+   "x2_bases": 10,
+   "x2_open": 1,
+   "x3_bases": 1,
+   "x3_open": 0
+  },
+  "653": {
+   "bases": 36,
+   "capped": 0,
+   "closing_level_hist": {
+    "18": 1,
+    "2": 35
+   },
+   "covcheck": "COVCHECK k=17 p=653 rows 37 ok 37 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 17:37",
+   "covcheck_rc": 0,
+   "his_orbits16": 0,
+   "his_orbits17": 36,
+   "lvl1_witness": 0,
+   "open_after_all": 0,
+   "orbits_match": true,
+   "orbits_replayed": 36,
+   "our_orbits16": 0,
+   "our_orbits17": 36,
+   "our_orbits_lt16": 0,
+   "pass": true,
+   "pipeline_rc": 0,
+   "q": 653,
+   "sample": "all/all",
+   "x2_bases": 36,
+   "x2_open": 1,
+   "x3_bases": 1,
+   "x3_open": 0
+  },
+  "659": {
+   "bases": 42,
+   "capped": 0,
+   "closing_level_hist": {
+    "18": 1,
+    "2": 40,
+    "3": 1
+   },
+   "covcheck": "COVCHECK k=17 p=659 rows 42 ok 42 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 17:42",
+   "covcheck_rc": 0,
+   "his_orbits16": 0,
+   "his_orbits17": 42,
+   "lvl1_witness": 0,
+   "open_after_all": 0,
+   "orbits_match": true,
+   "orbits_replayed": 42,
+   "our_orbits16": 0,
+   "our_orbits17": 42,
+   "our_orbits_lt16": 0,
+   "pass": true,
+   "pipeline_rc": 0,
+   "q": 659,
+   "sample": "all/all",
+   "x2_bases": 42,
+   "x2_open": 2,
+   "x3_bases": 2,
+   "x3_open": 0
+  },
+  "661": {
+   "bases": 23,
+   "capped": 0,
+   "closing_level_hist": {
+    "18": 1,
+    "2": 22
+   },
+   "covcheck": "COVCHECK k=17 p=661 rows 23 ok 23 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 17:23",
+   "covcheck_rc": 0,
+   "his_orbits16": 0,
+   "his_orbits17": 23,
+   "lvl1_witness": 0,
+   "open_after_all": 0,
+   "orbits_match": true,
+   "orbits_replayed": 23,
+   "our_orbits16": 0,
+   "our_orbits17": 23,
+   "our_orbits_lt16": 0,
+   "pass": true,
+   "pipeline_rc": 0,
+   "q": 661,
+   "sample": "all/all",
+   "x2_bases": 23,
+   "x2_open": 1,
+   "x3_bases": 1,
+   "x3_open": 0
+  },
+  "673": {
+   "bases": 10,
+   "capped": 0,
+   "closing_level_hist": {
+    "18": 1,
+    "2": 9
+   },
+   "covcheck": "COVCHECK k=17 p=673 rows 10 ok 10 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 17:10",
+   "covcheck_rc": 0,
+   "his_orbits16": 0,
+   "his_orbits17": 10,
+   "lvl1_witness": 0,
+   "open_after_all": 0,
+   "orbits_match": true,
+   "orbits_replayed": 10,
+   "our_orbits16": 0,
+   "our_orbits17": 10,
+   "our_orbits_lt16": 0,
+   "pass": true,
+   "pipeline_rc": 0,
+   "q": 673,
+   "sample": "all/all",
+   "x2_bases": 10,
+   "x2_open": 1,
+   "x3_bases": 1,
+   "x3_open": 0
+  },
+  "677": {
+   "bases": 2,
+   "capped": 0,
+   "closing_level_hist": {
+    "18": 1,
+    "2": 1
+   },
+   "covcheck": "COVCHECK k=17 p=677 rows 2 ok 2 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 17:2",
+   "covcheck_rc": 0,
+   "his_orbits16": 0,
+   "his_orbits17": 2,
+   "lvl1_witness": 0,
+   "open_after_all": 0,
+   "orbits_match": true,
+   "orbits_replayed": 2,
+   "our_orbits16": 0,
+   "our_orbits17": 2,
+   "our_orbits_lt16": 0,
+   "pass": true,
+   "pipeline_rc": 0,
+   "q": 677,
+   "sample": "all/all",
+   "x2_bases": 2,
+   "x2_open": 1,
+   "x3_bases": 1,
+   "x3_open": 0
+  },
+  "683": {
+   "bases": 2,
+   "capped": 0,
+   "closing_level_hist": {
+    "18": 1,
+    "2": 1
+   },
+   "covcheck": "COVCHECK k=17 p=683 rows 2 ok 2 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 17:2",
+   "covcheck_rc": 0,
+   "his_orbits16": 0,
+   "his_orbits17": 2,
+   "lvl1_witness": 0,
+   "open_after_all": 0,
+   "orbits_match": true,
+   "orbits_replayed": 2,
+   "our_orbits16": 0,
+   "our_orbits17": 2,
+   "our_orbits_lt16": 0,
+   "pass": true,
+   "pipeline_rc": 0,
+   "q": 683,
+   "sample": "all/all",
+   "x2_bases": 2,
+   "x2_open": 1,
+   "x3_bases": 1,
+   "x3_open": 0
+  },
+  "691": {
+   "bases": 64,
+   "capped": 0,
+   "closing_level_hist": {
+    "18": 1,
+    "2": 63
+   },
+   "covcheck": "COVCHECK k=17 p=691 rows 67 ok 67 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 17:67",
+   "covcheck_rc": 0,
+   "his_orbits16": 0,
+   "his_orbits17": 64,
+   "lvl1_witness": 0,
+   "open_after_all": 0,
+   "orbits_match": true,
+   "orbits_replayed": 64,
+   "our_orbits16": 0,
+   "our_orbits17": 64,
+   "our_orbits_lt16": 0,
+   "pass": true,
+   "pipeline_rc": 0,
+   "q": 691,
+   "sample": "all/all",
+   "x2_bases": 64,
+   "x2_open": 1,
+   "x3_bases": 1,
+   "x3_open": 0
+  },
+  "701": {
+   "bases": 4,
+   "capped": 0,
+   "closing_level_hist": {
+    "18": 1,
+    "2": 3
+   },
+   "covcheck": "COVCHECK k=17 p=701 rows 4 ok 4 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 17:4",
+   "covcheck_rc": 0,
+   "his_orbits16": 0,
+   "his_orbits17": 4,
+   "lvl1_witness": 0,
+   "open_after_all": 0,
+   "orbits_match": true,
+   "orbits_replayed": 4,
+   "our_orbits16": 0,
+   "our_orbits17": 4,
+   "our_orbits_lt16": 0,
+   "pass": true,
+   "pipeline_rc": 0,
+   "q": 701,
+   "sample": "all/all",
+   "x2_bases": 4,
+   "x2_open": 1,
+   "x3_bases": 1,
+   "x3_open": 0
+  },
+  "709": {
+   "bases": 18,
+   "capped": 0,
+   "closing_level_hist": {
+    "18": 1,
+    "2": 17
+   },
+   "covcheck": "COVCHECK k=17 p=709 rows 18 ok 18 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 17:18",
+   "covcheck_rc": 0,
+   "his_orbits16": 0,
+   "his_orbits17": 18,
+   "lvl1_witness": 0,
+   "open_after_all": 0,
+   "orbits_match": true,
+   "orbits_replayed": 18,
+   "our_orbits16": 0,
+   "our_orbits17": 18,
+   "our_orbits_lt16": 0,
+   "pass": true,
+   "pipeline_rc": 0,
+   "q": 709,
+   "sample": "all/all",
+   "x2_bases": 18,
+   "x2_open": 1,
+   "x3_bases": 1,
+   "x3_open": 0
+  },
+  "719": {
+   "bases": 1,
+   "capped": 0,
+   "closing_level_hist": {
+    "18": 1,
+    "2": 0
+   },
+   "covcheck": "COVCHECK k=17 p=719 rows 1 ok 1 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 17:1",
+   "covcheck_rc": 0,
+   "his_orbits16": 0,
+   "his_orbits17": 1,
+   "lvl1_witness": 0,
+   "open_after_all": 0,
+   "orbits_match": true,
+   "orbits_replayed": 1,
+   "our_orbits16": 0,
+   "our_orbits17": 1,
+   "our_orbits_lt16": 0,
+   "pass": true,
+   "pipeline_rc": 0,
+   "q": 719,
+   "sample": "all/all",
+   "x2_bases": 1,
+   "x2_open": 1,
+   "x3_bases": 1,
+   "x3_open": 0
+  }
+ },
+ "coverage": [
+  {
+   "checks": [],
+   "codes": "L",
+   "ledger_sha256": "match",
+   "page_arithmetic": "ok",
+   "q": 31,
+   "route": "small-prime-tree"
+  },
+  {
+   "checks": [],
+   "codes": "L",
+   "ledger_sha256": "match",
+   "page_arithmetic": "ok",
+   "q": 53,
+   "route": "small-prime-tree"
+  },
+  {
+   "checks": [],
+   "codes": "L",
+   "ledger_sha256": "match",
+   "page_arithmetic": "ok",
+   "q": 71,
+   "route": "small-prime-tree"
+  },
+  {
+   "checks": [
+    "tau17 equal (ours 14, his 14)",
+    "<=16-class orbit set: ours EQUAL to his (36157736 orbits, sha256 780c67360c845bb7)",
+    "full level one (ours): 1266310054 orbits {14: 1305, 15: 384138, 16: 35772293, 17: 1230152318}; <=16 counts equal; orbits <= his rows at every size: yes",
+    "replay f1_173: 300 rows, 25800 bases, all close (levels {'2': 13608, '3': 12030, '9': 162})",
+    "replay f2_173: 20 rows, 3000 bases, all close (levels {'2': 0, '3': 2736, '9': 264})",
+    "replay f3_173: 5 rows, 2000 bases, all close (levels {'2': 0, '9': 2000})",
+    "tight base (1..17) alone: closes, closing level ['18']; covcheck: 1 ok 1 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 17:1"
+   ],
+   "codes": "L T O16 O17 R-s Tt",
+   "ledger_sha256": "match",
+   "page_arithmetic": "ok",
+   "q": 173,
+   "route": "census-a"
+  },
+  {
+   "checks": [
+    "tau17 equal (ours 14, his 14)",
+    "<=16-class orbit set: ours EQUAL to his (4517983 orbits, sha256 148d5b5f2c60a3f6)",
+    "replay f1_179: 300 rows, 26700 bases, all close (levels {'2': 18506, '3': 8149, '9': 45})",
+    "replay f2_179: 20 rows, 3000 bases, all close (levels {'2': 0, '3': 2868, '9': 132})",
+    "replay f3_179: 4 rows, 2000 bases, all close (levels {'2': 0, '9': 2000})",
+    "tight base (1..17) alone: closes, closing level ['18']; covcheck: 1 ok 1 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 17:1"
+   ],
+   "codes": "L T O16 R-s Tt",
+   "ledger_sha256": "match",
+   "page_arithmetic": "ok",
+   "q": 179,
+   "route": "census-a"
+  },
+  {
+   "checks": [
+    "tau17 equal (ours 13, his 13)",
+    "tight base (1..17) alone: closes, closing level ['18']; covcheck: 1 ok 0 bad_range 0 not_cover 0 not_minimal 1 dup_class 0 sizes"
+   ],
+   "codes": "L T Tt",
+   "ledger_sha256": "match",
+   "page_arithmetic": "ok",
+   "q": 191,
+   "route": "census-a"
+  },
+  {
+   "checks": [
+    "tau17 equal (ours 13, his 13)",
+    "tight base (1..17) alone: closes, closing level ['18']; covcheck: 1 ok 1 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 17:1"
+   ],
+   "codes": "L T Tt",
+   "ledger_sha256": "match",
+   "page_arithmetic": "ok",
+   "q": 193,
+   "route": "census-a"
+  },
+  {
+   "checks": [
+    "tau17 equal (ours 14, his 14)",
+    "<=16-class orbit set: ours EQUAL to his (9469889 orbits, sha256 3a49b4445c693e63)",
+    "replay f1_197: 300 rows, 29400 bases, all close (levels {'2': 22809, '3': 6573, '9': 18})",
+    "replay f2_197: 20 rows, 3000 bases, all close (levels {'2': 0, '3': 2903, '9': 97})",
+    "replay f3_197: 3 rows, 2000 bases, all close (levels {'2': 0, '9': 2000})",
+    "tight base (1..17) alone: closes, closing level ['18']; covcheck: 1 ok 1 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 17:1"
+   ],
+   "codes": "L T O16 R-s Tt",
+   "ledger_sha256": "match",
+   "page_arithmetic": "ok",
+   "q": 197,
+   "route": "census-a"
+  },
+  {
+   "checks": [
+    "tau17 equal (ours 13, his 13)",
+    "tight base (1..17) alone: closes, closing level ['18']; covcheck: 1 ok 0 bad_range 0 not_cover 0 not_minimal 1 dup_class 0 sizes"
+   ],
+   "codes": "L T Tt",
+   "ledger_sha256": "match",
+   "page_arithmetic": "ok",
+   "q": 199,
+   "route": "census-a"
+  },
+  {
+   "checks": [
+    "tau17 equal (ours 14, his 14)",
+    "<=16-class orbit set: ours EQUAL to his (5412429 orbits, sha256 882a39fa10b5e21a)",
+    "replay f1_211: 300 rows, 31500 bases, all close (levels {'2': 26065, '3': 5422, '9': 13})",
+    "replay f2_211: 20 rows, 3000 bases, all close (levels {'2': 0, '3': 2931, '9': 69})",
+    "replay f3_211: 3 rows, 2000 bases, all close (levels {'2': 0, '9': 2000})",
+    "tight base (1..17) alone: closes, closing level ['18']; covcheck: 1 ok 1 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 17:1"
+   ],
+   "codes": "L T O16 R-s Tt",
+   "ledger_sha256": "match",
+   "page_arithmetic": "ok",
+   "q": 211,
+   "route": "census-a"
+  },
+  {
+   "checks": [
+    "tau17 equal (ours 14, his 14)",
+    "tight base (1..17) alone: closes, closing level ['18']; covcheck: 1 ok 1 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 17:1"
+   ],
+   "codes": "L T Tt",
+   "ledger_sha256": "match",
+   "page_arithmetic": "ok",
+   "q": 223,
+   "route": "census-a"
+  },
+  {
+   "checks": [
+    "tau17 equal (ours 14, his 14)",
+    "tight base (1..17) alone: closes, closing level ['18']; covcheck: 1 ok 1 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 17:1"
+   ],
+   "codes": "L T Tt",
+   "ledger_sha256": "match",
+   "page_arithmetic": "ok",
+   "q": 227,
+   "route": "census-a"
+  },
+  {
+   "checks": [
+    "tau17 equal (ours 14, his 14)",
+    "tight base (1..17) alone: closes, closing level ['18']; covcheck: 1 ok 1 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 17:1"
+   ],
+   "codes": "L T Tt",
+   "ledger_sha256": "match",
+   "page_arithmetic": "ok",
+   "q": 229,
+   "route": "census-a"
+  },
+  {
+   "checks": [
+    "tau17 equal (ours 14, his 14)",
+    "tight base (1..17) alone: closes, closing level ['18']; covcheck: 1 ok 1 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 17:1"
+   ],
+   "codes": "L T Tt",
+   "ledger_sha256": "match",
+   "page_arithmetic": "ok",
+   "q": 233,
+   "route": "census-a"
+  },
+  {
+   "checks": [
+    "tau17 equal (ours 14, his 14)",
+    "tight base (1..17) alone: closes, closing level ['18']; covcheck: 1 ok 1 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 17:1"
+   ],
+   "codes": "L T Tt",
+   "ledger_sha256": "match",
+   "page_arithmetic": "ok",
+   "q": 239,
+   "route": "census-a"
+  },
+  {
+   "checks": [
+    "tau17 equal (ours 14, his 14)",
+    "tight base (1..17) alone: closes, closing level ['18']; covcheck: 1 ok 1 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 17:1"
+   ],
+   "codes": "L T Tt",
+   "ledger_sha256": "match",
+   "page_arithmetic": "ok",
+   "q": 241,
+   "route": "census-a"
+  },
+  {
+   "checks": [
+    "tau17 equal (ours 15, his 15)",
+    "<=16-class orbit set: ours EQUAL to his (1273316 orbits, sha256 e4044540ae6e0c05)",
+    "<=16 orbit counts by size equal; 17-class: our 481355971 orbits <= his 592569438 rows (ok); our full gate closes",
+    "replay f1_251: 300 rows, 37500 bases, all close (levels {'2': 34386, '3': 3114})",
+    "replay f2_251: 20 rows, 3000 bases, all close (levels {'2': 0, '3': 2985, '9': 15})"
+   ],
+   "codes": "L T O16 O17 G R-s",
+   "ledger_sha256": "match",
+   "page_arithmetic": "ok",
+   "q": 251,
+   "route": "census-a"
+  },
+  {
+   "checks": [
+    "tau17 equal (ours 14, his 14)",
+    "tight base (1..17) alone: closes, closing level ['18']; covcheck: 1 ok 1 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 17:1"
+   ],
+   "codes": "L T Tt",
+   "ledger_sha256": "match",
+   "page_arithmetic": "ok",
+   "q": 257,
+   "route": "census-a"
+  },
+  {
+   "checks": [
+    "tau17 equal (ours 15, his 15)",
+    "tight base (1..17) alone: closes, closing level ['18']; covcheck: 1 ok 1 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 17:1"
+   ],
+   "codes": "L T Tt",
+   "ledger_sha256": "match",
+   "page_arithmetic": "ok",
+   "q": 263,
+   "route": "census-a"
+  },
+  {
+   "checks": [
+    "tau17 equal (ours 15, his 15)",
+    "<=16-class orbit set: ours EQUAL to his (734529 orbits, sha256 24d935926c8f9a58)",
+    "<=16 orbit counts by size equal; 17-class: our 360040272 orbits <= his 449468455 rows (ok); our full gate closes"
+   ],
+   "codes": "L T O16 O17 G",
+   "ledger_sha256": "match",
+   "page_arithmetic": "ok",
+   "q": 269,
+   "route": "census-a"
+  },
+  {
+   "checks": [
+    "tau17 equal (ours 14, his 14)",
+    "tight base (1..17) alone: closes, closing level ['18']; covcheck: 1 ok 0 bad_range 0 not_cover 0 not_minimal 1 dup_class 0 sizes"
+   ],
+   "codes": "L T Tt",
+   "ledger_sha256": "match",
+   "page_arithmetic": "ok",
+   "q": 271,
+   "route": "census-a"
+  },
+  {
+   "checks": [
+    "tau17 equal (ours 15, his 15)",
+    "tight base (1..17) alone: closes, closing level ['18']; covcheck: 1 ok 1 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 17:1"
+   ],
+   "codes": "L T Tt",
+   "ledger_sha256": "match",
+   "page_arithmetic": "ok",
+   "q": 277,
+   "route": "census-a"
+  },
+  {
+   "checks": [
+    "tau17 equal (ours 14, his 14)",
+    "tight base (1..17) alone: closes, closing level ['18']; covcheck: 1 ok 1 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 17:1"
+   ],
+   "codes": "L T Tt",
+   "ledger_sha256": "match",
+   "page_arithmetic": "ok",
+   "q": 281,
+   "route": "census-a"
+  },
+  {
+   "checks": [
+    "tight base (1..17) alone: closes, closing level ['18']; covcheck: 1 ok 1 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 17:1"
+   ],
+   "codes": "L Tt",
+   "ledger_sha256": "match",
+   "page_arithmetic": "ok",
+   "q": 283,
+   "route": "census-a"
+  },
+  {
+   "checks": [
+    "tight base (1..17) alone: closes, closing level ['18']; covcheck: 1 ok 1 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 17:1"
+   ],
+   "codes": "L Tt",
+   "ledger_sha256": "match",
+   "page_arithmetic": "ok",
+   "q": 293,
+   "route": "census-b"
+  },
+  {
+   "checks": [
+    "tight base (1..17) alone: closes, closing level ['18']; covcheck: 1 ok 1 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 17:1"
+   ],
+   "codes": "L Tt",
+   "ledger_sha256": "match",
+   "page_arithmetic": "ok",
+   "q": 307,
+   "route": "census-b"
+  },
+  {
+   "checks": [
+    "tight base (1..17) alone: closes, closing level ['18']; covcheck: 1 ok 1 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 17:1"
+   ],
+   "codes": "L Tt",
+   "ledger_sha256": "match",
+   "page_arithmetic": "ok",
+   "q": 311,
+   "route": "census-b"
+  },
+  {
+   "checks": [
+    "tight base (1..17) alone: closes, closing level ['18']; covcheck: 1 ok 1 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 17:1"
+   ],
+   "codes": "L Tt",
+   "ledger_sha256": "match",
+   "page_arithmetic": "ok",
+   "q": 313,
+   "route": "census-b"
+  },
+  {
+   "checks": [
+    "tight base (1..17) alone: closes, closing level ['18']; covcheck: 1 ok 1 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 17:1"
+   ],
+   "codes": "L Tt",
+   "ledger_sha256": "match",
+   "page_arithmetic": "ok",
+   "q": 317,
+   "route": "census-b"
+  },
+  {
+   "checks": [
+    "replay f1_331: 300 rows, 49500 bases, all close (levels {'2': 47682, '3': 1818})",
+    "replay f2_331: 81 rows, 3000 bases, all close (levels {'2': 0, '3': 2998, '9': 2})",
+    "replay xs_331: 2121774 rows, 2367282 bases, all close (levels {'2': 2355919, '3': 11363})",
+    "covcheck of his <=16-class list: COVCHECK k=17 p=331 rows 538717 ok 538717 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 16:538717",
+    "tight base (1..17) alone: closes, closing level ['18']; covcheck: 1 ok 0 bad_range 0 not_cover 0 not_minimal 1 dup_class 0 sizes"
+   ],
+   "codes": "L C16 R-s Tt",
+   "ledger_sha256": "match",
+   "page_arithmetic": "ok",
+   "q": 331,
+   "route": "census-b"
+  },
+  {
+   "checks": [
+    "replay f1_337: 300 rows, 50400 bases, all close (levels {'2': 49068, '3': 1332})",
+    "replay f2_337: 4 rows, 3000 bases, all close (levels {'2': 0, '3': 2996, '9': 4})",
+    "replay xs_337: 246403 rows, 260932 bases, all close (levels {'2': 260513, '3': 419})",
+    "covcheck of his <=16-class list: COVCHECK k=17 p=337 rows 66988 ok 66988 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 16:66988",
+    "tight base (1..17) alone: closes, closing level ['18']; covcheck: 1 ok 1 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 17:1"
+   ],
+   "codes": "L C16 R-s Tt",
+   "ledger_sha256": "match",
+   "page_arithmetic": "ok",
+   "q": 337,
+   "route": "census-b"
+  },
+  {
+   "checks": [
+    "covcheck all ok",
+    "replay rows:20000/300: 71900 bases, all close, levels {'2': 71215, '3': 685}",
+    "tight base (1..17) alone: closes, closing level ['18']; covcheck: 1 ok 1 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 17:1"
+   ],
+   "codes": "L C(rows) R-s Tt",
+   "ledger_sha256": "match",
+   "page_arithmetic": "ok",
+   "q": 347,
+   "route": "clean"
+  },
+  {
+   "checks": [
+    "covcheck all ok",
+    "replay rows:20000/300: 72200 bases, all close, levels {'2': 71741, '3': 459}",
+    "tight base (1..17) alone: closes, closing level ['18']; covcheck: 1 ok 1 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 17:1"
+   ],
+   "codes": "L C(rows) R-s Tt",
+   "ledger_sha256": "match",
+   "page_arithmetic": "ok",
+   "q": 349,
+   "route": "clean"
+  },
+  {
+   "checks": [
+    "covcheck all ok",
+    "replay rows:20000/300: 72800 bases, all close, levels {'2': 72394, '3': 406}",
+    "tight base (1..17) alone: closes, closing level ['18']; covcheck: 1 ok 1 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 17:1"
+   ],
+   "codes": "L C(rows) R-s Tt",
+   "ledger_sha256": "match",
+   "page_arithmetic": "ok",
+   "q": 353,
+   "route": "clean"
+  },
+  {
+   "checks": [
+    "covcheck all ok",
+    "replay rows:20000/300: 73700 bases, all close, levels {'2': 72898, '3': 802}",
+    "tight base (1..17) alone: closes, closing level ['18']; covcheck: 1 ok 1 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 17:1"
+   ],
+   "codes": "L C(rows) R-s Tt",
+   "ledger_sha256": "match",
+   "page_arithmetic": "ok",
+   "q": 359,
+   "route": "clean"
+  },
+  {
+   "checks": [
+    "replay f1_367: 300 rows, 54900 bases, all close (levels {'2': 52664, '3': 2236})",
+    "replay f2_367: 4 rows, 3000 bases, all close (levels {'2': 0, '3': 2999, '9': 1})",
+    "replay xs_367: 364244 rows, 396276 bases, all close (levels {'2': 395098, '3': 1178})",
+    "covcheck of his <=16-class list: COVCHECK k=17 p=367 rows 68447 ok 68447 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 16:68447",
+    "tight base (1..17) alone: closes, closing level ['18']; covcheck: 1 ok 1 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 17:1"
+   ],
+   "codes": "L C16 R-s Tt",
+   "ledger_sha256": "match",
+   "page_arithmetic": "ok",
+   "q": 367,
+   "route": "census-b"
+  },
+  {
+   "checks": [
+    "covcheck all ok",
+    "replay rows:20000/300: 75800 bases, all close, levels {'2': 75457, '3': 343}",
+    "tight base (1..17) alone: closes, closing level ['18']; covcheck: 1 ok 1 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 17:1"
+   ],
+   "codes": "L C(rows) R-s Tt",
+   "ledger_sha256": "match",
+   "page_arithmetic": "ok",
+   "q": 373,
+   "route": "clean"
+  },
+  {
+   "checks": [
+    "replay f1_379: 300 rows, 56700 bases, all close (levels {'2': 55623, '3': 1077})",
+    "replay f2_379: 5 rows, 3000 bases, all close (levels {'2': 0, '3': 3000})",
+    "replay xs_379: 309130 rows, 330374 bases, all close (levels {'2': 329879, '3': 495})",
+    "covcheck of his <=16-class list: COVCHECK k=17 p=379 rows 94140 ok 94140 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 16:94140",
+    "tight base (1..17) alone: closes, closing level ['18']; covcheck: 1 ok 1 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 17:1"
+   ],
+   "codes": "L C16 R-s Tt",
+   "ledger_sha256": "match",
+   "page_arithmetic": "ok",
+   "q": 379,
+   "route": "census-b"
+  },
+  {
+   "checks": [
+    "covcheck all ok",
+    "replay rows:20000/300: 77300 bases, all close, levels {'2': 76672, '3': 628}",
+    "tight base (1..17) alone: closes, closing level ['18']; covcheck: 1 ok 1 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 17:1"
+   ],
+   "codes": "L C(rows) R-s Tt",
+   "ledger_sha256": "match",
+   "page_arithmetic": "ok",
+   "q": 383,
+   "route": "clean"
+  },
+  {
+   "checks": [
+    "covcheck all ok",
+    "replay rows:20000/300: 78200 bases, all close, levels {'2': 77706, '3': 494}",
+    "tight base (1..17) alone: closes, closing level ['18']; covcheck: 1 ok 1 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 17:1"
+   ],
+   "codes": "L C(rows) R-s Tt",
+   "ledger_sha256": "match",
+   "page_arithmetic": "ok",
+   "q": 389,
+   "route": "clean"
+  },
+  {
+   "checks": [
+    "replay f1_397: 300 rows, 59400 bases, all close (levels {'2': 57866, '3': 1534})",
+    "replay f2_397: 1 rows, 3000 bases, all close (levels {'2': 0, '3': 3000})",
+    "replay xs_397: 51172 rows, 53536 bases, all close (levels {'2': 53515, '3': 21})",
+    "covcheck of his <=16-class list: COVCHECK k=17 p=397 rows 36701 ok 36701 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 16:36701",
+    "tight base (1..17) alone: closes, closing level ['18']; covcheck: 1 ok 1 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 17:1"
+   ],
+   "codes": "L C16 R-s Tt",
+   "ledger_sha256": "match",
+   "page_arithmetic": "ok",
+   "q": 397,
+   "route": "census-b"
+  },
+  {
+   "checks": [
+    "covcheck all ok",
+    "replay rows:20000/300: 80000 bases, all close, levels {'2': 79250, '3': 750}",
+    "tight base (1..17) alone: closes, closing level ['18']; covcheck: 1 ok 1 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 17:1"
+   ],
+   "codes": "L C(rows) R-s Tt",
+   "ledger_sha256": "match",
+   "page_arithmetic": "ok",
+   "q": 401,
+   "route": "clean"
+  },
+  {
+   "checks": [
+    "covcheck all ok",
+    "orbits equal (3100278+301)",
+    "replay 20000/300: 81200 bases, all close, levels {'2': 81071, '3': 129}",
+    "tight base (1..17) alone: closes, closing level ['18']; covcheck: 1 ok 1 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 17:1"
+   ],
+   "codes": "L C R-s Tt",
+   "ledger_sha256": "match",
+   "page_arithmetic": "ok",
+   "q": 409,
+   "route": "clean"
+  },
+  {
+   "checks": [
+    "covcheck all ok",
+    "orbits equal (7135175+618)",
+    "replay 20000/300: 82700 bases, all close, levels {'2': 82537, '3': 163}",
+    "tight base (1..17) alone: closes, closing level ['18']; covcheck: 1 ok 1 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 17:1"
+   ],
+   "codes": "L C R-s Tt",
+   "ledger_sha256": "match",
+   "page_arithmetic": "ok",
+   "q": 419,
+   "route": "clean"
+  },
+  {
+   "checks": [
+    "covcheck all ok",
+    "orbits equal (4341885+364)",
+    "replay 20000/300: 83000 bases, all close, levels {'2': 82799, '3': 201}",
+    "tight base (1..17) alone: closes, closing level ['18']; covcheck: 1 ok 1 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 17:1"
+   ],
+   "codes": "L C R-s Tt",
+   "ledger_sha256": "match",
+   "page_arithmetic": "ok",
+   "q": 421,
+   "route": "clean"
+  },
+  {
+   "checks": [
+    "covcheck all ok",
+    "orbits equal (157855+7)",
+    "replay all/all: 159360 bases, all close, levels {'18': 1, '2': 159354, '3': 5}"
+   ],
+   "codes": "L C R-full Tt",
+   "ledger_sha256": "match",
+   "page_arithmetic": "ok",
+   "q": 431,
+   "route": "clean"
+  },
+  {
+   "checks": [
+    "covcheck all ok",
+    "replay rows:20000/300: 84800 bases, all close, levels {'2': 84383, '3': 417}",
+    "tight base (1..17) alone: closes, closing level ['18']; covcheck: 1 ok 1 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 17:1"
+   ],
+   "codes": "L C(rows) R-s Tt",
+   "ledger_sha256": "match",
+   "page_arithmetic": "ok",
+   "q": 433,
+   "route": "clean"
+  },
+  {
+   "checks": [
+    "covcheck all ok",
+    "orbits equal (8363606+612)",
+    "replay 20000/300: 85700 bases, all close, levels {'2': 85559, '3': 141}",
+    "tight base (1..17) alone: closes, closing level ['18']; covcheck: 1 ok 1 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 17:1"
+   ],
+   "codes": "L C R-s Tt",
+   "ledger_sha256": "match",
+   "page_arithmetic": "ok",
+   "q": 439,
+   "route": "clean"
+  },
+  {
+   "checks": [
+    "covcheck all ok",
+    "orbits equal (3011939+187)",
+    "replay 20000/300: 61327 bases, all close, levels {'2': 61267, '3': 60}",
+    "tight base (1..17) alone: closes, closing level ['18']; covcheck: 1 ok 1 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 17:1"
+   ],
+   "codes": "L C R-s Tt",
+   "ledger_sha256": "match",
+   "page_arithmetic": "ok",
+   "q": 443,
+   "route": "clean"
+  },
+  {
+   "checks": [
+    "covcheck all ok",
+    "orbits equal (804177+54)",
+    "replay all/all: 816273 bases, all close, levels {'18': 1, '2': 816138, '3': 134}"
+   ],
+   "codes": "L C R-full Tt",
+   "ledger_sha256": "match",
+   "page_arithmetic": "ok",
+   "q": 449,
+   "route": "clean"
+  },
+  {
+   "checks": [
+    "covcheck all ok",
+    "orbits equal (1425662+74)",
+    "replay all/all: 1442534 bases, all close, levels {'18': 1, '2': 1442474, '3': 59}"
+   ],
+   "codes": "L C R-full Tt",
+   "ledger_sha256": "match",
+   "page_arithmetic": "ok",
+   "q": 457,
+   "route": "clean"
+  },
+  {
+   "checks": [
+    "covcheck all ok",
+    "orbits equal (1132527+86)",
+    "replay all/all: 1152307 bases, all close, levels {'18': 1, '2': 1152226, '3': 80}"
+   ],
+   "codes": "L C R-full Tt",
+   "ledger_sha256": "match",
+   "page_arithmetic": "ok",
+   "q": 461,
+   "route": "clean"
+  },
+  {
+   "checks": [
+    "covcheck all ok",
+    "orbits equal (423084+7)",
+    "replay all/all: 424701 bases, all close, levels {'18': 1, '2': 424696, '3': 4}"
+   ],
+   "codes": "L C R-full Tt",
+   "ledger_sha256": "match",
+   "page_arithmetic": "ok",
+   "q": 463,
+   "route": "clean"
+  },
+  {
+   "checks": [
+    "covcheck all ok",
+    "orbits equal (78837+2)",
+    "replay all/all: 79303 bases, all close, levels {'18': 1, '2': 79302}"
+   ],
+   "codes": "L C R-full Tt",
+   "ledger_sha256": "match",
+   "page_arithmetic": "ok",
+   "q": 467,
+   "route": "clean"
+  },
+  {
+   "checks": [
+    "covcheck all ok",
+    "orbits equal (175254+25)",
+    "replay all/all: 181229 bases, all close, levels {'18': 1, '2': 181154, '3': 74}"
+   ],
+   "codes": "L C R-full Tt",
+   "ledger_sha256": "match",
+   "page_arithmetic": "ok",
+   "q": 479,
+   "route": "clean"
+  },
+  {
+   "checks": [
+    "covcheck all ok",
+    "orbits equal (719436+40)",
+    "replay all/all: 729156 bases, all close, levels {'18': 1, '2': 729134, '3': 20, '9': 1}"
+   ],
+   "codes": "L C R-full Tt",
+   "ledger_sha256": "match",
+   "page_arithmetic": "ok",
+   "q": 487,
+   "route": "clean"
+  },
+  {
+   "checks": [
+    "covcheck all ok",
+    "orbits equal (193048+6)",
+    "replay all/all: 194518 bases, all close, levels {'18': 1, '2': 194499, '3': 18}"
+   ],
+   "codes": "L C R-full Tt",
+   "ledger_sha256": "match",
+   "page_arithmetic": "ok",
+   "q": 491,
+   "route": "clean"
+  },
+  {
+   "checks": [
+    "covcheck all ok",
+    "orbits equal (21727+3)",
+    "replay all/all: 22474 bases, all close, levels {'18': 1, '2': 22473}"
+   ],
+   "codes": "L C R-full Tt",
+   "ledger_sha256": "match",
+   "page_arithmetic": "ok",
+   "q": 499,
+   "route": "clean"
+  },
+  {
+   "checks": [
+    "covcheck all ok",
+    "orbits equal (2659+0)",
+    "replay all/all: 2659 bases, all close, levels {'18': 1, '2': 2657, '3': 1}"
+   ],
+   "codes": "L C R-full Tt",
+   "ledger_sha256": "match",
+   "page_arithmetic": "ok",
+   "q": 503,
+   "route": "clean"
+  },
+  {
+   "checks": [
+    "covcheck all ok",
+    "orbits equal (151641+7)",
+    "replay all/all: 153419 bases, all close, levels {'18': 1, '2': 153417, '3': 1}"
+   ],
+   "codes": "L C R-full Tt",
+   "ledger_sha256": "match",
+   "page_arithmetic": "ok",
+   "q": 509,
+   "route": "clean"
+  },
+  {
+   "checks": [
+    "covcheck all ok",
+    "orbits equal (3319+0)",
+    "replay all/all: 3319 bases, all close, levels {'18': 1, '2': 3318}"
+   ],
+   "codes": "L C R-full Tt",
+   "ledger_sha256": "match",
+   "page_arithmetic": "ok",
+   "q": 521,
+   "route": "clean"
+  },
+  {
+   "checks": [
+    "covcheck all ok",
+    "orbits equal (59838+3)",
+    "replay all/all: 60621 bases, all close, levels {'18': 1, '2': 60610, '3': 10}"
+   ],
+   "codes": "L C R-full Tt",
+   "ledger_sha256": "match",
+   "page_arithmetic": "ok",
+   "q": 523,
+   "route": "clean"
+  },
+  {
+   "checks": [
+    "covcheck all ok",
+    "orbits equal (79054+0)",
+    "replay all/all: 79054 bases, all close, levels {'18': 1, '2': 79052, '9': 1}"
+   ],
+   "codes": "L C R-full Tt",
+   "ledger_sha256": "match",
+   "page_arithmetic": "ok",
+   "q": 541,
+   "route": "clean"
+  },
+  {
+   "checks": [
+    "covcheck all ok",
+    "orbits equal (9355+0)",
+    "replay all/all: 9355 bases, all close, levels {'18': 1, '2': 9354}"
+   ],
+   "codes": "L C R-full Tt",
+   "ledger_sha256": "match",
+   "page_arithmetic": "ok",
+   "q": 547,
+   "route": "clean"
+  },
+  {
+   "checks": [
+    "covcheck all ok",
+    "orbits equal (1747+0)",
+    "replay all/all: 1747 bases, all close, levels {'18': 1, '2': 1745, '3': 1}"
+   ],
+   "codes": "L C R-full Tt",
+   "ledger_sha256": "match",
+   "page_arithmetic": "ok",
+   "q": 557,
+   "route": "clean"
+  },
+  {
+   "checks": [
+    "covcheck all ok",
+    "orbits equal (2797+0)",
+    "replay all/all: 2797 bases, all close, levels {'18': 1, '2': 2796}"
+   ],
+   "codes": "L C R-full Tt",
+   "ledger_sha256": "match",
+   "page_arithmetic": "ok",
+   "q": 563,
+   "route": "clean"
+  },
+  {
+   "checks": [
+    "covcheck all ok",
+    "orbits equal (307+1)",
+    "replay all/all: 591 bases, all close, levels {'18': 1, '2': 590}"
+   ],
+   "codes": "L C R-full Tt",
+   "ledger_sha256": "match",
+   "page_arithmetic": "ok",
+   "q": 569,
+   "route": "clean"
+  },
+  {
+   "checks": [
+    "covcheck all ok",
+    "orbits equal (363+0)",
+    "replay all/all: 363 bases, all close, levels {'18': 1, '2': 362}"
+   ],
+   "codes": "L C R-full Tt",
+   "ledger_sha256": "match",
+   "page_arithmetic": "ok",
+   "q": 571,
+   "route": "clean"
+  },
+  {
+   "checks": [
+    "covcheck all ok",
+    "orbits equal (3949+0)",
+    "replay all/all: 3949 bases, all close, levels {'18': 1, '2': 3948}"
+   ],
+   "codes": "L C R-full Tt",
+   "ledger_sha256": "match",
+   "page_arithmetic": "ok",
+   "q": 577,
+   "route": "clean"
+  },
+  {
+   "checks": [
+    "covcheck all ok",
+    "orbits equal (182+0)",
+    "replay all/all: 182 bases, all close, levels {'18': 1, '2': 181}"
+   ],
+   "codes": "L C R-full Tt",
+   "ledger_sha256": "match",
+   "page_arithmetic": "ok",
+   "q": 587,
+   "route": "clean"
+  },
+  {
+   "checks": [
+    "covcheck all ok",
+    "orbits equal (55+0)",
+    "replay all/all: 55 bases, all close, levels {'18': 1, '2': 54}"
+   ],
+   "codes": "L C R-full Tt",
+   "ledger_sha256": "match",
+   "page_arithmetic": "ok",
+   "q": 593,
+   "route": "clean"
+  },
+  {
+   "checks": [
+    "covcheck all ok",
+    "orbits equal (201+0)",
+    "replay all/all: 201 bases, all close, levels {'18': 1, '2': 200}"
+   ],
+   "codes": "L C R-full Tt",
+   "ledger_sha256": "match",
+   "page_arithmetic": "ok",
+   "q": 599,
+   "route": "clean"
+  },
+  {
+   "checks": [
+    "covcheck all ok",
+    "orbits equal (160+0)",
+    "replay all/all: 160 bases, all close, levels {'18': 1, '2': 159}"
+   ],
+   "codes": "L C R-full Tt",
+   "ledger_sha256": "match",
+   "page_arithmetic": "ok",
+   "q": 601,
+   "route": "clean"
+  },
+  {
+   "checks": [
+    "covcheck all ok",
+    "orbits equal (93+0)",
+    "replay all/all: 93 bases, all close, levels {'18': 1, '2': 92}"
+   ],
+   "codes": "L C R-full Tt",
+   "ledger_sha256": "match",
+   "page_arithmetic": "ok",
+   "q": 607,
+   "route": "clean"
+  },
+  {
+   "checks": [
+    "covcheck all ok",
+    "orbits equal (1835+0)",
+    "replay all/all: 1835 bases, all close, levels {'18': 1, '2': 1833, '3': 1}"
+   ],
+   "codes": "L C R-full Tt",
+   "ledger_sha256": "match",
+   "page_arithmetic": "ok",
+   "q": 613,
+   "route": "clean"
+  },
+  {
+   "checks": [
+    "covcheck all ok",
+    "orbits equal (1430+1)",
+    "replay all/all: 1738 bases, all close, levels {'18': 1, '2': 1737}"
+   ],
+   "codes": "L C R-full Tt",
+   "ledger_sha256": "match",
+   "page_arithmetic": "ok",
+   "q": 617,
+   "route": "clean"
+  },
+  {
+   "checks": [
+    "covcheck all ok",
+    "orbits equal (464+0)",
+    "replay all/all: 464 bases, all close, levels {'18': 1, '2': 461, '3': 2}"
+   ],
+   "codes": "L C R-full Tt",
+   "ledger_sha256": "match",
+   "page_arithmetic": "ok",
+   "q": 619,
+   "route": "clean"
+  },
+  {
+   "checks": [
+    "covcheck all ok",
+    "orbits equal (176+0)",
+    "replay all/all: 176 bases, all close, levels {'18': 1, '2': 175}"
+   ],
+   "codes": "L C R-full Tt",
+   "ledger_sha256": "match",
+   "page_arithmetic": "ok",
+   "q": 631,
+   "route": "clean"
+  },
+  {
+   "checks": [
+    "covcheck all ok",
+    "orbits equal (96+0)",
+    "replay all/all: 96 bases, all close, levels {'18': 1, '2': 95}"
+   ],
+   "codes": "L C R-full Tt",
+   "ledger_sha256": "match",
+   "page_arithmetic": "ok",
+   "q": 641,
+   "route": "clean"
+  },
+  {
+   "checks": [
+    "covcheck all ok",
+    "orbits equal (41+0)",
+    "replay all/all: 41 bases, all close, levels {'18': 1, '2': 39, '3': 1}"
+   ],
+   "codes": "L C R-full Tt",
+   "ledger_sha256": "match",
+   "page_arithmetic": "ok",
+   "q": 643,
+   "route": "clean"
+  },
+  {
+   "checks": [
+    "covcheck all ok",
+    "orbits equal (10+0)",
+    "replay all/all: 10 bases, all close, levels {'18': 1, '2': 9}"
+   ],
+   "codes": "L C R-full Tt",
+   "ledger_sha256": "match",
+   "page_arithmetic": "ok",
+   "q": 647,
+   "route": "clean"
+  },
+  {
+   "checks": [
+    "covcheck all ok",
+    "orbits equal (36+0)",
+    "replay all/all: 36 bases, all close, levels {'18': 1, '2': 35}"
+   ],
+   "codes": "L C R-full Tt",
+   "ledger_sha256": "match",
+   "page_arithmetic": "ok",
+   "q": 653,
+   "route": "clean"
+  },
+  {
+   "checks": [
+    "covcheck all ok",
+    "orbits equal (42+0)",
+    "replay all/all: 42 bases, all close, levels {'18': 1, '2': 40, '3': 1}"
+   ],
+   "codes": "L C R-full Tt",
+   "ledger_sha256": "match",
+   "page_arithmetic": "ok",
+   "q": 659,
+   "route": "clean"
+  },
+  {
+   "checks": [
+    "covcheck all ok",
+    "orbits equal (23+0)",
+    "replay all/all: 23 bases, all close, levels {'18': 1, '2': 22}"
+   ],
+   "codes": "L C R-full Tt",
+   "ledger_sha256": "match",
+   "page_arithmetic": "ok",
+   "q": 661,
+   "route": "clean"
+  },
+  {
+   "checks": [
+    "covcheck all ok",
+    "orbits equal (10+0)",
+    "replay all/all: 10 bases, all close, levels {'18': 1, '2': 9}"
+   ],
+   "codes": "L C R-full Tt",
+   "ledger_sha256": "match",
+   "page_arithmetic": "ok",
+   "q": 673,
+   "route": "clean"
+  },
+  {
+   "checks": [
+    "covcheck all ok",
+    "orbits equal (2+0)",
+    "replay all/all: 2 bases, all close, levels {'18': 1, '2': 1}"
+   ],
+   "codes": "L C R-full Tt",
+   "ledger_sha256": "match",
+   "page_arithmetic": "ok",
+   "q": 677,
+   "route": "clean"
+  },
+  {
+   "checks": [
+    "covcheck all ok",
+    "orbits equal (2+0)",
+    "replay all/all: 2 bases, all close, levels {'18': 1, '2': 1}"
+   ],
+   "codes": "L C R-full Tt",
+   "ledger_sha256": "match",
+   "page_arithmetic": "ok",
+   "q": 683,
+   "route": "clean"
+  },
+  {
+   "checks": [
+    "covcheck all ok",
+    "orbits equal (64+0)",
+    "replay all/all: 64 bases, all close, levels {'18': 1, '2': 63}"
+   ],
+   "codes": "L C R-full Tt",
+   "ledger_sha256": "match",
+   "page_arithmetic": "ok",
+   "q": 691,
+   "route": "clean"
+  },
+  {
+   "checks": [
+    "covcheck all ok",
+    "orbits equal (4+0)",
+    "replay all/all: 4 bases, all close, levels {'18': 1, '2': 3}"
+   ],
+   "codes": "L C R-full Tt",
+   "ledger_sha256": "match",
+   "page_arithmetic": "ok",
+   "q": 701,
+   "route": "clean"
+  },
+  {
+   "checks": [
+    "covcheck all ok",
+    "orbits equal (18+0)",
+    "replay all/all: 18 bases, all close, levels {'18': 1, '2': 17}"
+   ],
+   "codes": "L C R-full Tt",
+   "ledger_sha256": "match",
+   "page_arithmetic": "ok",
+   "q": 709,
+   "route": "clean"
+  },
+  {
+   "checks": [
+    "covcheck all ok",
+    "orbits equal (1+0)",
+    "replay all/all: 1 bases, all close, levels {'18': 1, '2': 0}"
+   ],
+   "codes": "L C R-full Tt",
+   "ledger_sha256": "match",
+   "page_arithmetic": "ok",
+   "q": 719,
+   "route": "clean"
+  }
+ ],
+ "other_replays": {
+  "f1_173": {
+   "bases": 25800,
+   "bases_expanded": 25800,
+   "capped": 0,
+   "closing_level_hist": {
+    "2": 13608,
+    "3": 12030,
+    "9": 162
+   },
+   "covcheck": "COVCHECK k=17 p=173 rows 300 ok 300 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 16:300",
+   "lvl1_witness": 0,
+   "open": 0,
+   "p": 173,
+   "pass": true,
+   "rows": 300,
+   "sample_bases": "all",
+   "tag": "f1_173",
+   "x2_open": 12192
+  },
+  "f1_179": {
+   "bases": 26700,
+   "bases_expanded": 26700,
+   "capped": 0,
+   "closing_level_hist": {
+    "2": 18506,
+    "3": 8149,
+    "9": 45
+   },
+   "covcheck": "COVCHECK k=17 p=179 rows 300 ok 300 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 16:300",
+   "lvl1_witness": 0,
+   "open": 0,
+   "p": 179,
+   "pass": true,
+   "rows": 300,
+   "sample_bases": "all",
+   "tag": "f1_179",
+   "x2_open": 8194
+  },
+  "f1_197": {
+   "bases": 29400,
+   "bases_expanded": 29400,
+   "capped": 0,
+   "closing_level_hist": {
+    "2": 22809,
+    "3": 6573,
+    "9": 18
+   },
+   "covcheck": "COVCHECK k=17 p=197 rows 300 ok 300 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 16:300",
+   "lvl1_witness": 0,
+   "open": 0,
+   "p": 197,
+   "pass": true,
+   "rows": 300,
+   "sample_bases": "all",
+   "tag": "f1_197",
+   "x2_open": 6591
+  },
+  "f1_211": {
+   "bases": 31500,
+   "bases_expanded": 31500,
+   "capped": 0,
+   "closing_level_hist": {
+    "2": 26065,
+    "3": 5422,
+    "9": 13
+   },
+   "covcheck": "COVCHECK k=17 p=211 rows 300 ok 300 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 16:300",
+   "lvl1_witness": 0,
+   "open": 0,
+   "p": 211,
+   "pass": true,
+   "rows": 300,
+   "sample_bases": "all",
+   "tag": "f1_211",
+   "x2_open": 5435
+  },
+  "f1_251": {
+   "bases": 37500,
+   "bases_expanded": 37500,
+   "capped": 0,
+   "closing_level_hist": {
+    "2": 34386,
+    "3": 3114
+   },
+   "covcheck": "COVCHECK k=17 p=251 rows 300 ok 300 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 16:300",
+   "lvl1_witness": 0,
+   "open": 0,
+   "p": 251,
+   "pass": true,
+   "rows": 300,
+   "sample_bases": "all",
+   "tag": "f1_251",
+   "x2_open": 3114
+  },
+  "f1_331": {
+   "bases": 49500,
+   "bases_expanded": 49500,
+   "capped": 0,
+   "closing_level_hist": {
+    "2": 47682,
+    "3": 1818
+   },
+   "covcheck": "COVCHECK k=17 p=331 rows 300 ok 300 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 16:300",
+   "lvl1_witness": 0,
+   "open": 0,
+   "p": 331,
+   "pass": true,
+   "rows": 300,
+   "sample_bases": "all",
+   "tag": "f1_331",
+   "x2_open": 1818
+  },
+  "f1_337": {
+   "bases": 50400,
+   "bases_expanded": 50400,
+   "capped": 0,
+   "closing_level_hist": {
+    "2": 49068,
+    "3": 1332
+   },
+   "covcheck": "COVCHECK k=17 p=337 rows 300 ok 300 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 16:300",
+   "lvl1_witness": 0,
+   "open": 0,
+   "p": 337,
+   "pass": true,
+   "rows": 300,
+   "sample_bases": "all",
+   "tag": "f1_337",
+   "x2_open": 1332
+  },
+  "f1_367": {
+   "bases": 54900,
+   "bases_expanded": 54900,
+   "capped": 0,
+   "closing_level_hist": {
+    "2": 52664,
+    "3": 2236
+   },
+   "covcheck": "COVCHECK k=17 p=367 rows 300 ok 300 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 16:300",
+   "lvl1_witness": 0,
+   "open": 0,
+   "p": 367,
+   "pass": true,
+   "rows": 300,
+   "sample_bases": "all",
+   "tag": "f1_367",
+   "x2_open": 2236
+  },
+  "f1_379": {
+   "bases": 56700,
+   "bases_expanded": 56700,
+   "capped": 0,
+   "closing_level_hist": {
+    "2": 55623,
+    "3": 1077
+   },
+   "covcheck": "COVCHECK k=17 p=379 rows 300 ok 300 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 16:300",
+   "lvl1_witness": 0,
+   "open": 0,
+   "p": 379,
+   "pass": true,
+   "rows": 300,
+   "sample_bases": "all",
+   "tag": "f1_379",
+   "x2_open": 1077
+  },
+  "f1_397": {
+   "bases": 59400,
+   "bases_expanded": 59400,
+   "capped": 0,
+   "closing_level_hist": {
+    "2": 57866,
+    "3": 1534
+   },
+   "covcheck": "COVCHECK k=17 p=397 rows 300 ok 300 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 16:300",
+   "lvl1_witness": 0,
+   "open": 0,
+   "p": 397,
+   "pass": true,
+   "rows": 300,
+   "sample_bases": "all",
+   "tag": "f1_397",
+   "x2_open": 1534
+  },
+  "f2_173": {
+   "bases": 3000,
+   "bases_expanded": 74820,
+   "capped": 0,
+   "closing_level_hist": {
+    "2": 0,
+    "3": 2736,
+    "9": 264
+   },
+   "covcheck": "COVCHECK k=17 p=173 rows 20 ok 20 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 15:20",
+   "lvl1_witness": 0,
+   "open": 0,
+   "p": 173,
+   "pass": true,
+   "rows": 20,
+   "sample_bases": "3000",
+   "tag": "f2_173",
+   "x2_open": 3000
+  },
+  "f2_179": {
+   "bases": 3000,
+   "bases_expanded": 80100,
+   "capped": 0,
+   "closing_level_hist": {
+    "2": 0,
+    "3": 2868,
+    "9": 132
+   },
+   "covcheck": "COVCHECK k=17 p=179 rows 20 ok 20 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 15:20",
+   "lvl1_witness": 0,
+   "open": 0,
+   "p": 179,
+   "pass": true,
+   "rows": 20,
+   "sample_bases": "3000",
+   "tag": "f2_179",
+   "x2_open": 3000
+  },
+  "f2_197": {
+   "bases": 3000,
+   "bases_expanded": 97020,
+   "capped": 0,
+   "closing_level_hist": {
+    "2": 0,
+    "3": 2903,
+    "9": 97
+   },
+   "covcheck": "COVCHECK k=17 p=197 rows 20 ok 20 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 15:20",
+   "lvl1_witness": 0,
+   "open": 0,
+   "p": 197,
+   "pass": true,
+   "rows": 20,
+   "sample_bases": "3000",
+   "tag": "f2_197",
+   "x2_open": 3000
+  },
+  "f2_211": {
+   "bases": 3000,
+   "bases_expanded": 111300,
+   "capped": 0,
+   "closing_level_hist": {
+    "2": 0,
+    "3": 2931,
+    "9": 69
+   },
+   "covcheck": "COVCHECK k=17 p=211 rows 20 ok 20 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 15:20",
+   "lvl1_witness": 0,
+   "open": 0,
+   "p": 211,
+   "pass": true,
+   "rows": 20,
+   "sample_bases": "3000",
+   "tag": "f2_211",
+   "x2_open": 3000
+  },
+  "f2_251": {
+   "bases": 3000,
+   "bases_expanded": 157500,
+   "capped": 0,
+   "closing_level_hist": {
+    "2": 0,
+    "3": 2985,
+    "9": 15
+   },
+   "covcheck": "COVCHECK k=17 p=251 rows 20 ok 20 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 15:20",
+   "lvl1_witness": 0,
+   "open": 0,
+   "p": 251,
+   "pass": true,
+   "rows": 20,
+   "sample_bases": "3000",
+   "tag": "f2_251",
+   "x2_open": 3000
+  },
+  "f2_331": {
+   "bases": 3000,
+   "bases_expanded": 1109295,
+   "capped": 0,
+   "closing_level_hist": {
+    "2": 0,
+    "3": 2998,
+    "9": 2
+   },
+   "covcheck": "COVCHECK k=17 p=331 rows 81 ok 81 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 15:81",
+   "lvl1_witness": 0,
+   "open": 0,
+   "p": 331,
+   "pass": true,
+   "rows": 81,
+   "sample_bases": "3000",
+   "tag": "f2_331",
+   "x2_open": 3000
+  },
+  "f2_337": {
+   "bases": 3000,
+   "bases_expanded": 56784,
+   "capped": 0,
+   "closing_level_hist": {
+    "2": 0,
+    "3": 2996,
+    "9": 4
+   },
+   "covcheck": "COVCHECK k=17 p=337 rows 4 ok 4 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 15:4",
+   "lvl1_witness": 0,
+   "open": 0,
+   "p": 337,
+   "pass": true,
+   "rows": 4,
+   "sample_bases": "3000",
+   "tag": "f2_337",
+   "x2_open": 3000
+  },
+  "f2_367": {
+   "bases": 3000,
+   "bases_expanded": 67344,
+   "capped": 0,
+   "closing_level_hist": {
+    "2": 0,
+    "3": 2999,
+    "9": 1
+   },
+   "covcheck": "COVCHECK k=17 p=367 rows 4 ok 4 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 15:4",
+   "lvl1_witness": 0,
+   "open": 0,
+   "p": 367,
+   "pass": true,
+   "rows": 4,
+   "sample_bases": "3000",
+   "tag": "f2_367",
+   "x2_open": 3000
+  },
+  "f2_379": {
+   "bases": 3000,
+   "bases_expanded": 89775,
+   "capped": 0,
+   "closing_level_hist": {
+    "2": 0,
+    "3": 3000
+   },
+   "covcheck": "COVCHECK k=17 p=379 rows 5 ok 5 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 15:5",
+   "lvl1_witness": 0,
+   "open": 0,
+   "p": 379,
+   "pass": true,
+   "rows": 5,
+   "sample_bases": "3000",
+   "tag": "f2_379",
+   "x2_open": 3000
+  },
+  "f2_397": {
+   "bases": 3000,
+   "bases_expanded": 19701,
+   "capped": 0,
+   "closing_level_hist": {
+    "2": 0,
+    "3": 3000
+   },
+   "covcheck": "COVCHECK k=17 p=397 rows 1 ok 1 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 15:1",
+   "lvl1_witness": 0,
+   "open": 0,
+   "p": 397,
+   "pass": true,
+   "rows": 1,
+   "sample_bases": "3000",
+   "tag": "f2_397",
+   "x2_open": 3000
+  },
+  "f3_173": {
+   "bases": 2000,
+   "bases_expanded": 548680,
+   "capped": 0,
+   "closing_level_hist": {
+    "2": 0,
+    "9": 2000
+   },
+   "covcheck": "COVCHECK k=17 p=173 rows 5 ok 5 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 14:5",
+   "lvl1_witness": 0,
+   "open": 0,
+   "p": 173,
+   "pass": true,
+   "rows": 5,
+   "sample_bases": "2000",
+   "tag": "f3_173",
+   "x2_open": 2000
+  },
+  "f3_179": {
+   "bases": 2000,
+   "bases_expanded": 485940,
+   "capped": 0,
+   "closing_level_hist": {
+    "2": 0,
+    "9": 2000
+   },
+   "covcheck": "COVCHECK k=17 p=179 rows 4 ok 4 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 14:4",
+   "lvl1_witness": 0,
+   "open": 0,
+   "p": 179,
+   "pass": true,
+   "rows": 4,
+   "sample_bases": "2000",
+   "tag": "f3_179",
+   "x2_open": 2000
+  },
+  "f3_197": {
+   "bases": 2000,
+   "bases_expanded": 485100,
+   "capped": 0,
+   "closing_level_hist": {
+    "2": 0,
+    "9": 2000
+   },
+   "covcheck": "COVCHECK k=17 p=197 rows 3 ok 3 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 14:3",
+   "lvl1_witness": 0,
+   "open": 0,
+   "p": 197,
+   "pass": true,
+   "rows": 3,
+   "sample_bases": "2000",
+   "tag": "f3_197",
+   "x2_open": 2000
+  },
+  "f3_211": {
+   "bases": 2000,
+   "bases_expanded": 595455,
+   "capped": 0,
+   "closing_level_hist": {
+    "2": 0,
+    "9": 2000
+   },
+   "covcheck": "COVCHECK k=17 p=211 rows 3 ok 3 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 14:3",
+   "lvl1_witness": 0,
+   "open": 0,
+   "p": 211,
+   "pass": true,
+   "rows": 3,
+   "sample_bases": "2000",
+   "tag": "f3_211",
+   "x2_open": 2000
+  },
+  "tight_173": {
+   "bases": 1,
+   "bases_expanded": 1,
+   "capped": 0,
+   "closing_level_hist": {
+    "18": 1,
+    "2": 0
+   },
+   "covcheck": "COVCHECK k=17 p=173 rows 1 ok 1 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 17:1",
+   "lvl1_witness": 0,
+   "open": 0,
+   "p": 173,
+   "pass": true,
+   "rows": 1,
+   "sample_bases": "all",
+   "tag": "tight_173",
+   "x2_open": 1
+  },
+  "tight_179": {
+   "bases": 1,
+   "bases_expanded": 1,
+   "capped": 0,
+   "closing_level_hist": {
+    "18": 1,
+    "2": 0
+   },
+   "covcheck": "COVCHECK k=17 p=179 rows 1 ok 1 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 17:1",
+   "lvl1_witness": 0,
+   "open": 0,
+   "p": 179,
+   "pass": true,
+   "rows": 1,
+   "sample_bases": "all",
+   "tag": "tight_179",
+   "x2_open": 1
+  },
+  "tight_191": {
+   "bases": 1,
+   "bases_expanded": 1,
+   "capped": 0,
+   "closing_level_hist": {
+    "18": 1,
+    "2": 0
+   },
+   "covcheck": "COVCHECK k=17 p=191 rows 1 ok 0 bad_range 0 not_cover 0 not_minimal 1 dup_class 0 sizes",
+   "lvl1_witness": 0,
+   "open": 0,
+   "p": 191,
+   "pass": false,
+   "rows": 1,
+   "sample_bases": "all",
+   "tag": "tight_191",
+   "x2_open": 1
+  },
+  "tight_193": {
+   "bases": 1,
+   "bases_expanded": 1,
+   "capped": 0,
+   "closing_level_hist": {
+    "18": 1,
+    "2": 0
+   },
+   "covcheck": "COVCHECK k=17 p=193 rows 1 ok 1 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 17:1",
+   "lvl1_witness": 0,
+   "open": 0,
+   "p": 193,
+   "pass": true,
+   "rows": 1,
+   "sample_bases": "all",
+   "tag": "tight_193",
+   "x2_open": 1
+  },
+  "tight_197": {
+   "bases": 1,
+   "bases_expanded": 1,
+   "capped": 0,
+   "closing_level_hist": {
+    "18": 1,
+    "2": 0
+   },
+   "covcheck": "COVCHECK k=17 p=197 rows 1 ok 1 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 17:1",
+   "lvl1_witness": 0,
+   "open": 0,
+   "p": 197,
+   "pass": true,
+   "rows": 1,
+   "sample_bases": "all",
+   "tag": "tight_197",
+   "x2_open": 1
+  },
+  "tight_199": {
+   "bases": 1,
+   "bases_expanded": 1,
+   "capped": 0,
+   "closing_level_hist": {
+    "18": 1,
+    "2": 0
+   },
+   "covcheck": "COVCHECK k=17 p=199 rows 1 ok 0 bad_range 0 not_cover 0 not_minimal 1 dup_class 0 sizes",
+   "lvl1_witness": 0,
+   "open": 0,
+   "p": 199,
+   "pass": false,
+   "rows": 1,
+   "sample_bases": "all",
+   "tag": "tight_199",
+   "x2_open": 1
+  },
+  "tight_211": {
+   "bases": 1,
+   "bases_expanded": 1,
+   "capped": 0,
+   "closing_level_hist": {
+    "18": 1,
+    "2": 0
+   },
+   "covcheck": "COVCHECK k=17 p=211 rows 1 ok 1 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 17:1",
+   "lvl1_witness": 0,
+   "open": 0,
+   "p": 211,
+   "pass": true,
+   "rows": 1,
+   "sample_bases": "all",
+   "tag": "tight_211",
+   "x2_open": 1
+  },
+  "tight_223": {
+   "bases": 1,
+   "bases_expanded": 1,
+   "capped": 0,
+   "closing_level_hist": {
+    "18": 1,
+    "2": 0
+   },
+   "covcheck": "COVCHECK k=17 p=223 rows 1 ok 1 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 17:1",
+   "lvl1_witness": 0,
+   "open": 0,
+   "p": 223,
+   "pass": true,
+   "rows": 1,
+   "sample_bases": "all",
+   "tag": "tight_223",
+   "x2_open": 1
+  },
+  "tight_227": {
+   "bases": 1,
+   "bases_expanded": 1,
+   "capped": 0,
+   "closing_level_hist": {
+    "18": 1,
+    "2": 0
+   },
+   "covcheck": "COVCHECK k=17 p=227 rows 1 ok 1 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 17:1",
+   "lvl1_witness": 0,
+   "open": 0,
+   "p": 227,
+   "pass": true,
+   "rows": 1,
+   "sample_bases": "all",
+   "tag": "tight_227",
+   "x2_open": 1
+  },
+  "tight_229": {
+   "bases": 1,
+   "bases_expanded": 1,
+   "capped": 0,
+   "closing_level_hist": {
+    "18": 1,
+    "2": 0
+   },
+   "covcheck": "COVCHECK k=17 p=229 rows 1 ok 1 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 17:1",
+   "lvl1_witness": 0,
+   "open": 0,
+   "p": 229,
+   "pass": true,
+   "rows": 1,
+   "sample_bases": "all",
+   "tag": "tight_229",
+   "x2_open": 1
+  },
+  "tight_233": {
+   "bases": 1,
+   "bases_expanded": 1,
+   "capped": 0,
+   "closing_level_hist": {
+    "18": 1,
+    "2": 0
+   },
+   "covcheck": "COVCHECK k=17 p=233 rows 1 ok 1 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 17:1",
+   "lvl1_witness": 0,
+   "open": 0,
+   "p": 233,
+   "pass": true,
+   "rows": 1,
+   "sample_bases": "all",
+   "tag": "tight_233",
+   "x2_open": 1
+  },
+  "tight_239": {
+   "bases": 1,
+   "bases_expanded": 1,
+   "capped": 0,
+   "closing_level_hist": {
+    "18": 1,
+    "2": 0
+   },
+   "covcheck": "COVCHECK k=17 p=239 rows 1 ok 1 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 17:1",
+   "lvl1_witness": 0,
+   "open": 0,
+   "p": 239,
+   "pass": true,
+   "rows": 1,
+   "sample_bases": "all",
+   "tag": "tight_239",
+   "x2_open": 1
+  },
+  "tight_241": {
+   "bases": 1,
+   "bases_expanded": 1,
+   "capped": 0,
+   "closing_level_hist": {
+    "18": 1,
+    "2": 0
+   },
+   "covcheck": "COVCHECK k=17 p=241 rows 1 ok 1 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 17:1",
+   "lvl1_witness": 0,
+   "open": 0,
+   "p": 241,
+   "pass": true,
+   "rows": 1,
+   "sample_bases": "all",
+   "tag": "tight_241",
+   "x2_open": 1
+  },
+  "tight_257": {
+   "bases": 1,
+   "bases_expanded": 1,
+   "capped": 0,
+   "closing_level_hist": {
+    "18": 1,
+    "2": 0
+   },
+   "covcheck": "COVCHECK k=17 p=257 rows 1 ok 1 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 17:1",
+   "lvl1_witness": 0,
+   "open": 0,
+   "p": 257,
+   "pass": true,
+   "rows": 1,
+   "sample_bases": "all",
+   "tag": "tight_257",
+   "x2_open": 1
+  },
+  "tight_263": {
+   "bases": 1,
+   "bases_expanded": 1,
+   "capped": 0,
+   "closing_level_hist": {
+    "18": 1,
+    "2": 0
+   },
+   "covcheck": "COVCHECK k=17 p=263 rows 1 ok 1 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 17:1",
+   "lvl1_witness": 0,
+   "open": 0,
+   "p": 263,
+   "pass": true,
+   "rows": 1,
+   "sample_bases": "all",
+   "tag": "tight_263",
+   "x2_open": 1
+  },
+  "tight_271": {
+   "bases": 1,
+   "bases_expanded": 1,
+   "capped": 0,
+   "closing_level_hist": {
+    "18": 1,
+    "2": 0
+   },
+   "covcheck": "COVCHECK k=17 p=271 rows 1 ok 0 bad_range 0 not_cover 0 not_minimal 1 dup_class 0 sizes",
+   "lvl1_witness": 0,
+   "open": 0,
+   "p": 271,
+   "pass": false,
+   "rows": 1,
+   "sample_bases": "all",
+   "tag": "tight_271",
+   "x2_open": 1
+  },
+  "tight_277": {
+   "bases": 1,
+   "bases_expanded": 1,
+   "capped": 0,
+   "closing_level_hist": {
+    "18": 1,
+    "2": 0
+   },
+   "covcheck": "COVCHECK k=17 p=277 rows 1 ok 1 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 17:1",
+   "lvl1_witness": 0,
+   "open": 0,
+   "p": 277,
+   "pass": true,
+   "rows": 1,
+   "sample_bases": "all",
+   "tag": "tight_277",
+   "x2_open": 1
+  },
+  "tight_281": {
+   "bases": 1,
+   "bases_expanded": 1,
+   "capped": 0,
+   "closing_level_hist": {
+    "18": 1,
+    "2": 0
+   },
+   "covcheck": "COVCHECK k=17 p=281 rows 1 ok 1 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 17:1",
+   "lvl1_witness": 0,
+   "open": 0,
+   "p": 281,
+   "pass": true,
+   "rows": 1,
+   "sample_bases": "all",
+   "tag": "tight_281",
+   "x2_open": 1
+  },
+  "tight_283": {
+   "bases": 1,
+   "bases_expanded": 1,
+   "capped": 0,
+   "closing_level_hist": {
+    "18": 1,
+    "2": 0
+   },
+   "covcheck": "COVCHECK k=17 p=283 rows 1 ok 1 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 17:1",
+   "lvl1_witness": 0,
+   "open": 0,
+   "p": 283,
+   "pass": true,
+   "rows": 1,
+   "sample_bases": "all",
+   "tag": "tight_283",
+   "x2_open": 1
+  },
+  "tight_293": {
+   "bases": 1,
+   "bases_expanded": 1,
+   "capped": 0,
+   "closing_level_hist": {
+    "18": 1,
+    "2": 0
+   },
+   "covcheck": "COVCHECK k=17 p=293 rows 1 ok 1 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 17:1",
+   "lvl1_witness": 0,
+   "open": 0,
+   "p": 293,
+   "pass": true,
+   "rows": 1,
+   "sample_bases": "all",
+   "tag": "tight_293",
+   "x2_open": 1
+  },
+  "tight_307": {
+   "bases": 1,
+   "bases_expanded": 1,
+   "capped": 0,
+   "closing_level_hist": {
+    "18": 1,
+    "2": 0
+   },
+   "covcheck": "COVCHECK k=17 p=307 rows 1 ok 1 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 17:1",
+   "lvl1_witness": 0,
+   "open": 0,
+   "p": 307,
+   "pass": true,
+   "rows": 1,
+   "sample_bases": "all",
+   "tag": "tight_307",
+   "x2_open": 1
+  },
+  "tight_311": {
+   "bases": 1,
+   "bases_expanded": 1,
+   "capped": 0,
+   "closing_level_hist": {
+    "18": 1,
+    "2": 0
+   },
+   "covcheck": "COVCHECK k=17 p=311 rows 1 ok 1 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 17:1",
+   "lvl1_witness": 0,
+   "open": 0,
+   "p": 311,
+   "pass": true,
+   "rows": 1,
+   "sample_bases": "all",
+   "tag": "tight_311",
+   "x2_open": 1
+  },
+  "tight_313": {
+   "bases": 1,
+   "bases_expanded": 1,
+   "capped": 0,
+   "closing_level_hist": {
+    "18": 1,
+    "2": 0
+   },
+   "covcheck": "COVCHECK k=17 p=313 rows 1 ok 1 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 17:1",
+   "lvl1_witness": 0,
+   "open": 0,
+   "p": 313,
+   "pass": true,
+   "rows": 1,
+   "sample_bases": "all",
+   "tag": "tight_313",
+   "x2_open": 1
+  },
+  "tight_317": {
+   "bases": 1,
+   "bases_expanded": 1,
+   "capped": 0,
+   "closing_level_hist": {
+    "18": 1,
+    "2": 0
+   },
+   "covcheck": "COVCHECK k=17 p=317 rows 1 ok 1 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 17:1",
+   "lvl1_witness": 0,
+   "open": 0,
+   "p": 317,
+   "pass": true,
+   "rows": 1,
+   "sample_bases": "all",
+   "tag": "tight_317",
+   "x2_open": 1
+  },
+  "tight_331": {
+   "bases": 1,
+   "bases_expanded": 1,
+   "capped": 0,
+   "closing_level_hist": {
+    "18": 1,
+    "2": 0
+   },
+   "covcheck": "COVCHECK k=17 p=331 rows 1 ok 0 bad_range 0 not_cover 0 not_minimal 1 dup_class 0 sizes",
+   "lvl1_witness": 0,
+   "open": 0,
+   "p": 331,
+   "pass": false,
+   "rows": 1,
+   "sample_bases": "all",
+   "tag": "tight_331",
+   "x2_open": 1
+  },
+  "tight_337": {
+   "bases": 1,
+   "bases_expanded": 1,
+   "capped": 0,
+   "closing_level_hist": {
+    "18": 1,
+    "2": 0
+   },
+   "covcheck": "COVCHECK k=17 p=337 rows 1 ok 1 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 17:1",
+   "lvl1_witness": 0,
+   "open": 0,
+   "p": 337,
+   "pass": true,
+   "rows": 1,
+   "sample_bases": "all",
+   "tag": "tight_337",
+   "x2_open": 1
+  },
+  "tight_347": {
+   "bases": 1,
+   "bases_expanded": 1,
+   "capped": 0,
+   "closing_level_hist": {
+    "18": 1,
+    "2": 0
+   },
+   "covcheck": "COVCHECK k=17 p=347 rows 1 ok 1 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 17:1",
+   "lvl1_witness": 0,
+   "open": 0,
+   "p": 347,
+   "pass": true,
+   "rows": 1,
+   "sample_bases": "all",
+   "tag": "tight_347",
+   "x2_open": 1
+  },
+  "tight_349": {
+   "bases": 1,
+   "bases_expanded": 1,
+   "capped": 0,
+   "closing_level_hist": {
+    "18": 1,
+    "2": 0
+   },
+   "covcheck": "COVCHECK k=17 p=349 rows 1 ok 1 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 17:1",
+   "lvl1_witness": 0,
+   "open": 0,
+   "p": 349,
+   "pass": true,
+   "rows": 1,
+   "sample_bases": "all",
+   "tag": "tight_349",
+   "x2_open": 1
+  },
+  "tight_353": {
+   "bases": 1,
+   "bases_expanded": 1,
+   "capped": 0,
+   "closing_level_hist": {
+    "18": 1,
+    "2": 0
+   },
+   "covcheck": "COVCHECK k=17 p=353 rows 1 ok 1 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 17:1",
+   "lvl1_witness": 0,
+   "open": 0,
+   "p": 353,
+   "pass": true,
+   "rows": 1,
+   "sample_bases": "all",
+   "tag": "tight_353",
+   "x2_open": 1
+  },
+  "tight_359": {
+   "bases": 1,
+   "bases_expanded": 1,
+   "capped": 0,
+   "closing_level_hist": {
+    "18": 1,
+    "2": 0
+   },
+   "covcheck": "COVCHECK k=17 p=359 rows 1 ok 1 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 17:1",
+   "lvl1_witness": 0,
+   "open": 0,
+   "p": 359,
+   "pass": true,
+   "rows": 1,
+   "sample_bases": "all",
+   "tag": "tight_359",
+   "x2_open": 1
+  },
+  "tight_367": {
+   "bases": 1,
+   "bases_expanded": 1,
+   "capped": 0,
+   "closing_level_hist": {
+    "18": 1,
+    "2": 0
+   },
+   "covcheck": "COVCHECK k=17 p=367 rows 1 ok 1 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 17:1",
+   "lvl1_witness": 0,
+   "open": 0,
+   "p": 367,
+   "pass": true,
+   "rows": 1,
+   "sample_bases": "all",
+   "tag": "tight_367",
+   "x2_open": 1
+  },
+  "tight_373": {
+   "bases": 1,
+   "bases_expanded": 1,
+   "capped": 0,
+   "closing_level_hist": {
+    "18": 1,
+    "2": 0
+   },
+   "covcheck": "COVCHECK k=17 p=373 rows 1 ok 1 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 17:1",
+   "lvl1_witness": 0,
+   "open": 0,
+   "p": 373,
+   "pass": true,
+   "rows": 1,
+   "sample_bases": "all",
+   "tag": "tight_373",
+   "x2_open": 1
+  },
+  "tight_379": {
+   "bases": 1,
+   "bases_expanded": 1,
+   "capped": 0,
+   "closing_level_hist": {
+    "18": 1,
+    "2": 0
+   },
+   "covcheck": "COVCHECK k=17 p=379 rows 1 ok 1 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 17:1",
+   "lvl1_witness": 0,
+   "open": 0,
+   "p": 379,
+   "pass": true,
+   "rows": 1,
+   "sample_bases": "all",
+   "tag": "tight_379",
+   "x2_open": 1
+  },
+  "tight_383": {
+   "bases": 1,
+   "bases_expanded": 1,
+   "capped": 0,
+   "closing_level_hist": {
+    "18": 1,
+    "2": 0
+   },
+   "covcheck": "COVCHECK k=17 p=383 rows 1 ok 1 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 17:1",
+   "lvl1_witness": 0,
+   "open": 0,
+   "p": 383,
+   "pass": true,
+   "rows": 1,
+   "sample_bases": "all",
+   "tag": "tight_383",
+   "x2_open": 1
+  },
+  "tight_389": {
+   "bases": 1,
+   "bases_expanded": 1,
+   "capped": 0,
+   "closing_level_hist": {
+    "18": 1,
+    "2": 0
+   },
+   "covcheck": "COVCHECK k=17 p=389 rows 1 ok 1 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 17:1",
+   "lvl1_witness": 0,
+   "open": 0,
+   "p": 389,
+   "pass": true,
+   "rows": 1,
+   "sample_bases": "all",
+   "tag": "tight_389",
+   "x2_open": 1
+  },
+  "tight_397": {
+   "bases": 1,
+   "bases_expanded": 1,
+   "capped": 0,
+   "closing_level_hist": {
+    "18": 1,
+    "2": 0
+   },
+   "covcheck": "COVCHECK k=17 p=397 rows 1 ok 1 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 17:1",
+   "lvl1_witness": 0,
+   "open": 0,
+   "p": 397,
+   "pass": true,
+   "rows": 1,
+   "sample_bases": "all",
+   "tag": "tight_397",
+   "x2_open": 1
+  },
+  "tight_401": {
+   "bases": 1,
+   "bases_expanded": 1,
+   "capped": 0,
+   "closing_level_hist": {
+    "18": 1,
+    "2": 0
+   },
+   "covcheck": "COVCHECK k=17 p=401 rows 1 ok 1 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 17:1",
+   "lvl1_witness": 0,
+   "open": 0,
+   "p": 401,
+   "pass": true,
+   "rows": 1,
+   "sample_bases": "all",
+   "tag": "tight_401",
+   "x2_open": 1
+  },
+  "tight_409": {
+   "bases": 1,
+   "bases_expanded": 1,
+   "capped": 0,
+   "closing_level_hist": {
+    "18": 1,
+    "2": 0
+   },
+   "covcheck": "COVCHECK k=17 p=409 rows 1 ok 1 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 17:1",
+   "lvl1_witness": 0,
+   "open": 0,
+   "p": 409,
+   "pass": true,
+   "rows": 1,
+   "sample_bases": "all",
+   "tag": "tight_409",
+   "x2_open": 1
+  },
+  "tight_419": {
+   "bases": 1,
+   "bases_expanded": 1,
+   "capped": 0,
+   "closing_level_hist": {
+    "18": 1,
+    "2": 0
+   },
+   "covcheck": "COVCHECK k=17 p=419 rows 1 ok 1 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 17:1",
+   "lvl1_witness": 0,
+   "open": 0,
+   "p": 419,
+   "pass": true,
+   "rows": 1,
+   "sample_bases": "all",
+   "tag": "tight_419",
+   "x2_open": 1
+  },
+  "tight_421": {
+   "bases": 1,
+   "bases_expanded": 1,
+   "capped": 0,
+   "closing_level_hist": {
+    "18": 1,
+    "2": 0
+   },
+   "covcheck": "COVCHECK k=17 p=421 rows 1 ok 1 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 17:1",
+   "lvl1_witness": 0,
+   "open": 0,
+   "p": 421,
+   "pass": true,
+   "rows": 1,
+   "sample_bases": "all",
+   "tag": "tight_421",
+   "x2_open": 1
+  },
+  "tight_433": {
+   "bases": 1,
+   "bases_expanded": 1,
+   "capped": 0,
+   "closing_level_hist": {
+    "18": 1,
+    "2": 0
+   },
+   "covcheck": "COVCHECK k=17 p=433 rows 1 ok 1 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 17:1",
+   "lvl1_witness": 0,
+   "open": 0,
+   "p": 433,
+   "pass": true,
+   "rows": 1,
+   "sample_bases": "all",
+   "tag": "tight_433",
+   "x2_open": 1
+  },
+  "tight_439": {
+   "bases": 1,
+   "bases_expanded": 1,
+   "capped": 0,
+   "closing_level_hist": {
+    "18": 1,
+    "2": 0
+   },
+   "covcheck": "COVCHECK k=17 p=439 rows 1 ok 1 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 17:1",
+   "lvl1_witness": 0,
+   "open": 0,
+   "p": 439,
+   "pass": true,
+   "rows": 1,
+   "sample_bases": "all",
+   "tag": "tight_439",
+   "x2_open": 1
+  },
+  "tight_443": {
+   "bases": 1,
+   "bases_expanded": 1,
+   "capped": 0,
+   "closing_level_hist": {
+    "18": 1,
+    "2": 0
+   },
+   "covcheck": "COVCHECK k=17 p=443 rows 1 ok 1 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 17:1",
+   "lvl1_witness": 0,
+   "open": 0,
+   "p": 443,
+   "pass": true,
+   "rows": 1,
+   "sample_bases": "all",
+   "tag": "tight_443",
+   "x2_open": 1
+  },
+  "xs_331": {
+   "bases": 2367282,
+   "bases_expanded": 2367282,
+   "capped": 0,
+   "closing_level_hist": {
+    "2": 2355919,
+    "3": 11363
+   },
+   "covcheck": "COVCHECK k=17 p=331 rows 2121774 ok 2121774 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 16:1497 17:2120277",
+   "lvl1_witness": 0,
+   "open": 0,
+   "p": 331,
+   "pass": true,
+   "rows": 2121774,
+   "sample_bases": "all",
+   "tag": "xs_331",
+   "x2_open": 11363
+  },
+  "xs_337": {
+   "bases": 260932,
+   "bases_expanded": 260932,
+   "capped": 0,
+   "closing_level_hist": {
+    "2": 260513,
+    "3": 419
+   },
+   "covcheck": "COVCHECK k=17 p=337 rows 246403 ok 246403 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 16:87 17:246316",
+   "lvl1_witness": 0,
+   "open": 0,
+   "p": 337,
+   "pass": true,
+   "rows": 246403,
+   "sample_bases": "all",
+   "tag": "xs_337",
+   "x2_open": 419
+  },
+  "xs_367": {
+   "bases": 396276,
+   "bases_expanded": 396276,
+   "capped": 0,
+   "closing_level_hist": {
+    "2": 395098,
+    "3": 1178
+   },
+   "covcheck": "COVCHECK k=17 p=367 rows 364244 ok 364244 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 16:176 17:364068",
+   "lvl1_witness": 0,
+   "open": 0,
+   "p": 367,
+   "pass": true,
+   "rows": 364244,
+   "sample_bases": "all",
+   "tag": "xs_367",
+   "x2_open": 1178
+  },
+  "xs_379": {
+   "bases": 330374,
+   "bases_expanded": 330374,
+   "capped": 0,
+   "closing_level_hist": {
+    "2": 329879,
+    "3": 495
+   },
+   "covcheck": "COVCHECK k=17 p=379 rows 309130 ok 309130 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 16:113 17:309017",
+   "lvl1_witness": 0,
+   "open": 0,
+   "p": 379,
+   "pass": true,
+   "rows": 309130,
+   "sample_bases": "all",
+   "tag": "xs_379",
+   "x2_open": 495
+  },
+  "xs_397": {
+   "bases": 53536,
+   "bases_expanded": 53536,
+   "capped": 0,
+   "closing_level_hist": {
+    "2": 53515,
+    "3": 21
+   },
+   "covcheck": "COVCHECK k=17 p=397 rows 51172 ok 51172 bad_range 0 not_cover 0 not_minimal 0 dup_class 0 sizes 16:12 17:51160",
+   "lvl1_witness": 0,
+   "open": 0,
+   "p": 397,
+   "pass": true,
+   "rows": 51172,
+   "sample_bases": "all",
+   "tag": "xs_397",
+   "x2_open": 21
+  }
+ },
+ "ours_capped16": {
+  "173": {
+   "S": 16,
+   "covers": 36157736,
+   "one_cover_per_orbit": true,
+   "orbits": 36157736,
+   "p": 173,
+   "sha256": "780c67360c845bb7c77ceb7fe8dc0313360421d9d1b340d9d2a3a481d9c1d98b",
+   "sizes": {
+    "14": 1305,
+    "15": 384138,
+    "16": 35772293
+   },
+   "source": "full level-one run (run_level1.sh, 256 shards), covers with <= 16 classes"
+  },
+  "179": {
+   "S": 16,
+   "covergen_minimal_covers": 4517983,
+   "covers": 4517983,
+   "nodes": 498872174,
+   "one_cover_per_orbit": true,
+   "orbits": 4517983,
+   "p": 179,
+   "seconds": 371,
+   "sha256": "148d5b5f2c60a3f6fade45a4f11bb4276b9c7527e971b03e6216678742c7bd1a",
+   "sizes": {
+    "14": 7,
+    "15": 16199,
+    "16": 4501777
+   }
+  },
+  "197": {
+   "S": 16,
+   "covergen_minimal_covers": 9469889,
+   "covers": 9469889,
+   "nodes": 1269731242,
+   "one_cover_per_orbit": true,
+   "orbits": 9469889,
+   "p": 197,
+   "seconds": 901,
+   "sha256": "3a49b4445c693e63f0f1c972ad460b86cc996bbb527f19e9594dd39cbfad69af",
+   "sizes": {
+    "14": 21,
+    "15": 24423,
+    "16": 9445445
+   }
+  },
+  "211": {
+   "S": 16,
+   "covergen_minimal_covers": 5412429,
+   "covers": 5412429,
+   "nodes": 2096808573,
+   "one_cover_per_orbit": true,
+   "orbits": 5412429,
+   "p": 211,
+   "seconds": 1016,
+   "sha256": "882a39fa10b5e21a834ef472308fbf8b5da5b46911c21e9b897a6f33e522e4b8",
+   "sizes": {
+    "14": 13,
+    "15": 12628,
+    "16": 5399788
+   }
+  },
+  "251": {
+   "S": 16,
+   "covergen_minimal_covers": 1273316,
+   "covers": 1273316,
+   "nodes": 5683307381,
+   "one_cover_per_orbit": true,
+   "orbits": 1273316,
+   "p": 251,
+   "seconds": 2286,
+   "sha256": "e4044540ae6e0c058097f4feb6593393df84074e9571970bffeb52ae6bb5540b",
+   "sizes": {
+    "15": 897,
+    "16": 1272419
+   }
+  },
+  "269": {
+   "S": 16,
+   "covergen_minimal_covers": 734529,
+   "covers": 734529,
+   "nodes": 8614417134,
+   "one_cover_per_orbit": true,
+   "orbits": 734529,
+   "p": 269,
+   "seconds": 4736,
+   "sha256": "24d935926c8f9a58a82ab8dd17b2921a441f1c669999ec8746d7c5494e2ca52b",
+   "sizes": {
+    "15": 508,
+    "16": 734021
+   }
+  }
+ },
+ "ours_level1": {
+  "173": {
+   "orbits": 1266310054,
+   "shards": 256,
+   "shards_done": 256,
+   "sizes": {
+    "14": 1305,
+    "15": 384138,
+    "16": 35772293,
+    "17": 1230152318
+   }
+  }
+ },
+ "pages": {
+  "31": {
+   "fail": [],
+   "route": "small-prime-tree",
+   "sha_match": true
+  },
+  "53": {
+   "fail": [],
+   "route": "small-prime-tree",
+   "sha_match": true
+  },
+  "71": {
+   "fail": [],
+   "route": "small-prime-tree",
+   "sha_match": true
+  },
+  "173": {
+   "fail": [],
+   "route": "census-a",
+   "sha_match": true,
+   "small_orbit_sizes": {
+    "14": 1305,
+    "15": 384138,
+    "16": 35772293
+   },
+   "small_sha16": "780c67360c845bb7",
+   "tau": 14,
+   "total_rows": 7922734654
+  },
+  "179": {
+   "fail": [],
+   "route": "census-a",
+   "sha_match": true,
+   "small_orbit_sizes": {
+    "14": 7,
+    "15": 16199,
+    "16": 4501777
+   },
+   "small_sha16": "148d5b5f2c60a3f6",
+   "tau": 14,
+   "total_rows": 1148071552
+  },
+  "191": {
+   "fail": [],
+   "route": "census-a",
+   "sha_match": true,
+   "small_orbit_sizes": {
+    "13": 1,
+    "14": 1960,
+    "15": 561334,
+    "16": 66181569
+   },
+   "small_sha16": "eb927ab26eca603c",
+   "tau": 13,
+   "total_rows": 16320810051
+  },
+  "193": {
+   "fail": [],
+   "route": "census-a",
+   "sha_match": true,
+   "small_orbit_sizes": {
+    "13": 2,
+    "14": 1445,
+    "15": 366405,
+    "16": 46113670
+   },
+   "small_sha16": "95baed568eccf77a",
+   "tau": 13,
+   "total_rows": 10572448131
+  },
+  "197": {
+   "fail": [],
+   "route": "census-a",
+   "sha_match": true,
+   "small_orbit_sizes": {
+    "14": 21,
+    "15": 24423,
+    "16": 9445445
+   },
+   "small_sha16": "3a49b4445c693e63",
+   "tau": 14,
+   "total_rows": 2518345392
+  },
+  "199": {
+   "fail": [],
+   "route": "census-a",
+   "sha_match": true,
+   "small_orbit_sizes": {
+    "13": 1,
+    "14": 4986,
+    "15": 1396633,
+    "16": 181961993
+   },
+   "small_sha16": "29d8735044b069dd",
+   "tau": 13,
+   "total_rows": 44536731029
+  },
+  "211": {
+   "fail": [],
+   "route": "census-a",
+   "sha_match": true,
+   "small_orbit_sizes": {
+    "14": 13,
+    "15": 12628,
+    "16": 5399788
+   },
+   "small_sha16": "882a39fa10b5e21a",
+   "tau": 14,
+   "total_rows": 1843626025
+  },
+  "223": {
+   "fail": [],
+   "route": "census-a",
+   "sha_match": true,
+   "small_orbit_sizes": {
+    "14": 628,
+    "15": 528349,
+    "16": 136799695
+   },
+   "small_sha16": "edfaf81a74e886cd",
+   "tau": 14,
+   "total_rows": 37435182738
+  },
+  "227": {
+   "fail": [],
+   "route": "census-a",
+   "sha_match": true,
+   "small_orbit_sizes": {
+    "14": 151,
+    "15": 260792,
+    "16": 70652853
+   },
+   "small_sha16": "d78c2391337da663",
+   "tau": 14,
+   "total_rows": 20521019792
+  },
+  "229": {
+   "fail": [],
+   "route": "census-a",
+   "sha_match": true,
+   "small_orbit_sizes": {
+    "14": 68,
+    "15": 95435,
+    "16": 38422590
+   },
+   "small_sha16": "3c03bad29dc2fd82",
+   "tau": 14,
+   "total_rows": 12827470352
+  },
+  "233": {
+   "fail": [],
+   "route": "census-a",
+   "sha_match": true,
+   "small_orbit_sizes": {
+    "14": 46,
+    "15": 65799,
+    "16": 23047735
+   },
+   "small_sha16": "b9a268af62f8e1aa",
+   "tau": 14,
+   "total_rows": 7050760820
+  },
+  "239": {
+   "fail": [],
+   "route": "census-a",
+   "sha_match": true,
+   "small_orbit_sizes": {
+    "14": 14,
+    "15": 56995,
+    "16": 38386140
+   },
+   "small_sha16": "3723c1f9f6298798",
+   "tau": 14,
+   "total_rows": 16518953555
+  },
+  "241": {
+   "fail": [],
+   "route": "census-a",
+   "sha_match": true,
+   "small_orbit_sizes": {
+    "14": 115,
+    "15": 148604,
+    "16": 52257867
+   },
+   "small_sha16": "41ddb02ca8c310c5",
+   "tau": 14,
+   "total_rows": 18534516404
+  },
+  "251": {
+   "fail": [],
+   "route": "census-a",
+   "sha_match": true,
+   "small_orbit_sizes": {
+    "15": 897,
+    "16": 1272419
+   },
+   "small_sha16": "e4044540ae6e0c05",
+   "tau": 15,
+   "total_rows": 797617688
+  },
+  "257": {
+   "fail": [],
+   "route": "census-a",
+   "sha_match": true,
+   "small_orbit_sizes": {
+    "14": 14,
+    "15": 21547,
+    "16": 20447063
+   },
+   "small_sha16": "d66765ec33d1c674",
+   "tau": 14,
+   "total_rows": 10822918012
+  },
+  "263": {
+   "fail": [],
+   "route": "census-a",
+   "sha_match": true,
+   "small_orbit_sizes": {
+    "15": 10535,
+    "16": 8102616
+   },
+   "small_sha16": "3e1ac96aadb9d160",
+   "tau": 15,
+   "total_rows": 4216443465
+  },
+  "269": {
+   "fail": [],
+   "route": "census-a",
+   "sha_match": true,
+   "small_orbit_sizes": {
+    "15": 508,
+    "16": 734021
+   },
+   "small_sha16": "24d935926c8f9a58",
+   "tau": 15,
+   "total_rows": 580789259
+  },
+  "271": {
+   "fail": [],
+   "route": "census-a",
+   "sha_match": true,
+   "small_orbit_sizes": {
+    "14": 4,
+    "15": 25355,
+    "16": 29681686
+   },
+   "small_sha16": "3c790eb02d5054a6",
+   "tau": 14,
+   "total_rows": 17409806929
+  },
+  "277": {
+   "fail": [],
+   "route": "census-a",
+   "sha_match": true,
+   "small_orbit_sizes": {
+    "15": 3157,
+    "16": 6260799
+   },
+   "small_sha16": "2bd1a5244ab54b74",
+   "tau": 15,
+   "total_rows": 4680567191
+  },
+  "281": {
+   "fail": [],
+   "route": "census-a",
+   "sha_match": true,
+   "small_orbit_sizes": {
+    "14": 1,
+    "15": 95,
+    "16": 576954
+   },
+   "small_sha16": "be08138bfc68e8e5",
+   "tau": 14,
+   "total_rows": 802276899
+  },
+  "283": {
+   "fail": [],
+   "route": "census-a",
+   "sha_match": true,
+   "small_orbit_sizes": {
+    "15": 542,
+    "16": 1451802
+   },
+   "small_sha16": "ac5075645424a552",
+   "tau": 15,
+   "total_rows": 1209439309
+  },
+  "293": {
+   "fail": [],
+   "route": "census-b",
+   "sha_match": true,
+   "small_orbit_sizes": {
+    "15": 560,
+    "16": 2938624
+   },
+   "small_sha16": "effdf79f9ea99930",
+   "tau": 15,
+   "total_rows": 3431693956
+  },
+  "307": {
+   "fail": [],
+   "route": "census-b",
+   "sha_match": true,
+   "small_orbit_sizes": {
+    "15": 620,
+    "16": 2145187
+   },
+   "small_sha16": "14bc5eb89ceba909",
+   "tau": 15,
+   "total_rows": 2514529391
+  },
+  "311": {
+   "fail": [],
+   "route": "census-b",
+   "sha_match": true,
+   "small_orbit_sizes": {
+    "15": 134,
+    "16": 796747
+   },
+   "small_sha16": "249d228fe1791a6c",
+   "tau": 15,
+   "total_rows": 1081860158
+  },
+  "313": {
+   "fail": [],
+   "route": "census-b",
+   "sha_match": true,
+   "small_orbit_sizes": {
+    "15": 28,
+    "16": 272203
+   },
+   "small_sha16": "f3d7ca4bf640d0cf",
+   "tau": 15,
+   "total_rows": 520022476
+  },
+  "317": {
+   "fail": [],
+   "route": "census-b",
+   "sha_match": true,
+   "small_orbit_sizes": {
+    "15": 46,
+    "16": 117868
+   },
+   "small_sha16": "17502dd760e77300",
+   "tau": 15,
+   "total_rows": 195146039
+  },
+  "331": {
+   "fail": [],
+   "route": "census-b",
+   "sha_match": true,
+   "small_orbit_sizes": {
+    "15": 81,
+    "16": 538717
+   },
+   "small_sha16": "5284b7ee9a3fbb96",
+   "tau": 15,
+   "total_rows": 972238662
+  },
+  "337": {
+   "fail": [],
+   "route": "census-b",
+   "sha_match": true,
+   "small_orbit_sizes": {
+    "15": 4,
+    "16": 66988
+   },
+   "small_sha16": "77702c5822c181a2",
+   "tau": 15,
+   "total_rows": 161688652
+  },
+  "347": {
+   "fail": [],
+   "orbits16": 30712,
+   "orbits17": 117996034,
+   "route": "clean",
+   "rows": 133547575,
+   "sha_match": true,
+   "sizes": {
+    "16": 35106,
+    "17": 133512469
+   }
+  },
+  "349": {
+   "fail": [],
+   "orbits16": 17479,
+   "orbits17": 76570711,
+   "route": "clean",
+   "rows": 84989850,
+   "sha_match": true,
+   "sizes": {
+    "16": 19173,
+    "17": 84970677
+   }
+  },
+  "353": {
+   "fail": [],
+   "orbits16": 3422,
+   "orbits17": 19537118,
+   "route": "clean",
+   "rows": 21832070,
+   "sha_match": true,
+   "sizes": {
+    "16": 3843,
+    "17": 21828227
+   }
+  },
+  "359": {
+   "fail": [],
+   "orbits16": 3124,
+   "orbits17": 10580882,
+   "route": "clean",
+   "rows": 11818245,
+   "sha_match": true,
+   "sizes": {
+    "16": 3523,
+    "17": 11814722
+   }
+  },
+  "367": {
+   "fail": [],
+   "route": "census-b",
+   "sha_match": true,
+   "small_orbit_sizes": {
+    "15": 4,
+    "16": 68447
+   },
+   "small_sha16": "66390e6f8a15f4f4",
+   "tau": 15,
+   "total_rows": 238516592
+  },
+  "373": {
+   "fail": [],
+   "orbits16": 3130,
+   "orbits17": 21262414,
+   "route": "clean",
+   "rows": 23558634,
+   "sha_match": true,
+   "sizes": {
+    "16": 3554,
+    "17": 23555080
+   }
+  },
+  "379": {
+   "fail": [],
+   "route": "census-b",
+   "sha_match": true,
+   "small_orbit_sizes": {
+    "15": 5,
+    "16": 94140
+   },
+   "small_sha16": "e99a9ab8b72edd5e",
+   "tau": 15,
+   "total_rows": 367400156
+  },
+  "383": {
+   "fail": [],
+   "orbits16": 21093,
+   "orbits17": 101201126,
+   "route": "clean",
+   "rows": 108701525,
+   "sha_match": true,
+   "sizes": {
+    "16": 22590,
+    "17": 108678935
+   }
+  },
+  "389": {
+   "fail": [],
+   "orbits16": 3986,
+   "orbits17": 23529408,
+   "route": "clean",
+   "rows": 26117445,
+   "sha_match": true,
+   "sizes": {
+    "16": 4428,
+    "17": 26113017
+   }
+  },
+  "397": {
+   "fail": [],
+   "route": "census-b",
+   "sha_match": true,
+   "small_orbit_sizes": {
+    "15": 1,
+    "16": 36701
+   },
+   "small_sha16": "6d90165f5fdb8eff",
+   "tau": 15,
+   "total_rows": 184925582
+  },
+  "401": {
+   "fail": [],
+   "orbits16": 5811,
+   "orbits17": 39605029,
+   "route": "clean",
+   "rows": 43892620,
+   "sha_match": true,
+   "sizes": {
+    "16": 6450,
+    "17": 43886170
+   }
+  },
+  "409": {
+   "fail": [],
+   "orbits16": 301,
+   "orbits17": 3100278,
+   "route": "clean",
+   "rows": 3405961,
+   "sha_match": true,
+   "sizes": {
+    "16": 332,
+    "17": 3405629
+   }
+  },
+  "419": {
+   "fail": [],
+   "orbits16": 618,
+   "orbits17": 7135175,
+   "route": "clean",
+   "rows": 7717279,
+   "sha_match": true,
+   "sizes": {
+    "16": 661,
+    "17": 7716618
+   }
+  },
+  "421": {
+   "fail": [],
+   "orbits16": 364,
+   "orbits17": 4341885,
+   "route": "clean",
+   "rows": 4673381,
+   "sha_match": true,
+   "sizes": {
+    "16": 386,
+    "17": 4672995
+   }
+  },
+  "431": {
+   "fail": [],
+   "orbits16": 7,
+   "orbits17": 157855,
+   "route": "clean",
+   "rows": 178004,
+   "sha_match": true,
+   "sizes": {
+    "16": 7,
+    "17": 177997
+   }
+  },
+  "433": {
+   "fail": [],
+   "orbits16": 4696,
+   "orbits17": 40723029,
+   "route": "clean",
+   "rows": 44892235,
+   "sha_match": true,
+   "sizes": {
+    "16": 5217,
+    "17": 44887018
+   }
+  },
+  "439": {
+   "fail": [],
+   "orbits16": 612,
+   "orbits17": 8363606,
+   "route": "clean",
+   "rows": 8833675,
+   "sha_match": true,
+   "sizes": {
+    "16": 634,
+    "17": 8833041
+   }
+  },
+  "443": {
+   "fail": [],
+   "orbits16": 187,
+   "orbits17": 3011939,
+   "route": "clean",
+   "rows": 3279912,
+   "sha_match": true,
+   "sizes": {
+    "16": 199,
+    "17": 3279713
+   }
+  },
+  "449": {
+   "fail": [],
+   "orbits16": 54,
+   "orbits17": 804177,
+   "route": "clean",
+   "rows": 927154,
+   "sha_match": true,
+   "sizes": {
+    "16": 62,
+    "17": 927092
+   }
+  },
+  "457": {
+   "fail": [],
+   "orbits16": 74,
+   "orbits17": 1425662,
+   "route": "clean",
+   "rows": 1569463,
+   "sha_match": true,
+   "sizes": {
+    "16": 102,
+    "17": 1569361
+   }
+  },
+  "461": {
+   "fail": [],
+   "orbits16": 86,
+   "orbits17": 1132527,
+   "route": "clean",
+   "rows": 1243646,
+   "sha_match": true,
+   "sizes": {
+    "16": 103,
+    "17": 1243543
+   }
+  },
+  "463": {
+   "fail": [],
+   "orbits16": 7,
+   "orbits17": 423084,
+   "route": "clean",
+   "rows": 480265,
+   "sha_match": true,
+   "sizes": {
+    "16": 7,
+    "17": 480258
+   }
+  },
+  "467": {
+   "fail": [],
+   "orbits16": 2,
+   "orbits17": 78837,
+   "route": "clean",
+   "rows": 88795,
+   "sha_match": true,
+   "sizes": {
+    "16": 3,
+    "17": 88792
+   }
+  },
+  "479": {
+   "fail": [],
+   "orbits16": 25,
+   "orbits17": 175254,
+   "route": "clean",
+   "rows": 188091,
+   "sha_match": true,
+   "sizes": {
+    "16": 26,
+    "17": 188065
+   }
+  },
+  "487": {
+   "fail": [],
+   "orbits16": 40,
+   "orbits17": 719436,
+   "route": "clean",
+   "rows": 788281,
+   "sha_match": true,
+   "sizes": {
+    "16": 44,
+    "17": 788237
+   }
+  },
+  "491": {
+   "fail": [],
+   "orbits16": 6,
+   "orbits17": 193048,
+   "route": "clean",
+   "rows": 206653,
+   "sha_match": true,
+   "sizes": {
+    "16": 6,
+    "17": 206647
+   }
+  },
+  "499": {
+   "fail": [],
+   "orbits16": 3,
+   "orbits17": 21727,
+   "route": "clean",
+   "rows": 24874,
+   "sha_match": true,
+   "sizes": {
+    "16": 6,
+    "17": 24868
+   }
+  },
+  "503": {
+   "fail": [],
+   "orbits16": 0,
+   "orbits17": 2659,
+   "route": "clean",
+   "rows": 2831,
+   "sha_match": true,
+   "sizes": {
+    "17": 2831
+   }
+  },
+  "509": {
+   "fail": [],
+   "orbits16": 7,
+   "orbits17": 151641,
+   "route": "clean",
+   "rows": 165102,
+   "sha_match": true,
+   "sizes": {
+    "16": 7,
+    "17": 165095
+   }
+  },
+  "521": {
+   "fail": [],
+   "orbits16": 0,
+   "orbits17": 3319,
+   "route": "clean",
+   "rows": 3487,
+   "sha_match": true,
+   "sizes": {
+    "17": 3487
+   }
+  },
+  "523": {
+   "fail": [],
+   "orbits16": 3,
+   "orbits17": 59838,
+   "route": "clean",
+   "rows": 63168,
+   "sha_match": true,
+   "sizes": {
+    "16": 3,
+    "17": 63165
+   }
+  },
+  "541": {
+   "fail": [],
+   "orbits16": 0,
+   "orbits17": 79054,
+   "route": "clean",
+   "rows": 83263,
+   "sha_match": true,
+   "sizes": {
+    "17": 83263
+   }
+  },
+  "547": {
+   "fail": [],
+   "orbits16": 0,
+   "orbits17": 9355,
+   "route": "clean",
+   "rows": 10128,
+   "sha_match": true,
+   "sizes": {
+    "17": 10128
+   }
+  },
+  "557": {
+   "fail": [],
+   "orbits16": 0,
+   "orbits17": 1747,
+   "route": "clean",
+   "rows": 1836,
+   "sha_match": true,
+   "sizes": {
+    "17": 1836
+   }
+  },
+  "563": {
+   "fail": [],
+   "orbits16": 0,
+   "orbits17": 2797,
+   "route": "clean",
+   "rows": 2912,
+   "sha_match": true,
+   "sizes": {
+    "17": 2912
+   }
+  },
+  "569": {
+   "fail": [],
+   "orbits16": 1,
+   "orbits17": 307,
+   "route": "clean",
+   "rows": 315,
+   "sha_match": true,
+   "sizes": {
+    "16": 1,
+    "17": 314
+   }
+  },
+  "571": {
+   "fail": [],
+   "orbits16": 0,
+   "orbits17": 363,
+   "route": "clean",
+   "rows": 384,
+   "sha_match": true,
+   "sizes": {
+    "17": 384
+   }
+  },
+  "577": {
+   "fail": [],
+   "orbits16": 0,
+   "orbits17": 3949,
+   "route": "clean",
+   "rows": 4309,
+   "sha_match": true,
+   "sizes": {
+    "17": 4309
+   }
+  },
+  "587": {
+   "fail": [],
+   "orbits16": 0,
+   "orbits17": 182,
+   "route": "clean",
+   "rows": 185,
+   "sha_match": true,
+   "sizes": {
+    "17": 185
+   }
+  },
+  "593": {
+   "fail": [],
+   "orbits16": 0,
+   "orbits17": 55,
+   "route": "clean",
+   "rows": 55,
+   "sha_match": true,
+   "sizes": {
+    "17": 55
+   }
+  },
+  "599": {
+   "fail": [],
+   "orbits16": 0,
+   "orbits17": 201,
+   "route": "clean",
+   "rows": 214,
+   "sha_match": true,
+   "sizes": {
+    "17": 214
+   }
+  },
+  "601": {
+   "fail": [],
+   "orbits16": 0,
+   "orbits17": 160,
+   "route": "clean",
+   "rows": 166,
+   "sha_match": true,
+   "sizes": {
+    "17": 166
+   }
+  },
+  "607": {
+   "fail": [],
+   "orbits16": 0,
+   "orbits17": 93,
+   "route": "clean",
+   "rows": 97,
+   "sha_match": true,
+   "sizes": {
+    "17": 97
+   }
+  },
+  "613": {
+   "fail": [],
+   "orbits16": 0,
+   "orbits17": 1835,
+   "route": "clean",
+   "rows": 1858,
+   "sha_match": true,
+   "sizes": {
+    "17": 1858
+   }
+  },
+  "617": {
+   "fail": [],
+   "orbits16": 1,
+   "orbits17": 1430,
+   "route": "clean",
+   "rows": 1443,
+   "sha_match": true,
+   "sizes": {
+    "16": 1,
+    "17": 1442
+   }
+  },
+  "619": {
+   "fail": [],
+   "orbits16": 0,
+   "orbits17": 464,
+   "route": "clean",
+   "rows": 469,
+   "sha_match": true,
+   "sizes": {
+    "17": 469
+   }
+  },
+  "631": {
+   "fail": [],
+   "orbits16": 0,
+   "orbits17": 176,
+   "route": "clean",
+   "rows": 180,
+   "sha_match": true,
+   "sizes": {
+    "17": 180
+   }
+  },
+  "641": {
+   "fail": [],
+   "orbits16": 0,
+   "orbits17": 96,
+   "route": "clean",
+   "rows": 96,
+   "sha_match": true,
+   "sizes": {
+    "17": 96
+   }
+  },
+  "643": {
+   "fail": [],
+   "orbits16": 0,
+   "orbits17": 41,
+   "route": "clean",
+   "rows": 41,
+   "sha_match": true,
+   "sizes": {
+    "17": 41
+   }
+  },
+  "647": {
+   "fail": [],
+   "orbits16": 0,
+   "orbits17": 10,
+   "route": "clean",
+   "rows": 11,
+   "sha_match": true,
+   "sizes": {
+    "17": 11
+   }
+  },
+  "653": {
+   "fail": [],
+   "orbits16": 0,
+   "orbits17": 36,
+   "route": "clean",
+   "rows": 37,
+   "sha_match": true,
+   "sizes": {
+    "17": 37
+   }
+  },
+  "659": {
+   "fail": [],
+   "orbits16": 0,
+   "orbits17": 42,
+   "route": "clean",
+   "rows": 42,
+   "sha_match": true,
+   "sizes": {
+    "17": 42
+   }
+  },
+  "661": {
+   "fail": [],
+   "orbits16": 0,
+   "orbits17": 23,
+   "route": "clean",
+   "rows": 23,
+   "sha_match": true,
+   "sizes": {
+    "17": 23
+   }
+  },
+  "673": {
+   "fail": [],
+   "orbits16": 0,
+   "orbits17": 10,
+   "route": "clean",
+   "rows": 10,
+   "sha_match": true,
+   "sizes": {
+    "17": 10
+   }
+  },
+  "677": {
+   "fail": [],
+   "orbits16": 0,
+   "orbits17": 2,
+   "route": "clean",
+   "rows": 2,
+   "sha_match": true,
+   "sizes": {
+    "17": 2
+   }
+  },
+  "683": {
+   "fail": [],
+   "orbits16": 0,
+   "orbits17": 2,
+   "route": "clean",
+   "rows": 2,
+   "sha_match": true,
+   "sizes": {
+    "17": 2
+   }
+  },
+  "691": {
+   "fail": [],
+   "orbits16": 0,
+   "orbits17": 64,
+   "route": "clean",
+   "rows": 67,
+   "sha_match": true,
+   "sizes": {
+    "17": 67
+   }
+  },
+  "701": {
+   "fail": [],
+   "orbits16": 0,
+   "orbits17": 4,
+   "route": "clean",
+   "rows": 4,
+   "sha_match": true,
+   "sizes": {
+    "17": 4
+   }
+  },
+  "709": {
+   "fail": [],
+   "orbits16": 0,
+   "orbits17": 18,
+   "route": "clean",
+   "rows": 18,
+   "sha_match": true,
+   "sizes": {
+    "17": 18
+   }
+  },
+  "719": {
+   "fail": [],
+   "orbits16": 0,
+   "orbits17": 1,
+   "route": "clean",
+   "rows": 1,
+   "sha_match": true,
+   "sizes": {
+    "17": 1
+   }
+  }
+ }
+}
