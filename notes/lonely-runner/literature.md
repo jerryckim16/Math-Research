@@ -57,6 +57,15 @@ What the manuscript claims (our summary of its text, not checked here):
   - Zhang's Question 8.4.
 - **19 runners ($K = 18$):** stated open. The text says that closing it "requires further product-bound reductions or stronger pruning".
 
+**Audit (2026-12-03).** Three audits checked the claim with our own code:
+
+- **Gate certificates:** no discrepancy (`silver-audit-gates.md`).
+- **Product bound $561.98$:** unverifiable from the published material. Its stages 4–7 are not stated, and the Lean theorem at $561.98$ takes the bound as a hypothesis (`silver-audit-bound.md`).
+- **Forced divisor $2^8 3^4$:** unverifiable, because its lift trees are not published. Without the factor $144$ the 91 primes do not reach $561.98$.
+- **Tight-orbit certificates at $Q_0 = 336$:** these cannot exist as the checker specifies them. The statement they certify is true by our own computation (`silver-audit-divisor.md`).
+
+So the claim is **not verified as published**. No step was shown to be false.
+
 **Relation to our work.**
 
 1. Their gate list contains our closed gates 251 and 269 and the running gate 277. Our runs are independent recomputations of those three gates with our own code.
