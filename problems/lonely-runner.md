@@ -901,6 +901,11 @@ Our code is tested against brute force, but not formally verified. These reprodu
 
 > **Update (2026-12-03).** $\mathrm{LRC}(17)$ is no longer unclaimed. D. H. Silver's Zenodo preprint 10.5281/zenodo.24641893 (2026-11-29, unrefereed) claims it with a product bound of $561.98$ and 91 gates (`notes/lonely-runner/literature.md` §1.1). The work below stays valid as independent work. Our closed gates 251 and 269 independently recompute two of its gates. The first case with no located claim is now $\mathrm{LRC}(18)$ (19 runners).
 
+**Audit of three Silver ingredients (2026-12-03; draft, not reviewed).** See `notes/lonely-runner/silver-audit-divisor.md`; all code is ours (`computations/lonely-runner/silver/divisor/`), and none of Silver's was run.
+- **Forced divisor $2^8\cdot3^4$: unverifiable.** The lift trees it rests on are hypotheses of the Lean theorem and are absent from both Zenodo records (the full certificate tar was checked against its SHA-256). Our exact checker closes the lcm part. It finds survivors for $2^8$ up to modulus 256 and for $3^4$ up to 486, so any tree must go deeper.
+- **$Q_0(17) = 336$: the statement holds, but the stated proof has a gap.** Silver's interval-model certificates at 336 cannot exist: 21,868 non-diagonal vectors mod 2 are unrefuted, and the model first works at 1621. $H(17,Q)$ itself holds for all $Q \ge 336$ (computed: exact per-$Q$ SAT for $336$–$1620$, the interval model beyond) and fails at 335.
+- **Small primes 31, 53, 71:** his level-0 orbit counts (1, 60, 12,801) are reproduced exactly. The full gates were not reproduced: our generic SAT check stalls at modulus $992$ for $q = 31$ (failed route, kept).
+
 Started 2026-11-25. This is the current focus. The results below were reviewed by the coordinator, with key steps re-derived and the checks re-run. Details are in the linked notes. Pages under `notes/lonely-runner/` that are marked **Draft** are not yet reviewed.
 
 **Gate target.** Write $\ln(v_1\cdots v_{17}) < \text{bound}$. Any counterexample with 17 speeds needs gate primes with $\sum \ln p$ above the target, which is the bound minus $\ln \operatorname{lcm}(2,\ldots,18) = \ln 12252240$.
