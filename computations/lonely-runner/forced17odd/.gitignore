@@ -10,3 +10,5 @@ pass2
 pass2_run
 results/pass2.lock.*
 results/*.tmp
+digits_run5
+results/lock.*
