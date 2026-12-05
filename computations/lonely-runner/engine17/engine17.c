@@ -579,6 +579,8 @@ int main(int argc, char **argv) {
 #else
     W = (h + 1 + 63) / 64;
 #endif
+    if (upsh < 0 || upsh > 30 || dnsh < 0 || dnsh > 30) { fprintf(stderr, "E17_UPSH and E17_DNSH must be in [0, 30]\n"); return 2; }
+    if (wit < 0 || wtop < 0 || fwd < 0) { fprintf(stderr, "E17_WIT, E17_WTOP, E17_FWD must be >= 0\n"); return 2; }
     if (k < 2 || k > MAXK || kmax < 2 || kmax > k || p < 5 || h + 1 > MAXH || p <= k + 1) { fprintf(stderr, "bad args\n"); return 2; }
     for (int q = 2; q * q <= p; q++) if (p % q == 0) { fprintf(stderr, "p must be prime\n"); return 2; }
     if (D > MAXD) D = MAXD;
@@ -627,7 +629,7 @@ int main(int argc, char **argv) {
     root_init();
     dfs(&U, &R);
     if (fflush(stdout) != 0 || ferror(stdout)) { fprintf(stderr, "E17 write error\n"); return 1; }
-    fprintf(stderr, "E17 k %d p %d kmax %d D %d wit %d wmins %d shard %ld/%ld depth %d nodes %llu leaves %llu wprune %llu rounds %llu minimal_covers %llu sizes", k, p, kmax, D, wit, wmins, shard, nshards, sharddepth, nodes, leaves, wprune, rounds_done, printed);
+    fprintf(stderr, "E17 k %d p %d kmax %d D %d wit %d wmins %d wtop %d dtop %d upsh %d dnsh %d fwd %d quiet %d path %s shard %ld/%ld depth %d nodes %llu leaves %llu wprune %llu rounds %llu minimal_covers %llu sizes", k, p, kmax, D, wit, wmins, wtop, dtop, upsh, dnsh, fwd, quiet, npathsel ? getenv("E17_PATH") : "-", shard, nshards, sharddepth, nodes, leaves, wprune, rounds_done, printed);
     for (int i = 1; i <= kmax; i++) if (bysize[i]) fprintf(stderr, " %d:%llu", i, bysize[i]);
     if (getenv("E17_PROFILE")) { fprintf(stderr, " profile"); for (int i = 1; i <= kmax; i++) fprintf(stderr, " d%d:%llu/%llu", i, nd[i], wp[i]); }
     fprintf(stderr, " done\n");

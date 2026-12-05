@@ -21,7 +21,7 @@ The choice of weights (§3.3), the depth-$D$ canonical form with its exact leaf 
 - **Proved (§2–4).** The search scheme is complete (Lemma 1). The weighted gain bounds (B) and (E) are valid for any non-negative weights (Lemma 2). With the depth-$D$ canonical form and its nogood rules, the program prints exactly one cover from each unit orbit of minimal covers with at most $K$ classes, for every $D$ and every choice of weights (Theorem 5; $K<k$ gives capped runs).
 - **Computed (§5).** The new generator and `covergen.c` (orderly) give the same orbit set, by order-independent fingerprint of all covers and SHA-256 of the sorted canonical list, in full runs at $(k,p)=(17,173)$ ($1{,}266{,}310{,}054$ orbits), $(14,113)$, $(14,157)$, $(14,251)$, $(15,269)$, $(15,317)$. The lists of covers with at most 16 classes at twelve more $k=17$ primes (179 to 337) have the stored SHA-256 values.
 - **Speed (§6).** Exact: $18$–$27$ times fewer nodes and $7$–$15$ times less time at $(14,251)$, $(15,269)$, $(15,317)$; no time gain at $(17,173)$. Estimated at $k=17$: $15$–$60$ times fewer nodes for $p\ge251$, and $10$–$25$ times less CPU for $250\le p\le500$, $40$–$60$ times for $p\ge600$. Not the $100\times$ hoped for.
-- **Cost model (§7, heuristic).** The gate set for the target $\sum\ln p>633.495551$ drops from about $840$ to about $22$ CPU-years; for Silver's target $540.69$ from about $310$ to about $10$.
+- **Cost model (§7, heuristic).** The gate set for the target $\sum\ln p>633.495551$ drops from about $840$ to about $22$ CPU-years; for the current target $550.83$ from about $340$ to about $10$ (Silver's $540.69$: $310$ to $10$).
 - **Not done.** No comparison with Silver's own engine (its source is not published). No full $\le17$-class comparison at $p=251$, $269$, $277$ (§5). Gate runs with the new generator are reported in their own notes.
 
 ## 1. Setting
@@ -81,7 +81,7 @@ and a sum of at most $s$ values of $g_w$ over distinct classes of $R$ is at most
 - *Deletion.* If the cut does not apply, every $x\in R$ with $g_w(x)<w(U)-\mathrm{Top}_{s-1}(R)$ is deleted from $R$. (Such an $x$ is not among the $s$ largest: the $s$-th largest gain is $\mathrm{Top}_s-\mathrm{Top}_{s-1}\ge w(U)-\mathrm{Top}_{s-1}$. So one pass with a single threshold deletes them all and leaves $\mathrm{Top}_s$, $\mathrm{Top}_{s-1}$ unchanged.)
 - *No coverer.* If after deletions some $t\in U$ has no coverer in $R$, then $E(\nu)=\emptyset$.
 
-Both rules hold for **every** choice of $w$, at every node, and may be applied repeatedly with different weights: after a deletion the node $(S,R',U)$ has the same $E$. The proof uses no property of the weights except $w\ge0$ and exact integer arithmetic (the program uses 32-bit integers for $w$ and $g_w$ and 64-bit sums; weights are capped, see §3.3). With $w\equiv1$ this is the sharper gain bound and the child cutoff of `covergen.c` (`LRC_IRR=2`, `LRC_ORDER=1`).
+Both rules hold for **every** choice of $w$, at every node, and may be applied repeatedly with different weights: after a deletion the node $(S,R',U)$ has the same $E$. The proof uses no property of the weights except $w\ge0$ and exact integer arithmetic (the program uses 8-bit integers for $w$, 16-bit integers for $g_w$ and 64-bit sums; weights are capped so that nothing overflows, see §3.3). With $w\equiv1$ this is the sharper gain bound and the child cutoff of `covergen.c` (`LRC_IRR=2`, `LRC_ORDER=1`).
 
 ### 3.2 What the best weights are (remark)
 
@@ -107,7 +107,12 @@ Fix a depth $D\ge0$ (`E17_D`). The idea, in Silver's words, is that a finished s
 
 ### 4.1 Definition
 
-The rules of this section are grouped in *levels* $0,1,\dots,D-1$. The level-$j$ rule only acts at nodes with at least $j+2$ selected classes (it needs $L_{j+1}$). So a node with $j+1$ selected classes (a *depth-$j$ node*) is processed with the rules of levels $<j$ only. Let $\mathcal T^{(j)}$ be the search tree in which only the levels $<j$ are switched on ($\mathcal T^{(0)}$ has no orbit rule and is the tree of §2). The real tree is $\mathcal T^{(D)}$, and **the depth-$j$ nodes of $\mathcal T^{(D)}$ and of $\mathcal T^{(j)}$ on a common path are the same nodes**, with the same candidate lists, because the node function is deterministic and uses only what is switched on at that depth.
+The rules of this section are grouped in *levels* $0,1,\dots,D-1$. The level-$j$ rule only acts at nodes with at least $j+2$ selected classes (it needs $L_{j+1}$). So a node with $j+1$ selected classes (a *depth-$j$ node*) is processed with the rules of levels $<j$ only. Let $\mathcal T^{(j)}$ be the search tree in which only the levels $<j$ are switched on ($\mathcal T^{(0)}$ has no orbit rule and is the tree of §2). The real tree is $\mathcal T^{(D)}$, and **the depth-$j$ nodes of $\mathcal T^{(D)}$ and of $\mathcal T^{(j)}$ on a common path are the same nodes**, with the same candidate lists, because the node function is deterministic and uses only what is switched on at that depth. The code facts behind this (in `dfs`, `orderly_add`, `forward` of `engine17.c`):
+
+- the level-$j$ data (the earlier siblings `blist[j]`, their number `nbl[j]`, the index `pidx[j]` and the table `idx[j]`) are written only when the child $L_{j+1}$ of a depth-$j$ node is entered, from that node's candidate list `ch`, which is complete before any child is tried;
+- at a node with $d+1$ selected classes, `orderly_add` uses the levels $j\le\min(D-1,d-1)$ only and `forward` the levels $j\le d-1$, so a depth-$j$ node and its candidate list are computed with the levels $<j$ only, whatever $D$ is;
+- weights, gains, deletions and the branching time at a node depend on the path and on the allowed set $R$ only, and $R$ at a depth-$j$ node has been changed by the levels $<j$ only;
+- sharding and `E17_PATH` choose which children are entered, after the candidate list is fixed; they change no node.
 
 Define sets $\mathcal M=\mathcal K_0\supseteq\mathcal K_1\supseteq\dots\supseteq\mathcal K_D$ and indices $\rho_1,\dots,\rho_D$ by induction on $j$. Suppose $\mathcal K_j$ is defined and (claim $\mathrm A_j$) every $C\in\mathcal K_j$ with $\lvert C\rvert\ge j+2$ reaches, in $\mathcal T^{(j)}$, a depth-$j$ node $\nu_j(C)$ with $C\in E(\nu_j(C))$ in the sense of §2 (selection contained in $C$, the rest of $C$ allowed). $C$ is not a leaf there, so it contains a candidate of that node; let $\rho_{j+1}(C)$ be the least index of a candidate of $\nu_j(C)$ lying in $C$. Then
 $$\mathcal K_{j+1}=\{C\in\mathcal K_j:\ \rho_{j+1}(C)\le\rho_{j+1}(C')\ \text{for every translate } C'\in\mathcal K_j \text{ of } C\}.$$
@@ -165,7 +170,7 @@ Notation: `L[0..d]` the selection, `idx[j][c]` the position of class $c$ in the 
 
 ## 5. Validation (computed)
 
-All runs below use the frozen source (`engine17.c`, SHA-256 `4c44807c…d7b36a`) with default settings ($D=2$, four rounds per node), in resumable shards, 4 jobs on 4 cores. "Agree" means: the same number of covers, the same count by size, the same order-independent fingerprint of the orbit-canonical forms of **all** covers (128-bit sum and 64-bit xor of a mix of each canonical tuple; `covhash.c`), and the same SHA-256 of the sorted list of canonical forms of the covers kept (all of them for $k=14,15$; those with at most 16 classes for $k=17$, $p=173$). Both generators print one cover per unit orbit, and `covhash` computes the canonical form itself, so the comparison does not depend on which representative a generator prints. Records: `results/compare_*.json`.
+All runs below use the frozen source (`engine17.c`, SHA-256 `4c44807c…d7b36a`; the file in the repository, `2d7f6a82…a7f595`, differs from it only in `main`: the settings are range-checked and all of them are printed in the summary line, after the coordinator's review; BYTECHECK_PENDING) with default settings ($D=2$, four rounds per node), in resumable shards, 4 jobs on 4 cores. "Agree" means: the same number of covers, the same count by size, the same order-independent fingerprint of the orbit-canonical forms of **all** covers (128-bit sum and 64-bit xor of a mix of each canonical tuple; `covhash.c`), and the same SHA-256 of the sorted list of canonical forms of the covers kept (all of them for $k=14,15$; those with at most 16 classes for $k=17$, $p=173$). Both generators print one cover per unit orbit, and `covhash` computes the canonical form itself, so the comparison does not depend on which representative a generator prints. Records: `results/compare_*.json`.
 
 **Full comparison with `covergen.c` (orderly build), exact.**
 
@@ -238,7 +243,10 @@ Checks of the estimates against exact figures: the production run at $p=277$ had
 
 | target $\sum\ln p$ | gates | largest $p$ | level one old | level one new | cascade | total old | total new |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| $633.495551$ (ours) | 106 | 863 | $7.33\cdot10^{6}$ | $1.50\cdot10^{5}$ | $4.2\cdot10^{4}$ | $7.37\cdot10^{6}$ CPU-h (841 CPU-years) | $1.92\cdot10^{5}$ CPU-h (**21.9 CPU-years**) |
+| $633.495551$ (ours when this work started) | 106 | 863 | $7.33\cdot10^{6}$ | $1.50\cdot10^{5}$ | $4.2\cdot10^{4}$ | $7.37\cdot10^{6}$ CPU-h (841 CPU-years) | $1.92\cdot10^{5}$ CPU-h (**21.9 CPU-years**) |
+| $563.928781$ (ours after PR 135) | 95 | 773 | $3.37\cdot10^{6}$ | $8.2\cdot10^{4}$ | $2.2\cdot10^{4}$ | $3.39\cdot10^{6}$ CPU-h (387 CPU-years) | $1.05\cdot10^{5}$ CPU-h (**11.9 CPU-years**) |
+| $553.03$ | 93 | 773 | $3.12\cdot10^{6}$ | $7.7\cdot10^{4}$ | $1.9\cdot10^{4}$ | $3.14\cdot10^{6}$ CPU-h (358 CPU-years) | $9.5\cdot10^{4}$ CPU-h (**10.9 CPU-years**) |
+| $550.83$ (current, gate-conditional) | 92 | 773 | $2.95\cdot10^{6}$ | $7.2\cdot10^{4}$ | $1.9\cdot10^{4}$ | $2.97\cdot10^{6}$ CPU-h (338 CPU-years) | $9.0\cdot10^{4}$ CPU-h (**10.3 CPU-years**) |
 | $540.69$ (Silver's) | 91 | 773 | $2.72\cdot10^{6}$ | $6.7\cdot10^{4}$ | $1.9\cdot10^{4}$ | $2.74\cdot10^{6}$ CPU-h (313 CPU-years) | $8.5\cdot10^{4}$ CPU-h (**9.8 CPU-years**) |
 
 By band, for the target $633.495551$ (CPU-h):
@@ -284,9 +292,9 @@ All of these were measured on the fixed slice "root child 3, then children 3, 3,
 | `engine17.c` | the generator (header: usage and environment) |
 | `covhash.c` | order-independent orbit fingerprint of a cover list; canonical forms |
 | `run_compare.sh`, `combine_fp.py` | full comparison of `engine17.c` with `covergen.c` in resumable shards |
-| `run_gate_e17.sh` | the gate pipeline of `gate251/run_gate251.sh` with the generator replaced |
+| `run_gate_e17.sh` | the gate pipeline of `gate251/run_gate251.sh` with the generator replaced; clears inherited `E17_*` variables, checks each shard's printed settings, records the engine source hash and refuses to resume after a source change |
 | `scan_knuth.sh`, `gate_cost.py`, `make_bases.py` | tree-size scans and the cost model of §7 |
-| `test_engine17.py` | 12 tests (about 6 min) |
+| `test_engine17.py` | 12 tests (4 to 6 min on 4 cores, depending on load) |
 | `results/` | scans, timings, comparison records |
 
 Build: `gcc -O3 -march=native [-DWFIX=n] -o engine17 engine17.c -lm`, with $n=\lceil((p-1)/2+1)/64\rceil$ for a fixed-width build. The vector paths need AVX-512BW; without it the scalar paths are compiled and give the same tree.

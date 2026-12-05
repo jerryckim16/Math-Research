@@ -1,6 +1,6 @@
 """Tests for engine17.c (level-one minimal-cover generator) and covhash.c.
 
-Run: python3 -m pytest test_engine17.py   (about 2 min; builds into a temp dir)
+Run: python3 -m pytest test_engine17.py   (4 to 6 min on 4 cores; builds into a temp dir)
 
 What is checked (all exact comparisons of output sets):
   1. brute force (Python, all subsets) = engine17 with E17_D=-1 (every minimal

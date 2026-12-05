@@ -14,32 +14,39 @@ HERE=$(cd "$(dirname "$0")" && pwd)
 LR=$(dirname "$HERE"); G=$LR/gate251
 WORK=$1; P=$2; K=${K:-17}
 NSH=${NSH:-512}; DEPTH=${DEPTH:-5}; JOBS=${JOBS:-4}; E17ENV=${E17ENV:-}
+for v in $(compgen -e | grep '^E17_'); do unset "$v"; done      # no inherited engine setting; only E17ENV applies
+SRC=$(sha256sum "$HERE/engine17.c" | cut -c1-64)
 mkdir -p "$WORK/bin" "$WORK/p$P"
 H=$(( (P - 1) / 2 )); WF=$(( (H + 1 + 63) / 64 ))
 B=$WORK/bin
-[ -x "$B/e17_$WF" ] || gcc -O3 -march=native -DWFIX=$WF -o "$B/e17_$WF" "$HERE/engine17.c" -lm || exit 1
+E17=$B/e17_${WF}_${SRC:0:16}
+[ -x "$E17" ] || gcc -O3 -march=native -DWFIX=$WF -o "$E17" "$HERE/engine17.c" -lm || exit 1
 [ -x "$B/expand" ] || gcc -O2 -o "$B/expand" "$G/expand.c" || exit 1
 [ -x "$B/xcascq" ] || gcc -O2 -o "$B/xcascq" "$G/xcascq.c" || exit 1
 [ -x "$B/cv" ] || gcc -O3 -march=native -o "$B/cv" "$LR/k17struct/cascade_verify.c" || exit 1
 D=$WORK/p$P; cd "$D" || exit 1
 if [ -f nshards.txt ] && [ "$(cat nshards.txt)" != "$NSH $DEPTH" ]; then echo "NSHARDS_CHANGED" > done; exit 1; fi
 if [ -f e17env.txt ] && [ "$(cat e17env.txt)" != "$E17ENV" ]; then echo "E17ENV_CHANGED (the shard contents depend on the weight settings)"; exit 1; fi
+if [ -f engine_sha256.txt ] && [ "$(cat engine_sha256.txt)" != "$SRC" ]; then echo "ENGINE_SOURCE_CHANGED: this work directory was started with engine17.c $(cat engine_sha256.txt), now $SRC; use a new work directory"; exit 1; fi
+if [ ! -f engine_sha256.txt ] && [ -s times.txt ]; then echo "work directory has finished shards but no engine_sha256.txt; use a new work directory"; exit 1; fi
+echo "$SRC" > engine_sha256.txt
 echo "$NSH $DEPTH" > nshards.txt; echo "$E17ENV" > e17env.txt
 touch times.txt
 [ -f start ] || date -u +%s > start
-export B K P NSH DEPTH G WF D E17ENV
+export B K P NSH DEPTH G WF D E17ENV E17
 run_shard() {
   i=$1
   grep -q "^$i " times.txt && return 0
   s=$(date +%s)
   rm -f "log$i.json" "open1_$i.txt" "smp$i.txt"
   ( set -o pipefail
-    env $E17ENV E17_SHARD_DEPTH=$DEPTH E17_NSHARDS=$NSH E17_SHARD=$i "$B/e17_$WF" $K $P 2> "e17_$i.err" \
+    env $E17ENV E17_SHARD_DEPTH=$DEPTH E17_NSHARDS=$NSH E17_SHARD=$i "$E17" $K $P 2> "e17_$i.err" \
     | EX_SAMPLE="smp$i.txt" EX_EVERY=100 "$B/expand" $K $P 2> "ex$i.err" \
     | XC_QUIET=1 "$B/xcascq" $K $P 2 2> "x1_$i.err" \
     | tee "open1_$i.txt" \
     | XC_QUIET=1 XC_LOG="log$i.json" XC_LOGMIN=9 "$B/xcascq" $K $P 3,3,2,2 > "open2_$i.txt" 2> "x2_$i.err" ) || { echo "$i pipeline_failed" >> failed.txt; return 1; }
   grep -q ' done$' "e17_$i.err" || { echo "$i generator_unfinished" >> failed.txt; return 1; }
+  grep -q " quiet 0 path - shard $i/$NSH depth $DEPTH nodes " "e17_$i.err" || { echo "$i generator_settings (E17_PATH or E17_QUIET set, or wrong shard)" >> failed.txt; return 1; }
   sed -n 's/^E17 .* nodes \([0-9]* leaves .* done\)$/nodes \1/p' "e17_$i.err" > "cg$i.err"
   LC_ALL=C sort -u "open1_$i.txt" > "o1s_$i.txt"
   LC_ALL=C sort -u "smp$i.txt" > "smps_$i.txt"
