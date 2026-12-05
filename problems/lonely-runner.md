@@ -974,6 +974,7 @@ See `notes/lonely-runner/asymptotic17.md`.
 
 **Third closed 18-runner gate: $p = 277$** (2026-12-05). Every one of the $3{,}001{,}370{,}271$ minimal-cover orbits of $I(17,277,1)$ was expanded ($3{,}889{,}375{,}364$ level-one bases, with repeats), and every base closes under the extended cascade, at level 2, 3, 9 or 18. By Remark L, $277$ divides $v_1\cdots v_{17}$ for every counterexample to $\mathrm{LRC}(17)$.
 - **Label:** certificate-checked computation; same pipeline, checks and dependencies as $p = 251$ and $269$ (no full independent orbit count at 277). About $319$ CPU-h (98 h wall on 4 cores); all 1024 shards pass their checks, the totals were re-summed with separate code, and one shard was regenerated from scratch with identical output (the regeneration used fresh `-march=native` builds on another host, so the binaries are not hash-identical).
+- **Coordinator review (2026-12-05):** totals re-summed independently, 31 sampled bases re-verified, and a second shard (612) regenerated with identical output; see §2.2 of the note.
 - **Details:** `notes/lonely-runner/gate277.md`, `gate277/results/`.
 
 **Structural lemmas** (`notes/lonely-runner/structure.md`):

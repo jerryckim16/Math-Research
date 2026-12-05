@@ -51,6 +51,16 @@ Regenerated 2026-12-05 in a new work directory, with fresh builds, after the pro
 
 **Caveat on the builds.** The regeneration ran on a different host after a container restart. `expand` and `xcascq` (built with `-O2`) have the same hashes as in production. `covergen` and `cascade_verify` are built with `-march=native`, and their hashes differ from the production binaries (`cg3` `c16b3d2c…` against `1daa574f…`; `cv` `1d94f2af…` against `4e8a9e84…`), so the regeneration is agreement of output between two compiles of the same source, not of identical binaries.
 
+### 2.2 Coordinator review (2026-12-05)
+
+A second, separate check by the coordinating session, before merge:
+
+- **Re-sum.** The totals in `summary.json` were re-summed from `shards.jsonl` with separate code. They agree: $3{,}001{,}370{,}271$ orbits (sizes 15, 16, 17: $3157$, $6{,}260{,}799$, $2{,}995{,}106{,}315$), $3{,}889{,}375{,}364$ bases, closing levels 2, 3, 9, 18: $3{,}778{,}909{,}611$, $110{,}267{,}797$, $197{,}955$, $1$. All 1024 shard records have `ok` true.
+- **Bases.** `verify_bases.py` on 30 random level-9 bases from `level_ge9_bases.jsonl.gz` plus the tight base (level 18): 31 of 31 agree.
+- **Shard 612 regenerated.** Run in a new work directory with fresh builds (`cv` `1d94f2af…`, `expand` and `xcascq` with the production hashes). Every field of the shard record except wall time (386 s against 679 s) is identical. All 15 level-$\ge9$ bases of the regenerated shard appear in the stored log with the same trace and closing level.
+
+This is agreement between two runs of the same code. It is not an independent recount of the orbits at 277.
+
 ## 3. Pilot
 
 Shards 0–7 were run first (4 jobs). The 30-minute background limit stopped that task after 5 shards (1–5) had finished; wall times 834–1807 s, mean about 1240 s. The estimate of 353 CPU-h from this was too high: the final total is 319 h (shard 0 was already among the heaviest, at 3872 s).
