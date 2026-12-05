@@ -51,6 +51,7 @@ from flag_n import B, R_N, lcm_upto  # noqa: E402
 iv.dps = 50
 RHO = Fr(3, 4)
 GRID = 10 ** 6            # radii are multiples of 1/GRID
+PSI_CELLS = 20000         # grid for Psi (Lemma R); exact rationals on every cell
 PLAIN = False             # True: no Lemma R refinement (radius 2 k m)
 SIMPLE_S = False          # True: Lemma S with psibar(x) <= x
 JOINT_S = True            # also try Lemma S' (joint form of Lemmas D and S)
@@ -91,7 +92,7 @@ def R_A(n, j):
 _PSI = {}
 
 
-def Psi_hi(n, k, rho, m, cells=2000):
+def Psi_hi(n, k, rho, m, cells=PSI_CELLS):
     """Upper bound (rational) for (sum_{i in F} sqrt(c_i))^2 over a set F of k
     coordinates with rank_V(F) <= rho and trace bound sum_F c_i/q_i <= m
     (Lemma R of the note):
@@ -550,20 +551,20 @@ CHAINS = {
 
 # Chains for the refined waste inequality (Lemma F).  D7 = 2^7 3^2 5 7 11 13 17
 # (2^7: forced-divisor17.md, Theorem 3); D74 = 2^7 3^4 5 7 11 13 17 is
-# conditional on 3^4 | prod v.  All end at T = 571.43, just above the floor
-# 571.4216 of the scenario table.
+# conditional on 3^4 | prod v.  All end at T = 571.41, just above the floor
+# 571.4045 of the code with Psi bounded on PSI_CELLS = 20000 cells.
 D7 = 8 * LCM18
 D74 = 72 * LCM18
-T_FLOOR = Fr(57143, 100)
+T_FLOOR = Fr(57141, 100)
 REFINED = {
     "lcm+": (LCM18, PRIOR_RELRANK, T_FLOOR,
-             _fr("31859/50 31259/50 61043/100 14942/25 58093/100 57143/100")),
+             _fr("15929/25 15629/25 61041/100 29883/50 58091/100 57141/100")),
     "d7+": (D7, PRIOR_RELRANK, T_FLOOR,
-            _fr("63893/100 62943/100 61793/100 30459/50 59843/100 29209/50 57143/100")),
+            _fr("63891/100 62941/100 61791/100 15229/25 59841/100 14604/25 57141/100")),
     "d7+flag": (D7, PRIOR_FLAG, T_FLOOR,
-                _fr("64443/100 31759/50 31259/50 30609/50 60193/100 58943/100 57143/100")),
+                _fr("64441/100 15879/25 15629/25 61241/100 15054/25 29483/50 57141/100")),
     "d74+": (D74, PRIOR_RELRANK, T_FLOOR,
-             _fr("32059/50 31709/50 62643/100 61693/100 60943/100 15017/25 29459/50 57293/100 57143/100")),
+             _fr("16029/25 15854/25 62641/100 61691/100 60941/100 60091/100 29483/50 14329/25 57141/100")),
 }
 
 
