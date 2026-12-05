@@ -312,7 +312,8 @@ def excluded(n, j, k, R, Delta_hi, ln_K_lo, lower):
     if k < 2:
         return False
     F = 4 * R * R
-    ln_rho0 = (2 * iv.mpf(Delta_hi) / (k - 1) + j * iv.log(ivq(F / j))).b
+    Dk = Delta_hi[k] if isinstance(Delta_hi, dict) else Delta_hi
+    ln_rho0 = (2 * iv.mpf(Dk) / (k - 1) + j * iv.log(ivq(F / j))).b
     U = U_hi(n, k, (iv.mpf(ln_rho0) + j * iv.log(2)).b, ln_K_lo)
     if U is not None and lt(U, ivq(lower)):
         return True
@@ -376,6 +377,57 @@ def ln_bound_hi(n, K):
 
 
 # ------------------------------------------------------------- staged closure
+def factor_small(D):
+    """Prime factorisation {p: e} of D by trial division."""
+    out, p = {}, 2
+    while D > 1:
+        while D % p == 0:
+            out[p] = out.get(p, 0) + 1
+            D //= p
+        p += 1
+    return out
+
+
+class Waste:
+    """How the divisibility hypotheses bound the gcd d of k speeds:
+    (k - 1) ln d < Delta(k), given ln prod v < B.
+
+    Waste(ln_NL_lo): the plain waste inequality, prod v >= d^(k-1) N_L, so
+        Delta(k) = B - ln N_L                       (same for every k).
+    Waste.refined(T, D): Lemma F of the note.  D N_L | prod v with N_L
+        squarefree and coprime to D, ln(D N_L) >= T.  Then
+        Delta(k) = B - T + sum_{p | D} beta_p(k) ln p,
+        beta_p(k) = max((k-1) floor(e_p/k), e_p - floor(e_p/k) - 1)."""
+
+    def __init__(self, ln_NL_lo):
+        self.base_lo, self.bonus = ln_NL_lo, None
+
+    @classmethod
+    def refined(cls, T, D):
+        w = cls((ivq(T)).a)
+        w.bonus = {}
+        fac = factor_small(D)
+        # gate primes are > 18 and must not divide D (N_L is prime to D)
+        assert all(p <= 18 for p in fac), "D must have only primes <= 18"
+        for k in range(2, 64):
+            tot = iv.mpf(0)
+            for p, e in fac.items():
+                beta = max((k - 1) * (e // k), e - e // k - 1)
+                tot += beta * iv.log(p)
+            w.bonus[k] = tot.b
+        return w
+
+    def delta(self, B, n):
+        base = (iv.mpf(B) - iv.mpf(self.base_lo)).b
+        if self.bonus is None:
+            return base
+        return {k: (iv.mpf(base) + iv.mpf(self.bonus[k])).b for k in range(2, n + 1)}
+
+
+def _waste(x):
+    return x if isinstance(x, Waste) else Waste(x)
+
+
 def level_valid(n, j, R, Delta_hi, ln_K_lo, lower):
     for k1 in range(1, n - j + 1):
         if covered_fast(n, j, k1, R):
@@ -398,7 +450,7 @@ def run_step(n, prior, lower, ln_NL_lo, max_stages=60, log=None):
     Bcur = min(iv.mpf(ivq(prior).b).b, ln_bound_hi(n, K))
     stages = []
     for st in range(max_stages):
-        Delta_hi = (iv.mpf(Bcur) - iv.mpf(ln_NL_lo)).b
+        Delta_hi = _waste(ln_NL_lo).delta(Bcur, n)
         ln_K_lo = ln_lo(K)
         new = {}
         for j in range(1, d):
@@ -433,7 +485,7 @@ def check_stage_list(n, prior, lower, ln_NL_lo, stages):
     K = block_min_dp(repair(thresholds_from_R(n, Rs)))
     Bcur = min(iv.mpf(ivq(prior).b).b, ln_bound_hi(n, K))
     for new in stages:
-        Delta_hi = (iv.mpf(Bcur) - iv.mpf(ln_NL_lo)).b
+        Delta_hi = _waste(ln_NL_lo).delta(Bcur, n)
         ln_K_lo = ln_lo(K)
         for j in range(1, d):
             R = Fr(new[j])
@@ -446,13 +498,15 @@ def check_stage_list(n, prior, lower, ln_NL_lo, stages):
     return Bcur
 
 
-def verify_chain(n, prior, chain, T, ln_D_hi, log=None):
+def verify_chain(n, prior, chain, T, ln_D_hi, log=None, D=None):
     """chain = [lower_1 > lower_2 > ... > lower_m = T].  For a counterexample
     with D N_L | prod v and ln(D N_L) >= T (so ln N_L >= T - ln D), step i
     proves ln prod v < lower_i from ln prod v < lower_{i-1} (lower_0 = prior).
     Returns True iff every step succeeds; then no such counterexample exists."""
     assert chain[-1] == T and all(chain[i] > chain[i + 1] for i in range(len(chain) - 1))
     ln_NL_lo = (ivq(T) - iv.mpf(ln_D_hi)).a
+    if D is not None:                        # refined waste inequality (Lemma F)
+        ln_NL_lo = Waste.refined(T, D)
     cur = Fr(prior)
     for lower in chain:
         bound, stages = run_step(n, cur, lower, ln_NL_lo)
@@ -494,14 +548,37 @@ CHAINS = {
 }
 
 
+# Chains for the refined waste inequality (Lemma F).  D7 = 2^7 3^2 5 7 11 13 17
+# (2^7: forced-divisor17.md, Theorem 3); D74 = 2^7 3^4 5 7 11 13 17 is
+# conditional on 3^4 | prod v.  All end at T = 571.43, just above the floor
+# 571.4216 of the scenario table.
+D7 = 8 * LCM18
+D74 = 72 * LCM18
+T_FLOOR = Fr(57143, 100)
+REFINED = {
+    "lcm+": (LCM18, PRIOR_RELRANK, T_FLOOR,
+             _fr("31859/50 31259/50 61043/100 14942/25 58093/100 57143/100")),
+    "d7+": (D7, PRIOR_RELRANK, T_FLOOR,
+            _fr("63893/100 62943/100 61793/100 30459/50 59843/100 29209/50 57143/100")),
+    "d7+flag": (D7, PRIOR_FLAG, T_FLOOR,
+                _fr("64443/100 31759/50 31259/50 30609/50 60193/100 58943/100 57143/100")),
+    "d74+": (D74, PRIOR_RELRANK, T_FLOOR,
+             _fr("32059/50 31709/50 62643/100 61693/100 60943/100 15017/25 29459/50 57293/100 57143/100")),
+}
+
+
+def _entry(name):
+    return REFINED[name] if name in REFINED else CHAINS[name]
+
+
 def verify_named(name, log=None):
-    D, prior, T, chain = CHAINS[name]
-    return verify_chain(N, prior, chain, T, ln_hi(D), log)
+    D, prior, T, chain = _entry(name)
+    return verify_chain(N, prior, chain, T, ln_hi(D), log, D=D if name in REFINED else None)
 
 
 def gate_target_hi(name):
     """Upper bound for T - ln D of a named chain."""
-    D, prior, T, chain = CHAINS[name]
+    D, prior, T, chain = _entry(name)
     return (ivq(T) - iv.log(D)).b
 
 
@@ -510,8 +587,8 @@ def main():
         print(f"  prior {float(cur):.4f} -> lower {float(lower):.4f}: "
               f"bound {float(bound):.6f} after {nst} stages  {'ok' if ok else 'FAILS'}")
 
-    for name in ("main", "flag", "4lcm"):
-        D, prior, T, chain = CHAINS[name]
+    for name in list(CHAINS) + list(REFINED):
+        D, prior, T, chain = _entry(name)
         print(f"chain '{name}': n = {N}, D = {D}, prior {float(prior):.6f}, T = {float(T)}")
         ok = verify_named(name, log)
         print(f"  closes: {ok};  gate target T - ln D < {float(gate_target_hi(name)):.6f}")

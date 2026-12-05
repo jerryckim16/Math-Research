@@ -14,7 +14,7 @@ import sys
 import time
 from fractions import Fraction as Fr
 
-from multistep import (N, LCM18, PRIOR_FLAG, PRIOR_RELRANK, iv, ivq, ln_hi, lt, run_step)
+from multistep import (N, LCM18, PRIOR_FLAG, PRIOR_RELRANK, Waste, iv, ivq, ln_hi, lt, run_step)
 
 
 def closes(prior, lower, ln_NL_lo):
@@ -22,11 +22,13 @@ def closes(prior, lower, ln_NL_lo):
     return lt(bound, ivq(lower))
 
 
-def find_chain(prior, T, ln_D_hi, step=Fr(1, 4), max_len=80):
+def find_chain(prior, T, ln_D_hi, step=Fr(1, 4), max_len=80, D=None):
     """From the current prior go to the smallest lower value T + i*step that
     the step reaches (bisection; 'closes' is monotone in the lower value in
     practice, and nothing depends on that: only successful steps are kept)."""
     ln_NL_lo = (ivq(T) - iv.mpf(ln_D_hi)).a
+    if D is not None:
+        ln_NL_lo = Waste.refined(T, D)
     cur, chain = Fr(prior), []
     for _ in range(max_len):
         if closes(cur, T, ln_NL_lo):
@@ -47,10 +49,13 @@ def find_chain(prior, T, ln_D_hi, step=Fr(1, 4), max_len=80):
 
 
 if __name__ == "__main__":
-    D = {"lcm": LCM18, "4lcm": 4 * LCM18}[sys.argv[1]]
+    # D: 'lcm', '4lcm', 'd7' = 2^7 3^2 5 7 11 13 17, 'd74' = 2^7 3^4 5 7 11 13 17;
+    # a trailing '+' (e.g. 'lcm+') switches on the refined waste inequality.
+    name = sys.argv[1]
+    D = {"lcm": LCM18, "4lcm": 4 * LCM18, "d7": 8 * LCM18, "d74": 72 * LCM18}[name.rstrip("+")]
     prior = {"relrank": PRIOR_RELRANK, "flag": PRIOR_FLAG}[sys.argv[2]]
     for T in [Fr(x) for x in sys.argv[3:]]:
         t0 = time.time()
-        chain = find_chain(prior, T, ln_hi(D))
-        print(sys.argv[1], sys.argv[2], float(T),
+        chain = find_chain(prior, T, ln_hi(D), D=D if name.endswith("+") else None)
+        print(name, sys.argv[2], float(T), "target %.6f" % (float(T) - float(iv.log(D).a)),
               None if chain is None else [str(x) for x in chain], f"{time.time() - t0:.0f}s", flush=True)
