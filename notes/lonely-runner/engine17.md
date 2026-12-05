@@ -173,8 +173,31 @@ COST_PLACEHOLDER
 
 ## 8. Failed or limited routes (kept)
 
-FAILED_PLACEHOLDER
+All of these were measured on the fixed slice "root child 3, then children 3, 3, 3" at $k=17$, $p=401$ (no cover in it; $9.36\cdot10^{6}$ nodes with unit weights), unless another slice is named. Node counts are exact; the output set never changed.
+
+- **Weights recomputed at every node** (first prototype: start from $1/\text{degree}$, two to six large rounds, gains recomputed from the adjacency lists). $30$–$50\%$ fewer nodes at $p=251$ but two to three times slower per node: a net loss. The inherited weights of §3.3 replaced it.
+- **Rounds only when the node is close to the cut** (skip the round if $\mathrm{Top}_s-w(U)>w(U)/8$, etc.). The tree got **larger than with no rounds at all**: $1.7$–$4.2\cdot10^{7}$ nodes against $9.4\cdot10^{6}$ (no rounds) and $1.4\cdot10^{6}$ (four rounds at every node). Skipped rounds leave stale weights to the whole subtree.
+- **Raising weights only** (no decrease on times hit twice): $5.8\cdot10^{6}$ nodes against $3.4\cdot10^{6}$ with both, one round per node.
+- **Large steps** ($\times1.5$ and $\times0.75$). They oscillate: 100 rounds at the shallow nodes gave $1.1\cdot10^{6}$ nodes, 30 rounds $0.48\cdot10^{6}$. Steps $1/8$ and $1/16$ are the default.
+- **The linear-programming limit is not reached.** 40 rounds per node with steps $1/16$, $1/32$ give $2.4\cdot10^{5}$ nodes, 100 rounds with $1/32$, $1/64$ give $1.8\cdot10^{5}$, against $7.6\cdot10^{5}$ for the default 4 rounds. The extra rounds cost more time than they save. A better dual solver could gain up to about $4\times$ in nodes here; not done.
+- **Orbit levels beyond the second.** At $p=251$ (unit weights, Knuth estimates): $D=1$ gives $5.3\cdot10^{10}$ nodes, $D=2$ gives $2.2\cdot10^{10}$, and $D=3,4,6,12$ give $2.1$–$2.2\cdot10^{10}$. At small $k$ deeper levels help more ($(14,89)$: $1.55$, $0.66$, $0.44$, $0.39$, $0.37\cdot10^{6}$ nodes for $D=1,2,3,4,6$). The default is $D=2$.
+- **Scatter of gain updates restricted to allowed classes by bit loops:** slower than the plain loop over the adjacency list ($5.4$ s against $3.9$ s).
+- **Vector scan on the first data layout** (32-bit gains updated one class at a time): no gain, because the vector loads waited on the scattered stores. The current layout (8-bit weights, 16-bit gains, one masked vector add per changed time) is $2.5\times$ faster on this slice ($3.56$ s to $1.37$ s) with the same $761{,}692$ nodes in both the vector and the scalar build.
+- **No comparison with Silver's engine itself.** Its source is not in the Zenodo tarball. His factor of 21–63 fewer nodes is relative to his own earlier engine and says nothing about `covergen.c`.
+- **The cascade, not level one, is most of a mid-range gate** (§7). At $p=277$ the old generator took about $27\%$ of the 319 CPU-h; a faster generator alone gives at most $1.4\times$ there.
 
 ## 9. Files and reproduction
 
-FILES_PLACEHOLDER
+`computations/lonely-runner/engine17/`:
+
+| file | what |
+| --- | --- |
+| `engine17.c` | the generator (header: usage and environment) |
+| `covhash.c` | order-independent orbit fingerprint of a cover list; canonical forms |
+| `run_compare.sh`, `combine_fp.py` | full comparison of `engine17.c` with `covergen.c` in resumable shards |
+| `run_gate_e17.sh` | the gate pipeline of `gate251/run_gate251.sh` with the generator replaced |
+| `scan_knuth.sh`, `gate_cost.py`, `make_bases.py` | tree-size scans and the cost model of §7 |
+| `test_engine17.py` | 11 tests (about 6 min) |
+| `results/` | scans, timings, comparison records |
+
+Build: `gcc -O3 -march=native [-DWFIX=n] -o engine17 engine17.c -lm`, with $n=\lceil((p-1)/2+1)/64\rceil$ for a fixed-width build. The vector paths need AVX-512BW; without it the scalar paths are compiled and give the same tree.

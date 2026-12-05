@@ -265,3 +265,13 @@ def test_vector_and_scalar_builds_same_tree(bins):
         c, ec = run([bins["e17"], str(k), str(p)], env)
         key = lambda t: re.search(r"nodes \d+ leaves \d+ wprune \d+ rounds \d+ minimal_covers \d+", t).group(0)
         assert a == b == c and key(ea) == key(eb) == key(ec), (k, p)
+
+
+def test_selfcheck_of_weight_state(bins):
+    """E17_CHECK=1 recomputes the total weight and every gain from the adjacency lists at every
+    bound evaluation (both builds); the run must finish and print the same covers."""
+    for k, p, env in [(10, 127, {}), (14, 89, {"E17_WIT": "12", "E17_UPSH": "1", "E17_DNSH": "1"}), (9, 137, {"E17_WIT": "40", "E17_WTOP": "200", "E17_UPSH": "0"})]:
+        ref, _ = run([bins["e17"], str(k), str(p)], env)
+        for b in ("e17native", "e17scalar"):
+            out, err = run([bins[b], str(k), str(p)], dict(env, E17_CHECK="1"))
+            assert out == ref and " done" in err, (k, p, b)

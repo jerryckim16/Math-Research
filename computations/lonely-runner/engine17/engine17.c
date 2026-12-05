@@ -68,6 +68,8 @@
  *                   (for comparisons and timing slices)
  *   E17_QUIET=1     print nothing to stdout (counts only)
  *   E17_PROFILE=1   also print nodes / weighted cuts per depth
+ *   E17_CHECK=1     recompute weights' total and all gains from scratch at every
+ *                   bound evaluation and stop on a mismatch (slow; for tests)
  * stderr: "E17 k K p P ... nodes N leaves L ... minimal_covers C sizes s:n ... done"
  * The output set does not depend on the weight parameters or on the sharding
  * (tested); it depends on D only through the choice of orbit representative.
@@ -330,7 +332,7 @@ static inline long topscan(const bs *R, const uint16_t *g, int s, int *topx, int
         nR += __builtin_popcountll(x);
     }
     const __m512i lowb = _mm512_set1_epi16(0x00FF), zero = _mm512_setzero_si512();
-    if (nR <= s) {                               /* all of R */
+    if (nR < s) {                                /* all of R */
         __m512i acc = zero; int nt = 0;
         for (int i = 0; i < 2 * W; i++) {
             __m512i a = _mm512_maskz_mov_epi16(km[i], v[i]);
@@ -397,6 +399,7 @@ static inline void edelete(bs *R, const uint16_t *g, long del) {
 #endif
 }
 
+static int selfcheck = 0;
 static int pdepth = 0; static double p_time;      /* E17_PROBE_DEPTH: probes end in an exact, timed DFS */
 static void dfs(const bs *U, const bs *Rin) {
     if (probing && pdepth > 0 && nL >= pdepth) {
@@ -418,6 +421,13 @@ static void dfs(const bs *U, const bs *Rin) {
     int nr = (s >= wmins) ? wit : 0;
     if (d <= dtop && wtop > nr) nr = wtop;
     for (int it = 0; ; it++) {
+        if (selfcheck) {                        /* E17_CHECK=1: the invariants of the weight state, from scratch */
+            long su = 0;
+            for (int t = 1; t <= h; t++) { if (!has(U, t) && wt[t]) { fprintf(stderr, "E17 selfcheck: weight on a covered time\n"); exit(3); } su += wt[t]; }
+            if (su != wU) { fprintf(stderr, "E17 selfcheck: total weight\n"); exit(3); }
+            for (int x = 1; x <= h; x++) { long v = 0; for (int j = 0; j < mcov; j++) v += wt[adj[(size_t)x * mcov + j]]; if (v != g[x]) { fprintf(stderr, "E17 selfcheck: gain of class %d\n", x); exit(3); } }
+            for (int i = 0; i < nL; i++) if (has(&R, L[i])) { fprintf(stderr, "E17 selfcheck: selected class allowed\n"); exit(3); }
+        }
         long ts = topscan(&R, g, s, topx, &nt, &thr);
         if (ts < wU) { wprune++; wp[d]++; return; }                           /* (B) */
         long del = wU - (ts - (nt == s ? thr : 0));                            /* (E): delete x with g(x) < wU - Top_{s-1} */
@@ -559,6 +569,7 @@ int main(int argc, char **argv) {
     if (getenv("E17_DTOP")) dtop = atoi(getenv("E17_DTOP"));
     if (getenv("E17_FWD")) fwd = atoi(getenv("E17_FWD"));
     if (getenv("E17_PROBE_DEPTH")) pdepth = atoi(getenv("E17_PROBE_DEPTH"));
+    if (getenv("E17_CHECK")) selfcheck = atoi(getenv("E17_CHECK"));
     if (getenv("E17_QUIET")) quiet = atoi(getenv("E17_QUIET"));
     if (getenv("E17_PATH")) { const char *q = getenv("E17_PATH"); while (*q && npathsel < MAXK) { pathsel[npathsel++] = (int)strtol(q, (char **)&q, 10); if (*q == ',') q++; } }
     if (getenv("E17_SHARD_DEPTH")) sharddepth = atoi(getenv("E17_SHARD_DEPTH"));
