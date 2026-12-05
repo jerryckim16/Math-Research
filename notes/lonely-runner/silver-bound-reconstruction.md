@@ -27,8 +27,8 @@ Labels follow `README.md`: **proved**, **computed (exact)**, **numerically cross
 | the same from the plain flag bound $686.6029$ as prior (no relation-rank input) | closes at $T=581$: gate target $564.678781$ | same |
 | the same with $D=4\operatorname{lcm}(2,\ldots,18)$ (forced $2^6$) | closes at $T=582$: gate target $564.292486$. A larger divisor does not help here | same, plus `forced-divisor17.md` |
 | **Lemma F (refined waste inequality), new 2026-12-06, reviewed** | the forced divisor enters the bound for the gcd of a class: $(k-1)\ln d<B-T+\sum_{p\mid D}\beta_p(k)\ln p$, with at most $3\ln2+\ln3$ in place of $\ln D$ for $D=\operatorname{lcm}(2,\ldots,18)$ | **proved** (§5.4); brute-force checked |
-| **Theorem C′ with Lemma F** (§6.4), reviewed | every chain now reaches the floor: $T=571.43$. **Gate target $555.108781$** with $D=\operatorname{lcm}(2,\ldots,18)$; **$553.029339$** with $D_7=2^7\cdot3^2\cdot5\cdot7\cdot11\cdot13\cdot17$ (forced $2^7$, `forced-divisor17.md`); $550.832115$ **conditional on $3^4\mid\prod v$** (under review, PR #132) | **proved** given the same inputs and the divisor named: $2^7$ is on main (computed, no hypotheses), $3^4$ is not; computed in exact and interval arithmetic |
-| floor of this code | with $\Psi$ bounded on a grid of 2000 cells, $\ln\prod v<571.4216$ is the best any chain can give ($T>571.42$). This is partly an artefact of the grid: the referee's floating-point runs give about $571.409$ with 6000 cells and $571.4045$ with 20000, so the true floor of the scenario table is about $0.02$ lower | computed (exact) for 2000 cells; the finer values are floating point, not proved |
+| **Theorem C′ with Lemma F** (§6.4), reviewed | every chain now reaches the floor: $T=571.41$. **Gate target $555.088781$** with $D=\operatorname{lcm}(2,\ldots,18)$; **$553.009339$** with $D_7=2^7\cdot3^2\cdot5\cdot7\cdot11\cdot13\cdot17$ (forced $2^7$, `forced-divisor17.md`); $550.812115$ **conditional on $3^4\mid\prod v$** (under review, PR #132) | **proved** given the same inputs and the divisor named: $2^7$ is on main (computed, no hypotheses), $3^4$ is not; computed in exact and interval arithmetic |
+| floor of this code | with $\Psi$ bounded on a grid of 20000 cells (exact rationals), $\ln\prod v<571.404458$ is the best any chain can give ($T>571.40$). With 2000 cells it was $571.4216$. The true floor of the scenario table is at most this; how much lower is not known | computed (exact) |
 | Silver's claim, for comparison | $561.98$ with $D_2$: target $540.69$, conditional on his 91 gates | from his paper; not verified |
 | Theorems K, P, P1, Lemma PB | not stated anywhere in the archive | **not reconstructed** |
 | statements of Silver's found false | none | — |
@@ -179,7 +179,7 @@ For the second bound, by (h2) and (h3), $\sum_Fh_i=\sum_F(\Pi_V)_{ii}-w_F\le\rho
 
 $q$ is a concave function of $x$ on $(0,\tfrac12]$: with $x'(u)=2u(1+u)/q^2$ and $q'(u)=2-2u$, $\frac{dq}{dx}=\frac{(1-u)q^2}{u(1+u)}=:G(u)$, and $(\ln G)'=-\frac1{1-u}-\frac1u-\frac1{1+u}+\frac{4(1-u)}q<0$ on $(0,1)$, because $\frac1u+\frac1{1-u}\ge4>\frac{4(1-u)}q$. As $x$ increases with $u$, $dq/dx$ decreases in $x$. By Jensen, $\sum_Fq_i\le k\,q(\bar u)$ with $x(\bar u)=\bar x$. So the left side is at most $k\,q(\bar u)\min(m,\rho-\frac{kx(\bar u)}{kx(\bar u)+(n-k)/2})$. ∎
 
-*Size of the gain.* $\Psi(10,2,2)\le30.3$ against the plain $40$; $\Psi(16,2,2)\le34.2$ against $64$; $\Psi(1,1,1)\le1.89$ against $2$; $\Psi(17,2,1)=34$ (no gain for the whole set at level 1). $\Psi$ is computed as an exact rational upper bound on a grid of 2000 cells (`Psi_hi`; both $q$ and $x$ increase on $[0,1]$).
+*Size of the gain.* $\Psi(10,2,2)\le30.3$ against the plain $40$; $\Psi(16,2,2)\le34.2$ against $64$; $\Psi(1,1,1)\le1.89$ against $2$; $\Psi(17,2,1)=34$ (no gain for the whole set at level 1). $\Psi$ is computed as an exact rational upper bound on a grid of 20000 cells (2000 until 2026-12-06) (`Psi_hi`; both $q$ and $x$ increase on $[0,1]$).
 
 *Numerical cross-check.* On the lattices of 30 integer vectors, the inequality holds for every level and every subset $F$ with the true $c$ and the true rank, and is attained to within $40\%$ (`test_lemma_R_numeric`).
 
@@ -354,7 +354,7 @@ So Theorem C holds with $T=580.25$ and $D=\operatorname{lcm}(2,\ldots,18)=122522
 
 Observations (computed).
 
-- *All or nothing.* In every successful step the procedure of Proposition 6.1 ends at the same value $B^{\mathrm{fin}}=571.421564$, the bound given by the column $k_1=1$ of the scenario table at every level (`test_single_step_closes_at_620`). A step either cascades all the way to this floor or does not improve at all. The conclusion of a step is nevertheless only $\ln\prod v<\Lambda_0$.
+- *All or nothing.* In every successful step the procedure of Proposition 6.1 ends at the same value $B^{\mathrm{fin}}=571.404458$ ($571.421564$ with the 2000-cell grid for $\Psi$ used until 2026-12-06), the bound given by the column $k_1=1$ of the scenario table at every level (`test_single_step_closes_at_620`). A step either cascades all the way to this floor or does not improve at all. The conclusion of a step is nevertheless only $\ln\prod v<\Lambda_0$.
 - *What limits $T$.* Not the floor, but the start of the cascade: with a large $\Delta$ only large classes can be excluded. At $T=580$ the greedy chain stalls near a prior of $639$, with the classes of $14$, $11$, $9$, $6$ and $5$ speeds at levels $2$, $3$, $4$, $7$, $9$ each missing Lemma E by less than one unit. A sharper Lemma S or Lemma D lowers $T$ almost one for one, down to the floor.
 - *Which refinements matter.* With the plain radius $2km$ instead of Lemma R the floor is $598.168779$ (run with `PLAIN = True`). With only the simple form of Lemma S and without Lemma S′, the first step of the chain `main` fails (`test_negative_controls`).
 - *The prior hardly matters.* Starting from the plain flag bound costs $0.75$ in $T$. So the result does not depend on the relation-rank classification of `bound-rank4.md`–`bound-rank5-deep.md`.
@@ -371,21 +371,23 @@ Proposition 6.1 and Theorem C are unchanged except that $\Delta^{(\sigma)}$ depe
 
 | chain | $D$ | prior | $T$ | chain of lower values | gate target $T-\ln D$ |
 | --- | --- | --- | --- | --- | --- |
-| `lcm+` | $\operatorname{lcm}(2,\ldots,18)$ | $651.203066$ | $571.43$ | $637.18,\ 625.18,\ 610.43,\ 597.68,\ 580.93,\ 571.43$ | $<555.108781$ |
-| `d7+` | $D_7=2^7\cdot3^2\cdot5\cdot7\cdot11\cdot13\cdot17$ | $651.203066$ | $571.43$ | $638.93,\ 629.43,\ 617.93,\ 609.18,\ 598.43,\ 584.18,\ 571.43$ | $<553.029339$ |
-| `d7+flag` | $D_7$ | $686.602945$ (plain flag bound) | $571.43$ | $644.43,\ 635.18,\ 625.18,\ 612.18,\ 601.93,\ 589.43,\ 571.43$ | $<553.029339$ |
-| `d74+` | $2^7\cdot3^4\cdot5\cdot7\cdot11\cdot13\cdot17$ | $651.203066$ | $571.43$ | $641.18,\ 634.18,\ 626.43,\ 616.93,\ 609.43,\ 600.68,\ 589.18,\ 572.93,\ 571.43$ | $<550.832115$ |
+| `lcm+` | $\operatorname{lcm}(2,\ldots,18)$ | $651.203066$ | $571.41$ | $637.16,\ 625.16,\ 610.41,\ 597.66,\ 580.91,\ 571.41$ | $<555.088781$ |
+| `d7+` | $D_7=2^7\cdot3^2\cdot5\cdot7\cdot11\cdot13\cdot17$ | $651.203066$ | $571.41$ | $638.91,\ 629.41,\ 617.91,\ 609.16,\ 598.41,\ 584.16,\ 571.41$ | $<553.009339$ |
+| `d7+flag` | $D_7$ | $686.602945$ (plain flag bound) | $571.41$ | $644.41,\ 635.16,\ 625.16,\ 612.41,\ 602.16,\ 589.66,\ 571.41$ | $<553.009339$ |
+| `d74+` | $2^7\cdot3^4\cdot5\cdot7\cdot11\cdot13\cdot17$ | $651.203066$ | $571.41$ | $641.16,\ 634.16,\ 626.41,\ 616.91,\ 609.41,\ 600.91,\ 589.66,\ 573.16,\ 571.41$ | $<550.812115$ |
+
+*Update 2026-12-06 (not yet reviewed): $\Psi$ is now bounded on 20000 cells instead of 2000, still with exact rationals on every cell (`PSI_CELLS`). The floor of the code drops from $571.4216$ to $571.4045$, and all four chains were found again at $T=571.41$ instead of $571.43$. Each target improves by $0.02$.*
 
 **Theorem C′.** Assume the inputs of §6.3. Let $D$ be one of the divisors in the table, known to divide $\prod v$ for every primitive counterexample, and $P$ a set of primes $p>18$ each dividing $\prod v$ for every primitive counterexample. If $\sum_{p\in P}\ln p$ is at least the gate target of the row, then $\mathrm{LRC}(17)$ holds.
 
-- With $D=\operatorname{lcm}(2,\ldots,18)$ (proved): **$555.108781$**.
-- With $D_7$: **$553.029339$**. This needs $2^7\mid\prod v$, which is on the main branch as computed, with no hypotheses (`forced-divisor17.md`, Theorem 3).
-- With $2^7\cdot3^4$: $550.832115$, **conditional on $3^4\mid\prod v$**. That divisibility is still under review (PR #132) and is not on the main branch; until it is, this number is not a target.
+- With $D=\operatorname{lcm}(2,\ldots,18)$ (proved): **$555.088781$**.
+- With $D_7$: **$553.009339$**. This needs $2^7\mid\prod v$, which is on the main branch as computed, with no hypotheses (`forced-divisor17.md`, Theorem 3).
+- With $2^7\cdot3^4$: $550.812115$, **conditional on $3^4\mid\prod v$**. That divisibility is still under review (PR #132) and is not on the main branch; until it is, this number is not a target.
 
 Observations.
 
-- *The chain now reaches the floor.* $T=571.43$ is just above $571.4216$, the floor of the code with $\Psi$ bounded on 2000 cells, and with that grid no chain can end lower. A finer rigorous grid for $\Psi$ would lower $T$ by about $0.015$ (not done) (`test_refined_gate_targets`: $T=571.42$ fails). The start of the cascade, which limited §6.3, is no longer the obstacle.
-- *The forced divisor now counts in full.* With Lemma F every chain ends at the same $T$, so the gate target is $571.43-\ln D$. It drops by $\ln D'-\ln D$ for a larger forced divisor, as long as the chain still closes; that has to be checked for each divisor, and was for the three above.
+- *The chain now reaches the floor.* $T=571.41$ is just above $571.4045$, the floor of the code with $\Psi$ bounded on 20000 cells, and with that grid no chain can end lower (`test_refined_gate_targets`: $T=571.40$ fails). The start of the cascade, which limited §6.3, is no longer the obstacle.
+- *The forced divisor now counts in full.* With Lemma F every chain ends at the same $T$, so the gate target is $571.41-\ln D$. It drops by $\ln D'-\ln D$ for a larger forced divisor, as long as the chain still closes; that has to be checked for each divisor, and was for the three above.
 - *What limits the target now* is only the scenario table: the column $k_1=1$, where at every level $j\ge2$ the scenario of $j-1$ coloops binds (§4.3).
 
 ## 7. Relation to Silver's stages, limits, and failed routes
