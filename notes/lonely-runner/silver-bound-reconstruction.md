@@ -26,6 +26,8 @@ Labels follow `README.md`: **proved**, **computed (exact)**, **numerically cross
 | **Theorem C, gate-conditional target** with $D=\operatorname{lcm}(2,\ldots,18)$, prior $651.2030$ | closes at $T=580.25$: **gate target $563.928781$** (was $634.881845$); $89$ gates in the model of `gate_set.py` (was $99$) | **proved** given the inputs listed in §6.3; computed in exact and interval arithmetic; reviewed 2026-12-05 |
 | the same from the plain flag bound $686.6029$ as prior (no relation-rank input) | closes at $T=581$: gate target $564.678781$ | same |
 | the same with $D=4\operatorname{lcm}(2,\ldots,18)$ (forced $2^6$) | closes at $T=582$: gate target $564.292486$. A larger divisor does not help here | same, plus `forced-divisor17.md` |
+| **Lemma F (refined waste inequality), new 2026-12-06, not yet reviewed** | the forced divisor enters the bound for the gcd of a class: $(k-1)\ln d<B-T+\sum_{p\mid D}\beta_p(k)\ln p$, with at most $3\ln2+\ln3$ in place of $\ln D$ for $D=\operatorname{lcm}(2,\ldots,18)$ | **proved** (§5.4); brute-force checked |
+| **Theorem C′ with Lemma F** (§6.4), not yet reviewed | every chain now reaches the floor: $T=571.43$. **Gate target $555.108781$** with $D=\operatorname{lcm}(2,\ldots,18)$; **$553.029339$** with $D_7=2^7\cdot3^2\cdot5\cdot7\cdot11\cdot13\cdot17$ (forced $2^7$, `forced-divisor17.md`); $550.832115$ if also $3^4\mid\prod v$ | **proved** given the same inputs (and the divisor named); computed in exact and interval arithmetic |
 | floor of this scenario table | $\ln\prod v<571.4216$ is the best any chain can give ($T>571.43$, target $>555.10$) | computed (exact) |
 | Silver's claim, for comparison | $561.98$ with $D_2$: target $540.69$, conditional on his 91 gates | from his paper; not verified |
 | Theorems K, P, P1, Lemma PB | not stated anywhere in the archive | **not reconstructed** |
@@ -300,6 +302,22 @@ Then $T_j>F$.
 
 This is Silver's heavy-class closure in one step: his `heavy_class_closed_PD` splits at a threshold $G_p$ and uses monotonicity in $d$; here the bound on $d$ is inserted directly. A class of $2$ or $3$ speeds is never excluded in practice ($2\Delta/(k-1)$ is too large); such classes are harmless in the scenario table.
 
+### 5.4 Lemma F: the forced divisor in the waste inequality (new 2026-12-06; not yet reviewed)
+
+In Lemma E the gcd $d$ of a class is bounded through $\prod v\ge d^{k-1}N_L$, which ignores the forced divisor: $\Delta=B-\ln N_L=B-T+\ln D$. So a larger $D$ made $\Delta$ larger at a fixed $T$, and could not simply be subtracted from the target (remark after Theorem C). The following refinement removes most of that loss.
+
+**Lemma F (refined waste inequality).** Let $D=\prod_pp^{e_p}$ and let $N_L$ be a product of distinct primes not dividing $D$, with $DN_L\mid\prod v$ and $\ln(DN_L)\ge T$. If $d$ divides $k\ge2$ of the $v_i$ and $\ln\prod v<B$, then
+$$(k-1)\ln d\ <\ B-T+\sum_{p\mid D}\beta_p(k)\ln p,\qquad\beta_p(k)=\max\Bigl((k-1)\Bigl\lfloor\frac{e_p}k\Bigr\rfloor,\ e_p-\Bigl\lfloor\frac{e_p}k\Bigr\rfloor-1\Bigr).$$
+In particular $\beta_p(k)=0$ if $e_p=1$, and $\beta_p(k)=e_p-1$ if $k>e_p$.
+
+*Proof.* $d^k$ and $DN_L$ divide $\prod v$, so $\ln\prod v\ge\ln\operatorname{lcm}(d^k,DN_L)$. Write $a_p=v_p(d)$. Comparing exponents prime by prime, with exponent $\max(ka_p,e_p)$ for $p\mid D$, $\max(ka_p,1)\ge1+(k-1)a_p$ for $p\mid N_L$ and $ka_p$ otherwise,
+$$\ln\operatorname{lcm}(d^k,DN_L)\ \ge\ \ln(DN_L)+\sum_{p\mid D}(ka_p-e_p)^+\ln p+(k-1)\ln d_2,$$
+where $d_2$ is the part of $d$ prime to $D$. Hence $\sum_{p\mid D}(ka_p-e_p)^+\ln p+(k-1)\ln d_2<B-T$, and
+$$(k-1)\ln d=\sum_{p\mid D}(k-1)a_p\ln p+(k-1)\ln d_2<B-T+\sum_{p\mid D}\bigl[(k-1)a_p-(ka_p-e_p)^+\bigr]\ln p.$$
+The bracket is $(k-1)a$ for $a\le e_p/k$ and $e_p-a$ for $a\ge e_p/k$, so over integers $a\ge0$ its maximum is at $a=\lfloor e_p/k\rfloor$ or $\lfloor e_p/k\rfloor+1$, which gives $\beta_p(k)$. ∎
+
+So Lemma E holds with $\Delta=B-T+\sum_p\beta_p(k)\ln p$ in place of $B-\ln N_L$ (`Waste.refined`). For $D=\operatorname{lcm}(2,\ldots,18)$ the sum is at most $3\ln2+\ln3\approx3.18$ in place of $\ln D\approx16.32$; for $2^7\cdot3^4\cdot5\cdots17$ it is at most $6\ln2+3\ln3\approx7.46$ in place of $20.60$. *Check:* for $D=2^7\cdot3^4\cdot5\cdot7\cdot11\cdot13\cdot17$, $N_L=19\cdot23$, all $d<3000$ and $2\le k\le11$, the inequality between $(k-1)\ln d$ and $\ln\operatorname{lcm}(d^k,DN_L)-\ln(DN_L)$ holds with the stated constant, and the constant is attained for $k\le8$ (`test_refined_waste_bonus_by_brute_force`).
+
 ## 6. The staged closure
 
 ### 6.1 One step
@@ -347,6 +365,29 @@ Observations (computed).
 
 **Label.** Proved, given: $\mathrm{LRC}(m)$ for $m\le16$ (as for every row of the gate-target table; $\mathrm{LRC}(15)$ and $\mathrm{LRC}(16)$ are claimed on Zenodo but unrefereed); the flag framework of Approach 11 with the shape lemma $R_{17}<951/2000$ and Lemmas H and M (`bound.md`); Allikvere's affine density lemma, which rests on Barthe's theorem (cited, not re-proved); and the prior named in each row. The finite part is computed in exact and interval arithmetic. **Not yet reviewed by the coordinator.**
 
+### 6.4 Result with Lemma F (new 2026-12-06; computed, exact; not yet reviewed)
+
+Proposition 6.1 and Theorem C are unchanged except that $\Delta^{(\sigma)}$ depends on the class size: $\Delta^{(\sigma)}(k)=B^{(\sigma)}-T+\sum_{p\mid D}\beta_p(k)\ln p$. The hypotheses on $v$ are: $DN_L\mid\prod v$, $N_L$ squarefree and prime to $D$, $\ln(DN_L)\ge T$.
+
+| chain | $D$ | prior | $T$ | chain of lower values | gate target $T-\ln D$ |
+| --- | --- | --- | --- | --- | --- |
+| `lcm+` | $\operatorname{lcm}(2,\ldots,18)$ | $651.203066$ | $571.43$ | $637.18,\ 625.18,\ 610.43,\ 597.68,\ 580.93,\ 571.43$ | $<555.108781$ |
+| `d7+` | $D_7=2^7\cdot3^2\cdot5\cdot7\cdot11\cdot13\cdot17$ | $651.203066$ | $571.43$ | $638.93,\ 629.43,\ 617.93,\ 609.18,\ 598.43,\ 584.18,\ 571.43$ | $<553.029339$ |
+| `d7+flag` | $D_7$ | $686.602945$ (plain flag bound) | $571.43$ | $644.43,\ 635.18,\ 625.18,\ 612.18,\ 601.93,\ 589.43,\ 571.43$ | $<553.029339$ |
+| `d74+` | $2^7\cdot3^4\cdot5\cdot7\cdot11\cdot13\cdot17$ | $651.203066$ | $571.43$ | $641.18,\ 634.18,\ 626.43,\ 616.93,\ 609.43,\ 600.68,\ 589.18,\ 572.93,\ 571.43$ | $<550.832115$ |
+
+**Theorem C′.** Assume the inputs of §6.3. Let $D$ be one of the divisors in the table, known to divide $\prod v$ for every primitive counterexample, and $P$ a set of primes $p>18$ each dividing $\prod v$ for every primitive counterexample. If $\sum_{p\in P}\ln p$ is at least the gate target of the row, then $\mathrm{LRC}(17)$ holds.
+
+- With $D=\operatorname{lcm}(2,\ldots,18)$ (proved): **$555.108781$**.
+- With $D_7$ (the factor $2^7$ is computed, `forced-divisor17.md` Theorem 3): **$553.029339$**.
+- With $2^7\cdot3^4$: $550.832115$, **conditional on $3^4\mid\prod v$**, which is not on this repository's main branch at the time of writing.
+
+Observations.
+
+- *The chain now reaches the floor.* $T=571.43$ is just above the floor $571.4216$ of the scenario table, and no chain can end lower (`test_refined_gate_targets`: $T=571.42$ fails). The start of the cascade, which limited §6.3, is no longer the obstacle.
+- *The forced divisor now counts in full.* With Lemma F every chain ends at the same $T$, so the gate target is $571.43-\ln D$. It drops by $\ln D'-\ln D$ for a larger forced divisor, as long as the chain still closes; that has to be checked for each divisor, and was for the three above.
+- *What limits the target now* is only the scenario table: the column $k_1=1$, where at every level $j\ge2$ the scenario of $j-1$ coloops binds (§4.3).
+
 ## 7. Relation to Silver's stages, limits, and failed routes
 
 **Where this sits in his sequence.** His stages 6 and 7 ("multi-step flag bounds via Theorem G and Lemma X", "Lemma PB and Lemma $R^{++}$ staged closure") are the ones reconstructed here. Stages 2–5 (relation cells, Theorem K, Theorems P and P1) are not used at all: the chain starts from the plain flag bound just as well as from our relation-rank bound (§6.3). His final $561.98$ is conditional on his 91 gates in the same way as Theorem C. The comparison in gate-target units is in §0.
@@ -368,9 +409,9 @@ Observations (computed).
 
 From `computations/lonely-runner/bound/multistep/`:
 
-- `python3 multistep.py`: verifies the chains of §6.3 (about 1 minute, single core).
+- `python3 multistep.py`: verifies the chains of §6.3 and §6.4 (about 2 minutes, single core).
 - `python3 search.py`: the greedy chain search that produced them (uses the same rigorous step).
-- `python3 -m pytest test_multistep.py`: 23 tests. Exact arithmetic of the predicates; the block minimum against the enumeration of `hyperplane.py`; the published targets $670.281725$ and $667.928566$ from the same code path; $\Phi_n$ and $\Psi$ against dense floating-point maxima; Lemma 4.1 by brute force; the numerical cross-checks of Theorem G, Lemmas W, R, D, S described above; the chains; negative controls (a target below the floor of the table does not close; no gates, no closure; an inflated radius is rejected by `check_stage_list`).
+- `python3 -m pytest test_multistep.py`: 29 tests (the last six are for Lemma F and the chains of §6.4). Exact arithmetic of the predicates; the block minimum against the enumeration of `hyperplane.py`; the published targets $670.281725$ and $667.928566$ from the same code path; $\Phi_n$ and $\Psi$ against dense floating-point maxima; Lemma 4.1 by brute force; the numerical cross-checks of Theorem G, Lemmas W, R, D, S described above; the chains; negative controls (a target below the floor of the table does not close; no gates, no closure; an inflated radius is rejected by `check_stage_list`).
 
 Dependencies: `mpmath`, `numpy` (tests only), and `bound/flag_n.py`, `bound/hyperplane.py`.
 

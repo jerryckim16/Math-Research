@@ -395,3 +395,42 @@ def test_negative_controls():
         assert not ms.lt(b, ms.ivq(chain[0]))
     finally:
         ms.JOINT_S, ms.SIMPLE_S = True, False
+
+
+# ------------------------------------------------ refined waste inequality
+def test_refined_waste_bonus_by_brute_force():
+    """Lemma F: (k-1) ln d <= cost + sum_p beta_p(k) ln p for every d, where
+    cost = ln lcm(d^k, D N) - ln(D N); checked over all small d, and attained."""
+    D = ms.D74
+    fac = ms.factor_small(D)
+    assert fac == {2: 7, 3: 4, 5: 1, 7: 1, 11: 1, 13: 1, 17: 1}
+    NL = 19 * 23                                   # a squarefree gate product coprime to D
+    for k in range(2, 12):
+        bonus = sum(max((k - 1) * (e // k), e - e // k - 1) * math.log(p) for p, e in fac.items())
+        assert abs(bonus - float(ms.Waste.refined(600, D).bonus[k])) < 1e-9
+        best = -1e9
+        for d in range(1, 3000):
+            lcm = math.lcm(d ** k, D * NL)
+            cost = math.log(lcm) - math.log(D * NL)
+            slack = (k - 1) * math.log(d) - cost
+            assert slack <= bonus + 1e-9, (k, d)
+            best = max(best, slack)
+        if k <= 8:
+            assert best > bonus - 1e-9             # attained by d = 2^a 3^b
+    # for the plain lcm the bonus is at most 3 ln 2 + ln 3, far below ln D
+    w = ms.Waste.refined(600, ms.LCM18)
+    assert max(float(w.bonus[k]) for k in range(2, 18)) < 3 * math.log(2) + math.log(3) + 1e-9
+
+
+@pytest.mark.parametrize("name", ["lcm+", "d7+", "d7+flag", "d74+"])
+def test_refined_chains_close(name):
+    assert ms.verify_named(name)
+
+
+def test_refined_gate_targets():
+    assert 555.10 < float(ms.gate_target_hi("lcm+")) < 555.11
+    assert 553.02 < float(ms.gate_target_hi("d7+")) < 553.03
+    assert 550.83 < float(ms.gate_target_hi("d74+")) < 550.84
+    # T cannot go below the floor of the scenario table, whatever the divisor
+    assert not ms.verify_chain(N, ms.PRIOR_RELRANK, [Fr(57142, 100)], Fr(57142, 100),
+                               ms.ln_hi(ms.D7), D=ms.D7)
