@@ -4,3 +4,63 @@ csp E=3 fix=9 subtree 267: level-243 nodes 474, feasible at 729: 0
 csp E=3 fix=9 subtree 374: level-243 nodes 557, feasible at 729: 0
 csp E=3 fix=9 subtree 481: level-243 nodes 564, feasible at 729: 0
 csp E=3 fix=9 subtree 588: level-243 nodes 2178, feasible at 729: 0
+csp E=3 fix=9 subtree 695: level-243 nodes 4691, feasible at 729: 0
+csp E=3 fix=9 subtree 802: level-243 nodes 2823, feasible at 729: 0
+csp E=3 fix=9 subtree 909: level-243 nodes 512, feasible at 729: 0
+csp E=3 fix=9 subtree 1016: level-243 nodes 2668, feasible at 729: 0
+csp E=3 fix=9 subtree 1123: level-243 nodes 1965, feasible at 729: 0
+csp E=3 fix=9 subtree 1230: level-243 nodes 1168, feasible at 729: 0
+csp E=3 fix=9 subtree 1337: level-243 nodes 421, feasible at 729: 0
+csp E=3 fix=9 subtree 1444: level-243 nodes 615, feasible at 729: 0
+csp E=3 fix=9 subtree 1551: level-243 nodes 1000, feasible at 729: 0
+csp E=3 fix=9 subtree 1658: level-243 nodes 3094, feasible at 729: 0
+csp E=3 fix=9 subtree 1765: level-243 nodes 2085, feasible at 729: 0
+csp E=3 fix=9 subtree 1872: level-243 nodes 3548, feasible at 729: 0
+csp E=3 fix=9 subtree 1979: level-243 nodes 2275, feasible at 729: 0
+csp E=3 fix=9 subtree 2086: level-243 nodes 1780, feasible at 729: 0
+csp E=3 fix=9 subtree 2193: level-243 nodes 1469, feasible at 729: 0
+csp E=3 fix=9 subtree 2300: level-243 nodes 1372, feasible at 729: 0
+csp E=3 fix=9 subtree 2407: level-243 nodes 612, feasible at 729: 0
+csp E=3 fix=9 subtree 2514: level-243 nodes 618, feasible at 729: 0
+csp E=3 fix=9 subtree 2621: level-243 nodes 2714, feasible at 729: 0
+csp E=3 fix=9 subtree 2728: level-243 nodes 306, feasible at 729: 0
+csp E=3 fix=9 subtree 2835: level-243 nodes 324, feasible at 729: 0
+csp E=3 fix=9 subtree 2942: level-243 nodes 395, feasible at 729: 0
+csp E=3 fix=9 subtree 3049: level-243 nodes 2807, feasible at 729: 0
+csp E=3 fix=9 subtree 3156: level-243 nodes 2830, feasible at 729: 0
+csp E=3 fix=9 subtree 3263: level-243 nodes 2494, feasible at 729: 0
+csp E=3 fix=9 subtree 3370: level-243 nodes 6863, feasible at 729: 0
+csp E=3 fix=9 subtree 3477: level-243 nodes 721, feasible at 729: 0
+csp E=3 fix=9 subtree 3584: level-243 nodes 877, feasible at 729: 0
+csp E=3 fix=9 subtree 3691: level-243 nodes 1302, feasible at 729: 0
+csp E=3 fix=9 subtree 3798: level-243 nodes 2971, feasible at 729: 0
+csp E=3 fix=9 subtree 3905: level-243 nodes 5685, feasible at 729: 0
+csp E=3 fix=9 subtree 4012: level-243 nodes 2949, feasible at 729: 0
+csp E=3 fix=9 subtree 4119: level-243 nodes 1962, feasible at 729: 0
+csp E=3 fix=9 subtree 4226: level-243 nodes 1086, feasible at 729: 0
+csp E=3 fix=9 subtree 4333: level-243 nodes 1210, feasible at 729: 0
+csp E=3 fix=9 subtree 4440: level-243 nodes 491, feasible at 729: 0
+csp E=3 fix=9 subtree 4547: level-243 nodes 210, feasible at 729: 0
+csp E=3 fix=9 subtree 4654: level-243 nodes 2950, feasible at 729: 0
+csp E=3 fix=9 subtree 4761: level-243 nodes 1587, feasible at 729: 0
+csp E=3 fix=9 subtree 4868: level-243 nodes 1382, feasible at 729: 0
+csp E=3 fix=9 subtree 4975: level-243 nodes 4412, feasible at 729: 0
+csp E=3 fix=9 subtree 5082: level-243 nodes 621, feasible at 729: 0
+csp E=3 fix=9 subtree 5189: level-243 nodes 2690, feasible at 729: 0
+csp E=3 fix=9 subtree 5296: level-243 nodes 4322, feasible at 729: 0
+csp E=3 fix=9 subtree 5403: level-243 nodes 3437, feasible at 729: 0
+csp E=3 fix=9 subtree 5510: level-243 nodes 658, feasible at 729: 0
+csp E=3 fix=9 subtree 5617: level-243 nodes 1044, feasible at 729: 0
+csp E=3 fix=9 subtree 5724: level-243 nodes 3412, feasible at 729: 0
+csp E=3 fix=9 subtree 5831: level-243 nodes 542, feasible at 729: 0
+csp E=3 fix=9 subtree 5938: level-243 nodes 708, feasible at 729: 0
+csp E=3 fix=9 subtree 6045: level-243 nodes 2527, feasible at 729: 0
+csp E=3 fix=9 subtree 6152: level-243 nodes 1926, feasible at 729: 0
+csp E=3 fix=9 subtree 6259: level-243 nodes 3079, feasible at 729: 0
+csp E=3 fix=9 subtree 6366: level-243 nodes 5380, feasible at 729: 0
+ref E=3 fix=9 subtree 0: digits L4 L5 cover6 = 48 2922 0; ref_digits = 48 2922 0; AGREE
+ref E=3 fix=9 subtree 126: digits L4 L5 cover6 = 243 2262 0; ref_digits = 243 2262 0; AGREE
+ref E=3 fix=9 subtree 351: digits L4 L5 cover6 = 411 1509 0; ref_digits = 411 1509 0; AGREE
+ref E=3 fix=9 subtree 629: digits L4 L5 cover6 = 195 522 0; ref_digits = 195 522 0; AGREE
+ref E=3 fix=9 subtree 1035: digits L4 L5 cover6 = 411 450 0; ref_digits = 411 450 0; AGREE
+ref E=3 fix=9 subtree 1485: digits L4 L5 cover6 = 450 687 0; ref_digits = 450 687 0; AGREE
