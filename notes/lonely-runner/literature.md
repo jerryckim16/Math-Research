@@ -68,7 +68,7 @@ So the claim is **not verified as published**. No step was shown to be false.
 
 **Relation to our work.**
 
-1. Their gate list contains our closed gates 251 and 269 and the running gate 277. Our runs are independent recomputations of those three gates with our own code.
+1. Their gate list contains our closed gates 251, 269 and 277 (277 closed 2026-12-05). Our runs are independent recomputations of those three gates with our own code.
 2. Their bound, $561.98$, is about 89 nats below ours, $651.2$ (target $634.88$ plus $\ln 12252240$). Their forced divisor also exceeds our $\operatorname{lcm}(2,\ldots,18)$ by a factor of $144$. None of these refinements has been checked here.
 3. Our general-$n$ results (`general-n-all.md`, posted 2026-11-28) and theirs overlap. Our Theorem P uses the same threshold $2P \ge 3n+4$. Their reflection lemma, as stated, allows $\max V \le q-1$, which is larger than our $B_P(n) = \min(2n, 2P-2n-1)$ when $P < 2n$. For $n \le 128$ their statement is implied by our computation that every $n$-subset of $[1,2n]$ is lonely. Our headline range $1.98n$ is wider than their $1.9n$. The two were found independently, a day apart. Any write-up must cite both.
 
