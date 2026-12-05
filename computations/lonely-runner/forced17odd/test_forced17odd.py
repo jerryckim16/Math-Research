@@ -219,3 +219,38 @@ def test_count81(bins):
     assert "cover=109218510 with look=34834905" in r.stdout
     counts, _, _, _ = digits(bins, [3, 3, 4, 9], DIG_PRINT=0, DIG_LOOK=1)
     assert counts[4] == 34834905
+
+
+def test_merged_logs_3_4(bins):
+    """The two 3^4 runs: complete, no node at 729; level-81 total of the case-9 run
+    as in count81.c mode 21; a few subtrees recomputed."""
+    rows = merged("e4_fix27_A6")
+    assert len(rows) == 144486 and sum(int(r[4]) for r in rows) == 0
+    assert sum(int(r[2]) for r in rows) == 110583413 and sum(int(r[3]) for r in rows) == 13402045
+    for part in (11, 70000, 144000):
+        counts, _, _, _ = digits(bins, [3, 4, 6, 27], DIG_SPLIT=3, DIG_NPARTS=144486, DIG_PART=part, DIG_PRINT=0)
+        assert [counts[4], counts[5], counts[6]] == [int(t) for t in rows[part][2:5]]
+    rows = merged("e4_fix9v3_A6")
+    assert len(rows) == 9009 and sum(int(r[4]) for r in rows) == 0
+    assert sum(int(r[2]) for r in rows) == 87289044 and sum(int(r[3]) for r in rows) == 56959080
+    for part in (5, 4000, 9000):
+        counts, _, _, _ = digits(bins, [3, 4, 6, 9], DIG_SPLIT=3, DIG_NPARTS=9009, DIG_PART=part, DIG_PRINT=0,
+                                 DIG_MINVAL=3, DIG_MINVALLEVEL=2)
+        assert [counts[4], counts[5], counts[6]] == [int(t) for t in rows[part][2:5]]
+
+
+def test_valuation_split_is_the_3_3_search(bins):
+    """digits 3 4 . 9 = (valuation sum 3 part) + (digits 3 3 . 9), level by level."""
+    full, _, _, _ = digits(bins, [3, 4, 4, 9], DIG_PRINT=0, DIG_MAXLEVEL=3)
+    part3, _, _, _ = digits(bins, [3, 4, 4, 9], DIG_PRINT=0, DIG_MAXLEVEL=3, DIG_MINVAL=3, DIG_MINVALLEVEL=2)
+    e3, _, _, _ = digits(bins, [3, 3, 4, 9], DIG_PRINT=0, DIG_MAXLEVEL=3)
+    assert full[2] == part3[2] + e3[2] == 64 and full[3] == part3[3] + e3[3] == 15444
+
+
+@pytest.mark.skipif(not os.environ.get("FORCED17ODD_SLOW"), reason="about 15 min")
+def test_count81_3_4(bins):
+    for mode, args, env, n in ((3, [3, 4, 6, 27], {}, 183026898), (21, [3, 4, 6, 9], {"DIG_MINVAL": 3, "DIG_MINVALLEVEL": 2}, 87289044)):
+        r = subprocess.run([bins["count81"], str(mode)], capture_output=True, text=True, check=True)
+        assert f"with look={n}" in r.stdout
+        counts, _, _, _ = digits(bins, args, DIG_PRINT=0, DIG_STAB=0, DIG_MAXLEVEL=4, **env)
+        assert counts[4] == n

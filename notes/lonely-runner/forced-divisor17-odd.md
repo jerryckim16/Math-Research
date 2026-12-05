@@ -13,16 +13,16 @@ Labels follow `README.md`. Code: `computations/lonely-runner/forced17odd/`. All 
 | statement | result | label | cost |
 | --- | --- | --- | --- |
 | $3^3 \mid \prod v$ | every $v \in \mathbb Z^{17}$ with no lonely time on $(1/729)\mathbb Z$ has $27 \mid \prod v$ (Theorem 1). Sharp: there are survivors on $(1/243)\mathbb Z$ and on $(1/486)\mathbb Z$ | **computed**, no hypotheses. One implementation in full; an independent count at level 81, a second implementation on sample subtrees and a third code path on a sample of the last step agree (§4) | 3.9 CPU-h |
-| $3^4 \mid \prod v$ | **not yet proved**: runs in progress; samples (1 subtree in 2000) show no survivor at 729 | — | about 20 CPU-h expected |
+| $3^4 \mid \prod v$ | every $v \in \mathbb Z^{17}$ with no lonely time on $(1/729)\mathbb Z$ has $81 \mid \prod v$ (Theorem 2). Sharp: survivors on $(1/243)\mathbb Z$ and $(1/486)\mathbb Z$ | **computed**, no hypotheses. Same checks as for $3^3$, for both root cases (§4) | about 15 CPU-h more |
 | $3^5$ | not attempted: about 400 CPU-h by the same method, from samples (§5.3) | heuristic estimate | 3 CPU-min of samples |
 | $3^7$, $5^4$, $7^3$, $11^2$, $13^2$, $17^2$, $19$, $23$ | **cannot** be forced on any grid $(1/M)\mathbb Z$ with $18 \nmid M$: the tight vector $(1, \dots, 17)$ survives (Proposition T) | **proved** | — |
 | $5^2$, $7^2$ | not proved. Survivors on $(1/M)\mathbb Z$ for $M = 25, 125, 450$ and $M = 49, 343$. A proof of $5^2$ by this search is estimated at more than $10^4$ CPU-h (§5.2) | negative controls **computed** (brute-force checked); estimate heuristic | — |
 | $11^2$, $13^2$, $17^2$, $19$, $23$ on grids with other primes | survivors at $M = 242, 338, 578$ ($p^2$ with the prime 2) and at $M = 342, 684, 414$ ($19$ and $23$ with $18 \mid M$) | negative controls **computed** | seconds |
 | $2^8$ | plan and cost estimate only (§6) | heuristic | — |
 
-**New forced divisor.** With `forced-divisor17.md` (Theorem 2, $2^6$) and Theorem 1 here, every counterexample to $\mathrm{LRC}(17)$ has
-$$2^6 \cdot 3^3 \cdot 5 \cdot 7 \cdot 11 \cdot 13 \cdot 17 \;\Big|\; \prod_i v_i ,$$
-which is $27\cdot 2^6 \cdot 85085 = 147{,}026{,}880 = 12 \operatorname{lcm}(2, \dots, 18)$: a further factor $3$ over the divisor $4\operatorname{lcm}(2,\dots,18)$ used in the problem file, i.e. $\ln 3 \approx 1.0986$ off the gate target. (The gate-target row of the problem file is not edited here.)
+**New forced divisor.** With `forced-divisor17.md` (Theorem 2 there, $2^6$) and Theorem 2 here, every counterexample to $\mathrm{LRC}(17)$ has
+$$2^6 \cdot 3^4 \cdot 5 \cdot 7 \cdot 11 \cdot 13 \cdot 17 = 441{,}080{,}640 = 36 \operatorname{lcm}(2, \dots, 18) \;\Big|\; \prod_i v_i .$$
+That is a factor $9$ more than the divisor $4\operatorname{lcm}(2,\dots,18)$ used in the problem file, i.e. $2\ln 3 \approx 2.1972$ off the gate target. (With Theorem 1 alone: $147{,}026{,}880$, a factor 3.) The gate-target row of the problem file is not edited here.
 
 As in `forced-divisor17.md`, the positive results use **no hypothesis**: not $\mathrm{LRC}(m)$ for $m \le 16$, not primitivity.
 
@@ -125,7 +125,27 @@ The earlier attempts (`forced-divisor17.md` §4) left $729$ undecided; the popul
 
 ### 3.2 $3^4$
 
-**In progress; nothing is claimed yet.** The two root cases of Lemma N are `digits 3 4 6 27` and `digits 3 4 6 9` restricted to valuation sum 3 (the part with valuation sum 2 is the search of §3.1). Samples of one subtree in 2000 found no node at level 6 in either case. The runs are under way and will be reported in a follow-up.
+By Lemma N there are two root cases, and by (V) they look as follows.
+
+- **Case 27**: a coordinate $\equiv 27 \pmod{729}$ and no coordinate of valuation 2; then the other 16 coordinates are units. Run: `digits 3 4 6 27`, split into the 144,486 subtrees below level 3.
+- **Case 9**: a coordinate $\equiv 9 \pmod{729}$; the others have valuation sum at most 1.
+  - If the sum is 0, this is the search of §3.1.
+  - If it is 1, there is exactly one further non-unit coordinate, of valuation 1. Run: `digits 3 4 6 9` with `DIG_MINVAL=3 DIG_MINVALLEVEL=2`, which keeps the level-9 nodes of valuation sum 3; 9009 subtrees below level 3. The dropped level-9 nodes have valuation sum 2, i.e. the 16 other coordinates are units mod 9, and their subtrees are those of `digits 3 3 6 9`.
+
+| level $b$ | 1 | 2 | 3 | 4 | 5 | 6 | search nodes | CPU |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| modulus | 3 | 9 | 27 | 81 | 243 | 729 | | |
+| case 27 | 3 | 289 | 144,486 | 110,583,413 | 13,402,045 | **0** | $1.89\cdot10^{10}$ | about 7 CPU-h |
+| case 9, valuation sum 3 | 3 | 28 | 9009 | 87,289,044 | 56,959,080 | **0** | $2.45\cdot10^{10}$ | about 8 CPU-h |
+| case 9, valuation sum 2 (§3.1) | 2 | 36 | 6435 | 34,834,905 | 14,397,105 | **0** | $9.5\cdot10^{9}$ | 3.9 CPU-h |
+
+Notes on the table: in case 27 the coordinate 27 kills every time of level at most 3, so the levels 1 to 3 are restricted by the look-ahead only, and Lemma R applies from position 3 on (the level-81 and level-243 counts are up to that symmetry; without it level 81 has 183,026,898 nodes). In case 9 Lemma R applies at positions 4 and 5. The level-1 and level-2 counts of the second row include nodes that are dropped later.
+
+**Theorem 2 (computed; no hypotheses).** Every $v \in \mathbb Z^{17}$ with no lonely time on $(1/729)\mathbb Z$ has $81 \mid \prod_i v_i$. In particular $3^4 \mid \prod v$ for every counterexample to $\mathrm{LRC}(17)$, without assuming $\mathrm{LRC}(m)$ for any $m \le 16$ and without primitivity.
+
+*Proof.* Suppose $v \in \mathcal S(729)$ for $p = 3$, $E = 4$. By Lemma N, after scaling by a unit, $v$ has a coordinate $\equiv 9$ or $\equiv 27 \pmod{729}$, as in the two cases above. By the Corollary of §2, one of the three searches of the table would have a node at level 6. None has. $\square$
+
+This is the exponent of 3 in Silver's claimed divisor $D_2$, here with modulus $729$, without the shift lemma and without HypH. It is consistent with the audit's survivors for $3^4$ at $M \le 486$ (`silver-audit-divisor.md`), and $\mathcal S(243) \ne \emptyset$ in both cases (`results/witnesses.txt`), so 729 is again the first power of 3 that works.
 
 ## 4. Checks
 
