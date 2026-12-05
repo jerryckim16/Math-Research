@@ -2,7 +2,7 @@
 
 *Best read on the [progress site](https://jerryckim16.github.io/Math-Research/notes/lonely-runner/silver-bound-reconstruction.html), where all the math is typeset. GitHub's own preview does not render the math in long files.*
 
-> **Reviewed (2026-12-05).** Written by a research agent. An independent referee agent re-checked Lemmas D, S and S′ step by step (with an exact random-lattice test of Lemma D), the exhaustiveness of the scenario table (brute force over 4000 random linear matroids), Theorem G, Lemma W (Barthe's theorem cited, not re-proved), Lemma 3.4 and Proposition 6.1, and re-derived all ten steps of the main chain with its own code at 40 digits. No error was found. The coordinator restated Theorem C below, which first read as if valid for any $D$.
+> **Reviewed (2026-12-05).** Written by a research agent. An independent referee agent re-checked Lemmas D, S and S′ step by step (with an exact random-lattice test of Lemma D), the exhaustiveness of the scenario table (brute force over 4000 random linear matroids), Theorem G, Lemma W (Barthe's theorem cited, not re-proved), Lemma 3.4 and Proposition 6.1, and re-derived all ten steps of the main chain with its own code at 40 digits. No error was found. The coordinator restated Theorem C below, which first read as if valid for any $D$. **Second review (2026-12-05), Lemma F and §6.4:** the same referee checked Lemma F prime by prime (brute force shows the constant $\beta_p(k)$ is attained, so it cannot be improved), checked that it replaces the old waste inequality everywhere it is used, and re-derived all four chains of §6.4 with its own code (smallest Lemma E margin $0.0045$). No error. It also found that the floor $571.4216$ comes from bounding $\Psi$ on 2000 cells: finer grids give a lower floor in floating point, so "the floor" is a property of this code, not of the scenario table.
 
 Scope: the product bound for $\mathrm{LRC}(17)$ (18 runners). D. H. Silver's preprint (Zenodo 10.5281/zenodo.24641893, record 24662550, v1.0.1, unrefereed) claims $\ln\prod v<561.98$ through seven stages whose key results are not stated (`silver-audit-bound.md`). This note
 
@@ -26,8 +26,8 @@ Labels follow `README.md`: **proved**, **computed (exact)**, **numerically cross
 | **Theorem C, gate-conditional target** with $D=\operatorname{lcm}(2,\ldots,18)$, prior $651.2030$ | closes at $T=580.25$: **gate target $563.928781$** (was $634.881845$); $89$ gates in the model of `gate_set.py` (was $99$) | **proved** given the inputs listed in §6.3; computed in exact and interval arithmetic; reviewed 2026-12-05 |
 | the same from the plain flag bound $686.6029$ as prior (no relation-rank input) | closes at $T=581$: gate target $564.678781$ | same |
 | the same with $D=4\operatorname{lcm}(2,\ldots,18)$ (forced $2^6$) | closes at $T=582$: gate target $564.292486$. A larger divisor does not help here | same, plus `forced-divisor17.md` |
-| **Lemma F (refined waste inequality), new 2026-12-06, not yet reviewed** | the forced divisor enters the bound for the gcd of a class: $(k-1)\ln d<B-T+\sum_{p\mid D}\beta_p(k)\ln p$, with at most $3\ln2+\ln3$ in place of $\ln D$ for $D=\operatorname{lcm}(2,\ldots,18)$ | **proved** (§5.4); brute-force checked |
-| **Theorem C′ with Lemma F** (§6.4), not yet reviewed | every chain now reaches the floor: $T=571.43$. **Gate target $555.108781$** with $D=\operatorname{lcm}(2,\ldots,18)$; **$553.029339$** with $D_7=2^7\cdot3^2\cdot5\cdot7\cdot11\cdot13\cdot17$ (forced $2^7$, `forced-divisor17.md`); $550.832115$ **conditional on $3^4\mid\prod v$** (under review, PR #132) | **proved** given the same inputs and the divisor named: $2^7$ is on main (computed, no hypotheses), $3^4$ is not; computed in exact and interval arithmetic |
+| **Lemma F (refined waste inequality), new 2026-12-06, reviewed** | the forced divisor enters the bound for the gcd of a class: $(k-1)\ln d<B-T+\sum_{p\mid D}\beta_p(k)\ln p$, with at most $3\ln2+\ln3$ in place of $\ln D$ for $D=\operatorname{lcm}(2,\ldots,18)$ | **proved** (§5.4); brute-force checked |
+| **Theorem C′ with Lemma F** (§6.4), reviewed | every chain now reaches the floor: $T=571.43$. **Gate target $555.108781$** with $D=\operatorname{lcm}(2,\ldots,18)$; **$553.029339$** with $D_7=2^7\cdot3^2\cdot5\cdot7\cdot11\cdot13\cdot17$ (forced $2^7$, `forced-divisor17.md`); $550.832115$ **conditional on $3^4\mid\prod v$** (under review, PR #132) | **proved** given the same inputs and the divisor named: $2^7$ is on main (computed, no hypotheses), $3^4$ is not; computed in exact and interval arithmetic |
 | floor of this code | with $\Psi$ bounded on a grid of 2000 cells, $\ln\prod v<571.4216$ is the best any chain can give ($T>571.42$). This is partly an artefact of the grid: the referee's floating-point runs give about $571.409$ with 6000 cells and $571.4045$ with 20000, so the true floor of the scenario table is about $0.02$ lower | computed (exact) for 2000 cells; the finer values are floating point, not proved |
 | Silver's claim, for comparison | $561.98$ with $D_2$: target $540.69$, conditional on his 91 gates | from his paper; not verified |
 | Theorems K, P, P1, Lemma PB | not stated anywhere in the archive | **not reconstructed** |
@@ -302,7 +302,7 @@ Then $T_j>F$.
 
 This is Silver's heavy-class closure in one step: his `heavy_class_closed_PD` splits at a threshold $G_p$ and uses monotonicity in $d$; here the bound on $d$ is inserted directly. A class of $2$ or $3$ speeds is never excluded in practice ($2\Delta/(k-1)$ is too large); such classes are harmless in the scenario table.
 
-### 5.4 Lemma F: the forced divisor in the waste inequality (new 2026-12-06; not yet reviewed)
+### 5.4 Lemma F: the forced divisor in the waste inequality (new 2026-12-06; reviewed)
 
 In Lemma E the gcd $d$ of a class is bounded through $\prod v\ge d^{k-1}N_L$, which ignores the forced divisor: $\Delta=B-\ln N_L=B-T+\ln D$. So a larger $D$ made $\Delta$ larger at a fixed $T$, and could not simply be subtracted from the target (remark after Theorem C). The following refinement removes most of that loss.
 
@@ -365,7 +365,7 @@ Observations (computed).
 
 **Label.** Proved, given: $\mathrm{LRC}(m)$ for $m\le16$ (as for every row of the gate-target table; $\mathrm{LRC}(15)$ and $\mathrm{LRC}(16)$ are claimed on Zenodo but unrefereed); the flag framework of Approach 11 with the shape lemma $R_{17}<951/2000$ and Lemmas H and M (`bound.md`); Allikvere's affine density lemma, which rests on Barthe's theorem (cited, not re-proved); and the prior named in each row. The finite part is computed in exact and interval arithmetic. **Not yet reviewed by the coordinator.**
 
-### 6.4 Result with Lemma F (new 2026-12-06; computed, exact; not yet reviewed)
+### 6.4 Result with Lemma F (new 2026-12-06; computed, exact; reviewed)
 
 Proposition 6.1 and Theorem C are unchanged except that $\Delta^{(\sigma)}$ depends on the class size: $\Delta^{(\sigma)}(k)=B^{(\sigma)}-T+\sum_{p\mid D}\beta_p(k)\ln p$. The hypotheses on $v$ are: $DN_L\mid\prod v$, $N_L$ squarefree and prime to $D$, $\ln(DN_L)\ge T$.
 
