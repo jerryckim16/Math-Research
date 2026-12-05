@@ -18,7 +18,7 @@ Labels follow `README.md`. Code: `computations/lonely-runner/forced17/`. All cod
 | $2^5$ | $2^5 \mid \prod v$ for every counterexample: the tree along $M = 2, 4, \dots, 1024$ is empty at $M = 1024$; survivors exist at $M = 512$ | **computed (certificate-checked)**, no hypotheses: a second, independent implementation recomputes every level from the root with identical results, and a direct CSP (third code path) confirms the steps $256 \to 512 \to 1024$ (§3.2) | node lists 650 KB gzip, committed (largest: 85,018 nodes at $M = 256$) | 1.5 CPU-h (lift3); about 7 CPU-h (second implementation); under 1 min (CSP) |
 | $2^6$ | $2^6 \mid \prod v$ for every counterexample: the tree is empty at $M = 1024$; survivors exist at $M = 512$ | **computed**, no hypotheses. Second implementation agrees at $M \le 128$ and on a sample of the step $128 \to 256$; the CSP decides $256 \to 512 \to 1024$ directly, with brute-force-checked witnesses (§3.3) | node lists 6 MB gzip, committed (largest: 871,847 nodes at $M = 256$) | about 14 CPU-h (lift3, mostly $128 \to 256$); 2 min (CSP) |
 | $3^3$ | **not proved**: the list at $M = 243$ has $\gg 10^7$ orbits (§4) | failed route | — | about 1 CPU-h spent on probes |
-| $2^7$ | **not proved**. Lists computed to $M = 128$ (758,746 orbits); the next step $128 \to 256$ is estimated at about 65 CPU-h from a 1-in-1000 sample (§5) | lists to 128 computed and certificate-checked (both implementations agree from the root; every node audited); cost estimate heuristic | lists to $M = 128$ committed, 3.8 MB gzip | 0.4 CPU-h (to 128, lift3) + 3.8 CPU-h (second implementation) + 0.1 CPU-h (sample) |
+| $2^7$ | $2^7 \mid \prod v$ for every counterexample: the tree is empty at $M = 1024$; survivors exist at $M = 512$ (148 orbits) | **computed**, no hypotheses. The step $128 \to 256$ was run once (`lift3`) and re-checked by `ref_lift` on a sample of 303 parents; the CSP decides $256 \to 512 \to 1024$ directly, with brute-force-checked witnesses (§3.4) | lists to $M = 128$ and at $M = 512$ committed; the list at 256 (5,977,614 orbits, 36 MB gzip) is not committed, only its SHA-256 (§7) | 62.0 CPU-h (lift3, $128 \to 256$); 0.4 CPU-h (to 128); under 0.5 CPU-h (CSP over 5,977,614 nodes); under 1 CPU-h (audit of all nodes at 256) |
 | $2^8$, $3^4$ | not attempted; out of reach of this method on one machine (§5) | — | — | — |
 
 The positive results need **no hypothesis**: not $\mathrm{LRC}(m)$ for $m \le 16$ (HypH), not primitivity. They hold for every $v \in \mathbb Z^{17}$ with no lonely time on the grid $(1/M)\mathbb Z$, which is weaker than being a counterexample.
@@ -160,6 +160,31 @@ Checks:
 
 The label is **computed** rather than certificate-checked. The tail is checked independently, but the step $128 \to 256$ was checked only on a sample.
 
+### 3.4 $2^7$
+
+$E = 7$, same chain. The levels $M \le 128$ are those of §5 (both programs agree; 758,746 orbits at 128). The step $128 \to 256$ is a `lift3` step in 256 resumable parts (`run_parts.sh 2 7 128 2 DIR 256 i i+1`, four at a time). For $256 \to 512$ the CSP is a filter, as in §3.3.
+
+| $M$ | 2 | 4 | 8 | 16 | 32 | 64 | 128 | 256 | 512 | 1024 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| nodes (orbits) | 1 | 1 | 1 | 1 | 2 | 104 | 758,746 | 5,977,614 | 148 | **0** |
+| method | lift3 | lift3 | lift3 | lift3 | lift3 | lift3 | lift3 | lift3 (256 parts) | CSP filter: 149 of 5,977,614 feasible; lift3 on those 149 | CSP: none of 148 feasible; lift3: no child |
+
+Cost of the step $128 \to 256$ (read from the part logs):
+- $1.394\cdot10^{11}$ DFS nodes, $8.94\cdot10^7$ leaves, 223,199 s of summed wall time over the 256 parts, i.e. **62.0 CPU-h** (4 parts at a time, 15.6 h of wall time);
+- per part: 777–1,375 s (median 861 s), $4.8\cdot10^8$–$8.8\cdot10^8$ DFS nodes (median $5.4\cdot10^8$). The parts were nearly uniform, unlike the heavy tail of the single parents;
+- the CSP over all 5,977,614 nodes at 256 (64 parts) took $7.4\cdot10^7$ search nodes and about 6 min of wall time on 4 cores; the lift of the 149 feasible nodes and the step $512 \to 1024$ took seconds.
+
+**Theorem 3 (computed; no hypotheses).** Every $v \in \mathbb Z^{17}$ with no lonely time in $(1/1024)\mathbb Z$ has $2^7 \mid \prod_i v_i$. In particular $2^7 \mid \prod v$ for every counterexample to $\mathrm{LRC}(17)$.
+
+Checks:
+1. **Levels $M \le 128$:** both implementations agree from the root (§5).
+2. **Step $128 \to 256$:** one implementation for the whole step (`lift3`). On a sample of 303 parents (every 2,500th line of the list at 128) `ref_lift` (time mode, tight mode) gives the same 15,311 child orbits (compared as full-orbit canonical forms by `compare_lists.sh`) and the same leaf count, 30,664. A full second run would cost about 3 times as much (about 190 CPU-h) and was not done.
+3. **Steps $256 \to 512 \to 1024$:** the CSP, a third code path, decides them directly. All 149 feasible answers at 512 carry a 17-vector, brute-force-checked to be in $\mathcal S(512)$ and to inject the node. `lift3` on the 149 nodes gives 148 orbits (every one of the 149 has a child), and `lift3` on those 148 gives no child; the CSP finds none of the 148 feasible at 1024.
+4. **Negative and completeness controls at 512:** all 148 nodes are valid and extend to brute-force-checked survivors mod 512 (`audit.py`), so $2^7$ is not forced at 512. All 149 CSP witnesses, all 27 $E = 6$ survivors and both $E = 5$ survivors at 512 are captured by the 148-node list (as they must be, since $\mathcal S_{E}(M) \subseteq \mathcal S_{E+1}(M)$).
+5. **Every stored node is real** (`audit.py`): all 5,977,614 nodes at 256 (and, earlier, all 758,746 at 128 and every smaller level) cover every time of $M$, have val $< 7$, and extend to a concrete 17-vector mod $M$ passing the brute-force checks of (W) and (V); 0 invalid. This rules out spurious nodes, not missing ones; completeness of the step $128 \to 256$ rests on Lemma 1 and on one implementation plus the sample (item 2).
+
+The label is **computed**, as for $2^6$: the tail is checked independently, but the step $128 \to 256$ was checked only on a sample. The list at 256 was not committed (36 MB gzip, over the 30 MB threshold); its SHA-256 is in §7, and it is reproduced by the command there.
+
 ## 4. Results for $p = 3$
 
 $E = 2$: the list is $1, 0$ at $M = 3, 9$, which re-derives $3^2 \mid \prod v$.
@@ -182,7 +207,7 @@ $E = 3$, chain $3, 9, 27, 81, 243, \dots$: the lists have $1, 1, 1, 335$ orbits 
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | $p=2$, $E=5$ | 1 | 1 | 1 | 1 | 1 | 7 | 15,126 | 85,018 | 2 | 0 |
 | $p=2$, $E=6$ | 1 | 1 | 1 | 1 | 2 | 36 | 148,737 | 871,847 | 27 | 0 |
-| $p=2$, $E=7$ | 1 | 1 | 1 | 1 | 2 | 104 | 758,746 | ? | | |
+| $p=2$, $E=7$ | 1 | 1 | 1 | 1 | 2 | 104 | 758,746 | 5,977,614 | 148 | 0 |
 | $p=3$, $E=3$ | 1 | 1 | 1 | 335 | $\gg 10^7$ | | | | | |
 
 From $E = 5$ to $E = 6$ the list grows about tenfold at $M = 128$ and $M = 256$, but both close at the same modulus, $M = 1024$; the survivors at 512 are a handful in both cases. The cost is in the peak level: for $E = 6$ the step $128 \to 256$ (12.9 CPU-h) is about ten times the $E = 5$ one (1.5 CPU-h).
@@ -192,6 +217,8 @@ At $p = 3$ each level triples the number of times instead of doubling it, so the
 This population, not the DFS, is the wall. The children are genuine survivors: each extends to a concrete residue vector (§3.2, §3.3). Any method that stores a complete level must store the peak level.
 
 **$E = 7$: measured, then extrapolated.** We ran the $E = 7$ chain to $M = 128$: $1, 1, 1, 1, 2, 104, 758{,}746$ orbits (the step $64 \to 128$ took $1.7\cdot10^8$ DFS nodes, 301 s on 4 cores). That is about 5 times the $E = 6$ list at 128, not 10 times. Both implementations, run from the root on their own lists, give the same orbit sets at 64 (104) and at 128 (758,746; `ref_lift` took 3,393 s on 4 parts), and `audit.py` checks that all 758,746 nodes are valid and extend to brute-force-checked survivors mod 128. We then ran the step $128 \to 256$ on every 1000th parent (759 parents): $1.56\cdot10^8$ DFS nodes, 241 CPU-s, 51,994 distinct children, i.e. about $2\cdot10^5$ DFS nodes per parent. That is close to the $E = 6$ average over the full step ($1.7\cdot10^5$). Scaling by 1000 gives about **65 CPU-h** (16 h on 4 cores) for the full step $128 \to 256$ at $E = 7$. If the children deduplicate as at $E = 6$ (the $E = 6$ sample also gave about 69 children per parent, against 5.9 distinct children per parent in the full list), the list at 256 has about $4.5\cdot10^6$ orbits.
+
+**Actual cost (added after the run, §3.4).** The step took 62.0 CPU-h against the estimate of 65 CPU-h, and the list at 256 has 5,977,614 orbits against the estimate of about $4.5\cdot10^6$. The sample-based extrapolation was therefore accurate this time (within 5% in cost, 30% in list size), although it was heuristic and, at $E = 6$, was off by a factor of about 3. The text below is the original forecast, kept.
 
 This estimate is heuristic. The per-parent cost is heavy-tailed: the same 1-in-1000 sampling at $E = 6$ predicted $7.4\cdot10^{10}$ DFS nodes against the true $2.56\cdot10^{10}$, because one sampled parent was expensive. So the true cost could be several times smaller or larger. Either way it exceeds what was left of this session's budget (about 3 h on 4 cores when the sample finished), so **$2^7$ is the first exponent beyond reach here**. Nothing beyond the step $128 \to 256$ looks expensive: at $E = 5$ and $E = 6$ the CSP filter made the last two steps cost minutes. A dedicated run of about 1–3 days on 4 cores would very likely settle $2^7$ along the same lines, using the committed list at 128 and `run_parts.sh`. $2^8$ (Silver's exponent) is one further step of the same kind, with a list at 128 that is again several times larger. For $3^3$ even the first explosive level is out of reach (§4).
 
@@ -229,16 +256,16 @@ All under `computations/lonely-runner/forced17/`.
 | `csp.c` | direct test "does some $v \in \mathcal S(M_t)$ contain node $C$?" (§3.2), with a witness for every feasible answer |
 | `audit.py` | brute-force checks: node validity, a concrete survivor for every node, capture of a given survivor |
 | `ref_lift.py` | first (Python) reference, small levels only |
-| `test_forced17.py` | 14 tests, including negative controls; `python3 -m pytest computations/lonely-runner/forced17/test_forced17.py` (under 1 min on 4 cores) |
+| `test_forced17.py` | 15 tests, including negative controls; `python3 -m pytest computations/lonely-runner/forced17/test_forced17.py` (under 1 min on 4 cores) |
 | `results/e5_M*.txt.gz` | the complete $E = 5$ node lists, $M = 1, \dots, 1024$, sorted, gzip (650 KB) |
 | `results/e6_M*.txt.gz` | the complete $E = 6$ node lists, $M = 1, \dots, 512$, and the empty list at 1024, sorted, gzip (6.3 MB); `e6_M256_feasible512.txt.gz` holds the 33 nodes at 256 that the CSP finds feasible at 512 |
-| `results/e7_M*.txt.gz` | the $E = 7$ node lists, $M = 1, \dots, 128$ (3.8 MB gzip), for anyone who resumes $2^7$ from $M = 128$ |
+| `results/e7_M*.txt.gz` | the $E = 7$ node lists, $M = 1, \dots, 128$ (3.8 MB gzip), $M = 512$ (148 nodes) and the empty list at 1024; `e7_M256_feasible512.txt.gz` holds the 149 nodes at 256 that the CSP finds feasible at 512. The list at 256 is **not** committed (5,977,614 nodes, 685 MB, 36 MB gzip); reproduce it with `run_parts.sh 2 7 128 2 DIR 256 i i+1` for $i = 0..255$ from the list at 128 and then `run_parts.sh merge 2 7 128 2 DIR 256` (62 CPU-h), and compare with the hash below |
 | `lift.c`, `lift2.c`, `slot_cnf.py`, `cube_cnf.py` | failed routes (§6), kept |
 
 SHA-256 of the sorted, uncompressed lists:
 - $E = 5$: $M = 128$ `6653c376a648c40da74114a42b42d76e0a0590ee9770458191db69812e07eafd`, $M = 256$ `09ce122731bb9e62b0e65f217e523cf7105b0552d6b17060e870147f2a1b0e9c`, $M = 512$ `3acf0ab4a1789f0cb0c0f0197b91c9573ee1cc7334c2af21d06b26775a0fcbbf`;
 - $E = 6$: $M = 128$ `d0bea790091de6736d7fe04a7a5ce59380ea4d20a48777dbb0199c6b6eb7a3d6`, $M = 256$ `7746778be0207c2f7a38b86d4c1a26ce2bd1e6936e54ab5ac14cf09d829c5114`, $M = 512$ `c99454e90144f634cb65048cae6ccae2c97aa263bd68807fee07e822aa02affc`, feasible-at-512 subset of 256 `c8ebbe71e810e2f1a884dcb905a1140667c4b63229518c8203f941c3dd51f23c`;
-- $E = 7$: $M = 128$ `73286bfba625384da70b287b6ecb6c88183ad0eca10c04d661af0d1deac0b18c`.
+- $E = 7$: $M = 128$ `73286bfba625384da70b287b6ecb6c88183ad0eca10c04d661af0d1deac0b18c`, $M = 256$ `ba015dbdbd4abf693ee806ca48e2ad6a0133efb62b4c8f2e8513931a03a6c8c2`, feasible-at-512 subset of 256 `41d08c9212d8586286b0a49a66374c22abadc32fe72649659dd7c79ef69138ff`, $M = 512$ `547ea99c38f8c675b8e4804e27813deba461c0bc40f0eb20a9d152229fe44990`.
 
 **Code versions.** The $E = 5$ run used `lift3.c` with root symmetry on (`LIFT_SYM`, now off by default; at $E = 6$ it never fires). The later runs used the file as of 13:58 UTC. Since then the file gained two changes. One is a faster but equivalent count of admissible candidates when no free coordinate is left; it gives identical output and identical DFS node counts on samples at $E = 5$ ($128 \to 256$) and $E = 6$ ($256 \to 512$). The other is a sharper `LIFT_BOUND` test, which is off by default and was not used in any run. `ref_lift.c` gained its tight mode (§3.2 item 2) after its $E = 5$ run $128 \to 256$ and before its runs $256 \to 512 \to 1024$; the committed file is the version used for those.
 
