@@ -159,7 +159,14 @@ The full runs use one implementation, `digits.c`. Its results are checked as fol
 6. **Options.** Switching off the fast capacity counter, the tight-capacity rule or the capacity branching does not change any count (a test).
 7. **Negative controls.** Every survivor quoted in this note is checked by brute force over all $T \in \mathbb Z/M$ (`check_witness.py`), and the lcm powers $2^4, 3^2, 5, 7, 11, 13, 17$ close at $M = p^E$ while one step less does not (a test).
 
-What is **not** checked independently: the complete level $81 \to 243$ and $243 \to 729$ steps of the full run rest on `digits.c` alone, outside the samples of items 2 to 4. The label is therefore **computed**, not certificate-checked.
+8. **The same checks for $3^4$.**
+   - Level 81: `count81.c` (modes 3 and 21) counts 183,026,898 nodes for case 27 and 87,289,044 for case 9 with valuation sum 3; `digits` without Lemma R gives the same numbers (`results/count81_e4.txt`), and the 9009 subtree logs of the case-9 run sum to 87,289,044.
+   - `ref_digits` agrees with `digits` on five subtrees of each case (level-81 and level-243 counts, and no node at 729): `results/crosscheck_e4_fix27.txt`, `results/crosscheck_e4_fix9.txt`.
+   - The direct CSP finds **none** of 133,071 sampled level-243 nodes of case 27 (1549 subtrees, 1.0%) and none of 755,462 of case 9 (120 subtrees, 1.3%) feasible at 729.
+   - The split of case 9 by valuation is tested: at the levels 2 and 3 the nodes of `digits 3 4 . 9` are those with valuation sum 3 plus those of `digits 3 3 . 9`.
+   - Three subtrees of each merged log are recomputed in the tests.
+
+What is **not** checked independently: the complete level $81 \to 243$ and $243 \to 729$ steps of the full runs rest on `digits.c` alone, outside the samples above (about 1% of the level-243 nodes for the last step, a handful of subtrees for the step before). The label of Theorems 1 and 2 is therefore **computed**, not certificate-checked. A second full pass with an independent program would cost a few hundred CPU-h with `ref_digits.c` as it is; giving the complete level-243 lists to the CSP would cost about 50 CPU-h.
 
 ## 5. What cannot be forced, and negative controls
 
@@ -250,7 +257,7 @@ All under `computations/lonely-runner/forced17odd/`.
 | `results/witnesses.txt` | the negative controls |
 | `results/crosscheck_e3.txt`, `results/e3_fix9_A7_partial.done.txt.gz` | output of `crosscheck.sh` for §4 items 2 and 3; log of the stopped $A = 7$ run (§4 item 4) |
 
-SHA-256 of the uncompressed merged log `e3_fix9_A6.done.txt`: `b7c3324eec9739dc5dbd2565f9fe6f848945e2422fb452698b4481e1d8cc0247`.
+SHA-256 of the uncompressed merged logs: `e3_fix9_A6` `b7c3324eec9739dc5dbd2565f9fe6f848945e2422fb452698b4481e1d8cc0247`; `e4_fix27_A6` `e697ff235ba47c9a38e529b4080e17e5bd6aba35589fb9ea01520bddde0a29d6`; `e4_fix9v3_A6` `04e660ef78d5c0dd555ca8e5ac03a3ef617a8558669f57577c4d7e81aabf95c4`.
 
 
 
