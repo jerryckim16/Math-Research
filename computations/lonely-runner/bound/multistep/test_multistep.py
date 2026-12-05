@@ -340,7 +340,7 @@ def test_single_step_closes_at_620():
     ln_NL_lo = (ms.ivq(620) - ms.iv.mpf(ms.ln_hi(ms.LCM18))).a
     bound, stages = ms.run_step(N, ms.PRIOR_RELRANK, Fr(620), ln_NL_lo)
     assert ms.lt(bound, ms.ivq(620))
-    assert 571.42 < float(bound) < 571.43          # the floor of the scenario table
+    assert 571.42 < float(bound) < 571.43          # the floor, with Psi bounded on 2000 cells
     assert ms.check_stage_list(N, ms.PRIOR_RELRANK, Fr(620), ln_NL_lo, stages) == bound
     # the floor is the bound with the column k1 = 1 of the table at every level
     Rs = {j: Fr(ms._COV[(N, j, 1)], ms.GRID) for j in range(1, 16)}
@@ -370,7 +370,7 @@ def test_gate_targets():
 
 def test_negative_controls():
     ln_D_hi = ms.ln_hi(ms.LCM18)
-    # (a) below the floor of the scenario table nothing can close
+    # (a) below the floor (Psi bounded on 2000 cells) nothing can close
     assert not ms.verify_chain(N, ms.PRIOR_RELRANK, [Fr(571)], Fr(571), ln_D_hi)
     # (b) the main chain with its last step cut out does not close
     D, prior, T, chain = ms.CHAINS["main"]
@@ -431,6 +431,6 @@ def test_refined_gate_targets():
     assert 555.10 < float(ms.gate_target_hi("lcm+")) < 555.11
     assert 553.02 < float(ms.gate_target_hi("d7+")) < 553.03
     assert 550.83 < float(ms.gate_target_hi("d74+")) < 550.84
-    # T cannot go below the floor of the scenario table, whatever the divisor
+    # T cannot go below the floor (Psi bounded on 2000 cells), whatever the divisor
     assert not ms.verify_chain(N, ms.PRIOR_RELRANK, [Fr(57142, 100)], Fr(57142, 100),
                                ms.ln_hi(ms.D7), D=ms.D7)

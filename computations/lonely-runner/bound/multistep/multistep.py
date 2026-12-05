@@ -407,6 +407,8 @@ class Waste:
         w = cls((ivq(T)).a)
         w.bonus = {}
         fac = factor_small(D)
+        # gate primes are > 18 and must not divide D (N_L is prime to D)
+        assert all(p <= 18 for p in fac), "D must have only primes <= 18"
         for k in range(2, 64):
             tot = iv.mpf(0)
             for p, e in fac.items():
