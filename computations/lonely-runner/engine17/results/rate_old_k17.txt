@@ -1,0 +1,14 @@
+# p nodes_per_sec   covergen.c orderly (generic build), exact DFS capped at 3e7 nodes after 200 probes; 4 jobs on 4 cores
+173 1.769e+06
+251 2.608e+06
+277 2.385e+06
+317 1.963e+06
+359 1.727e+06
+401 1.321e+06
+431 1.116e+06
+503 1.034e+06
+601 7.461e+05
+719 5.391e+05
+829 4.302e+05
+937 3.391e+05
+1021 3.248e+05

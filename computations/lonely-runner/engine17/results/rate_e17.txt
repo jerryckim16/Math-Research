@@ -1,0 +1,14 @@
+# p est_nodes est_cpu_seconds label nodes_stderr seconds_stderr   engine17 (frozen, generic build), E17_PROBE_DEPTH=7, 1500 probes, seed 11: each probe ends in an exact timed DFS; 4 jobs on 4 cores
+173 2.483673e+09 5.8945e+02 probes1500_depth7 5.891e+08 1.106e+02
+251 4.305510e+09 4.0361e+03 probes1500_depth7 8.472e+08 7.337e+02
+277 2.243699e+10 2.4529e+04 probes1500_depth7 4.682e+09 4.240e+03
+317 3.949761e+10 4.8559e+04 probes1500_depth7 1.361e+10 1.402e+04
+359 3.114293e+10 4.3812e+04 probes1500_depth7 4.855e+09 6.603e+03
+401 2.551991e+11 3.8156e+05 probes1500_depth7 5.552e+10 8.123e+04
+431 1.849777e+11 2.5949e+05 probes1500_depth7 3.492e+10 4.487e+04
+503 4.026176e+11 6.1750e+05 probes1500_depth7 6.567e+10 1.007e+05
+601 2.327399e+12 4.1055e+06 probes1500_depth7 2.797e+11 5.163e+05
+719 6.451444e+12 1.0508e+07 probes1500_depth7 8.034e+11 1.192e+06
+829 3.650264e+13 6.4521e+07 probes1500_depth7 4.090e+12 6.992e+06
+937 9.052641e+13 1.5889e+08 probes1500_depth7 1.386e+13 2.167e+07
+1021 6.974944e+13 1.8849e+08 probes1500_depth7 9.142e+12 1.980e+07
