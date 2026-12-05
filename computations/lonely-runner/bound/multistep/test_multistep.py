@@ -184,12 +184,13 @@ def _cases():
 
 def test_theorem_G_end_to_end_numeric():
     """Theorem G + torus margins at the true loneliness of v: T_j > 4 R^2.
-    Control: with the rounding term halved (margins 2g' + R sqrt(c)) the
-    predicted inequality T_j > 16 R^2 is violated, so the test has teeth."""
+    Control: with the rounding term halved (margins 2g' + R sqrt(c)) the same
+    inequality is violated, so the test detects a wrong constant."""
     ratios = [r for v in _cases() for r in nc.theorem_G_ratios(v)]
     assert len(ratios) > 60
     assert min(ratios) > 1.0, min(ratios)
-    assert min(ratios) < 4.0, "control: the factor 2 in front of R sqrt(c) matters"
+    wrong = [r for v in _cases() for r in nc.theorem_G_ratios(v, coeff=1.0)]
+    assert min(wrong) < 1.0
 
 
 def test_rounding_core_and_trace_bound():

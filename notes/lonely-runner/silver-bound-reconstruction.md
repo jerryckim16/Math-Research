@@ -116,7 +116,7 @@ by Lemma 3.1. So $\tau$ is a lonely time, a contradiction. ∎
 
 *Remark.* Allikvere's Prop. 3.4 is the case of the uniform margin $\tfrac1{n+1-j}$, with $E\subseteq D$ in place of Lemma 3.1. The gain of Theorem G is that $\sum_kc_k\le2j$ (h3), while the uniform version pays the full error in all $n$ coordinates. Nothing in Theorem G uses that the basis is reduced.
 
-*Numerical cross-check.* The statement makes sense for any integer vector $v$ if $g$ is replaced by any $g'$ above the true loneliness of $v$. `numeric_checks.theorem_G_ratios` computes, for 60 vectors with $4\le n\le7$, the exact loneliness, a reduced basis, the true $c_k$ and the true matroid, and the largest $R$ for which Lemma W below supplies the margins. $T_j>4R^2$ holds in all 89 cases (smallest ratio $2.3$). With the rounding term halved the predicted inequality would be $T_j>16R^2$, which fails, so the test detects a wrong constant (`test_theorem_G_end_to_end_numeric`).
+*Numerical cross-check.* The statement makes sense for any integer vector $v$ if $g$ is replaced by any $g'$ above the true loneliness of $v$. `numeric_checks.theorem_G_ratios` computes, for 55 vectors with $4\le n\le7$, the exact loneliness, a reduced basis, the true $c_k$ and the true matroid, and the largest $R$ for which Lemma W below supplies the margins. $T_j>4R^2$ holds in all 89 cases (smallest ratio $3.79$). With the rounding term halved (margins $g'+\tfrac12R\sqrt{c_k}$) the same inequality fails in one case (ratio $0.95$), so the test detects a wrong constant (`test_theorem_G_end_to_end_numeric`).
 
 ### 3.2 Torus margins
 
