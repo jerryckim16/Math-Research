@@ -18,7 +18,11 @@ The choice of weights (§3.3), the depth-$D$ canonical form with its exact leaf 
 
 ## 0. Summary
 
-SUMMARY_PLACEHOLDER
+- **Proved (§2–4).** The search scheme is complete (Lemma 1). The weighted gain bounds (B) and (E) are valid for any non-negative weights (Lemma 2). With the depth-$D$ canonical form and its nogood rules, the program prints exactly one cover from each unit orbit of minimal covers with at most $K$ classes, for every $D$ and every choice of weights (Theorem 5; $K<k$ gives capped runs).
+- **Computed (§5).** The new generator and `covergen.c` (orderly) give the same orbit set, by order-independent fingerprint of all covers and SHA-256 of the sorted canonical list, in full runs at $(k,p)=(17,173)$ ($1{,}266{,}310{,}054$ orbits), $(14,113)$, $(14,157)$, $(14,251)$, $(15,269)$, $(15,317)$. The lists of covers with at most 16 classes at twelve more $k=17$ primes (179 to 337) have the stored SHA-256 values.
+- **Speed (§6).** Exact: $18$–$27$ times fewer nodes and $7$–$15$ times less time at $(14,251)$, $(15,269)$, $(15,317)$; no time gain at $(17,173)$. Estimated at $k=17$: $15$–$60$ times fewer nodes for $p\ge251$, and $10$–$25$ times less CPU for $250\le p\le500$, $40$–$60$ times for $p\ge600$. Not the $100\times$ hoped for.
+- **Cost model (§7, heuristic).** The gate set for the target $\sum\ln p>633.495551$ drops from about $840$ to about $22$ CPU-years; for Silver's target $540.69$ from about $310$ to about $10$.
+- **Not done.** No comparison with Silver's own engine (its source is not published). No full $\le17$-class comparison at $p=251$, $269$, $277$ (§5). Gate runs with the new generator are reported in their own notes.
 
 ## 1. Setting
 
@@ -161,15 +165,100 @@ Notation: `L[0..d]` the selection, `idx[j][c]` the position of class $c$ in the 
 
 ## 5. Validation (computed)
 
-VALIDATION_PLACEHOLDER
+All runs below use the frozen source (`engine17.c`, SHA-256 `4c44807c…d7b36a`) with default settings ($D=2$, four rounds per node), in resumable shards, 4 jobs on 4 cores. "Agree" means: the same number of covers, the same count by size, the same order-independent fingerprint of the orbit-canonical forms of **all** covers (128-bit sum and 64-bit xor of a mix of each canonical tuple; `covhash.c`), and the same SHA-256 of the sorted list of canonical forms of the covers kept (all of them for $k=14,15$; those with at most 16 classes for $k=17$, $p=173$). Both generators print one cover per unit orbit, and `covhash` computes the canonical form itself, so the comparison does not depend on which representative a generator prints. Records: `results/compare_*.json`.
+
+**Full comparison with `covergen.c` (orderly build), exact.**
+
+| $(k,p)$ | orbits | nodes, new | nodes, old | ratio | shard wall s, new / old |
+| --- | --- | --- | --- | --- | --- |
+| $(17,173)$ | $1{,}266{,}310{,}054$ | $4{,}039{,}936{,}839$ | $17{,}135{,}297{,}971$ | $4.2$ | $11{,}201$ / $11{,}924$ |
+| $(14,113)$ | $3{,}142{,}673$ | $11.7\text{M}$ | $34.3\text{M}$ | $2.9$ | $17$ / $20$ |
+| $(14,157)$ | $29{,}653{,}827$ | $85.3\text{M}$ | $333\text{M}$ | $3.9$ | $158$ / $207$ |
+| $(14,251)$ | $2{,}253{,}938$ | $135.7\text{M}$ | $2{,}510\text{M}$ | $18$ | $120$ / $871$ |
+| $(15,269)$ | $6{,}153{,}299$ | $593\text{M}$ | $14{,}137\text{M}$ | $24$ | $729$ / $7{,}150$ |
+| $(15,317)$ | $419{,}992$ | $1{,}300\text{M}$ | $35{,}503\text{M}$ | $27$ | $1{,}440$ / $21{,}371$ |
+
+All six agree. At $(17,173)$ the sizes are $14/15/16/17$: $1{,}305$ / $384{,}138$ / $35{,}772{,}293$ / $1{,}230{,}152{,}318$, as in `gates.md`, and the SHA-256 of the sorted canonical list of the $36{,}157{,}736$ covers with at most 16 classes is `780c6736…d9c1d98b`, the value stored from the earlier run (`silver/gates/results/summary.json`). **This is the full exact match at a $k=17$ prime that the speed claims rest on.** The wall times include hashing, sorting and four jobs sharing the machine; at $(17,173)$ nearly every node is on the way to a cover and the time is spent on leaves, so there is no time gain there.
+
+**Capped runs at twelve more $k=17$ primes, against stored references.** With `E17_KMAX=16` the engine lists the minimal covers with at most 16 classes (Theorem 5 with $K=16$). We compared the SHA-256 of the sorted canonical list with (i) our own earlier `covergen.c` lists where we have them and (ii) the SHA-256 prefix and the counts by size printed on Silver's certificate pages (`silver-audit-gates.md`; his data are untrusted, and here they are only a second reference). Record: `results/capped16_check.json` (`check_refs.py`).
+
+| $p$ | orbits, $\le16$ classes | nodes | equals our list | equals his page |
+| --- | --- | --- | --- | --- |
+| 179 | $4{,}517{,}983$ | $2.75\cdot10^{7}$ | yes | yes |
+| 197 | $9{,}469{,}889$ | $6.00\cdot10^{7}$ | yes | yes |
+| 211 | $5{,}412{,}429$ | $8.67\cdot10^{7}$ | yes | yes |
+| 251 | $1{,}273{,}316$ | $1.59\cdot10^{8}$ | yes | yes |
+| 269 | $734{,}529$ | $2.33\cdot10^{8}$ | yes | yes |
+| 277 | $6{,}263{,}956$ | $9.39\cdot10^{8}$ | no stored list | yes |
+| 281 | $577{,}050$ | $5.67\cdot10^{8}$ | no stored list | yes |
+| 283 | $1{,}452{,}344$ | $5.62\cdot10^{8}$ | no stored list | yes |
+| 311 | $796{,}881$ | $1.84\cdot10^{9}$ | no stored list | yes |
+| 313 | $272{,}231$ | $1.56\cdot10^{9}$ | no stored list | yes |
+| 317 | $117{,}914$ | $1.12\cdot10^{9}$ | no stored list | yes |
+| 337 | $66{,}992$ | $1.67\cdot10^{9}$ | no stored list | yes |
+
+**What was not done.** A full run ($\le17$ classes) of the new engine at $p=251$, $269$ or $277$ compared cover by cover with the production gate runs: those runs kept counts and cascade outputs, not cover lists, so the comparison would need the old generator again ($86$ CPU-h at 277). Partial evidence at 277: root child 5 was run in full with both generators on a pre-freeze build (same pruning rules), $2{,}206$ orbits, identical fingerprints, $324{,}506{,}916$ nodes in $224.8$ s against $1.85\cdot10^{6}$ nodes in $3.1$ s.
+
+**Tests.** `test_engine17.py` (12 tests): brute force at small $(k,p)$; equality with `covergen.c` plain and orderly; one cover per orbit for every $D$ and every weight schedule; union of shards; `E17_KMAX`; fixed-width builds; `covhash` against `gate251/cover_canon.c`; probe mode; the gate pipeline of `run_gate_e17.sh` against the `covergen.c` pipeline at $(8,67)$ with a negative control at $(7,43)$; vector and scalar builds give the same tree; `E17_CHECK=1` recomputes weights and gains from scratch at every node.
 
 ## 6. Speed (computed; Knuth figures heuristic)
 
-SPEED_PLACEHOLDER
+**Exact, both generators run in full** (§5): the node ratio is $4$ at $(17,173)$ and $18$–$27$ at $(14,251)$, $(15,269)$, $(15,317)$; the wall-time ratio is $1.06$, $7.3$, $9.8$ and $14.8$ at these four. These are the only speed figures here that are *computed*. They include hashing and sorting of the output, which is the same work for both.
+
+**Estimates at $k=17$ (heuristic).** For the new engine each of 1500 random probes descends to the first node with 7 selected classes and then runs the exact search below it, timed (`E17_PROBE_DEPTH=7`); weighting by the branching factors gives unbiased estimates of both the node count and the CPU time of the whole tree (`results/rate_e17.txt`, generic build, 4 jobs on 4 cores). For `covergen.c` (orderly build) the node count is a plain Knuth estimate from 3000 probes (`results/knuth_old_k17.txt`) and the time per node comes from an exact search capped at $3\cdot10^{7}$ nodes (`results/rate_old_k17.txt`). Standard errors of the node estimates are $15$–$35\%$; one prime can be off by a factor of 2.
+
+| $p$ | nodes, old | nodes, new | ratio | µs/node old / new | level one CPU-h, old | new | ratio |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 251 | $9.6\cdot10^{10}$ | $4.3\cdot10^{9}$ | 22 | 0.38 / 0.94 | 10 | 1.1 | 9 |
+| 277 | $8.7\cdot10^{11}$ | $2.2\cdot10^{10}$ | 39 | 0.42 / 1.09 | 101 | 6.8 | 15 |
+| 317 | $6.1\cdot10^{11}$ | $3.9\cdot10^{10}$ | 15 | 0.51 / 1.23 | 86 | 13.5 | 6 |
+| 359 | $1.8\cdot10^{12}$ | $3.1\cdot10^{10}$ | 59 | 0.58 / 1.41 | 296 | 12.2 | 24 |
+| 401 | $9.6\cdot10^{12}$ | $2.6\cdot10^{11}$ | 38 | 0.76 / 1.50 | 2,022 | 106 | 19 |
+| 431 | $4.8\cdot10^{12}$ | $1.8\cdot10^{11}$ | 26 | 0.90 / 1.40 | 1,203 | 72 | 17 |
+| 503 | $1.8\cdot10^{13}$ | $4.0\cdot10^{11}$ | 44 | 0.97 / 1.53 | 4,772 | 172 | 28 |
+| 601 | $1.3\cdot10^{14}$ | $2.3\cdot10^{12}$ | 55 | 1.34 / 1.76 | 47,749 | 1,140 | 42 |
+| 719 | $2.2\cdot10^{14}$ | $6.5\cdot10^{12}$ | 33 | 1.85 / 1.63 | 111,099 | 2,919 | 38 |
+| 829 | $1.2\cdot10^{15}$ | $3.7\cdot10^{13}$ | 34 | 2.32 / 1.77 | 805,219 | 17,923 | 45 |
+| 937 | $3.4\cdot10^{15}$ | $9.1\cdot10^{13}$ | 38 | 2.95 / 1.76 | 2,808,253 | 44,136 | 64 |
+
+Checks of the estimates against exact figures: the production run at $p=277$ had $6.50\cdot10^{11}$ `covergen` nodes in about $86$ CPU-h (`gate277.md`; estimate $8.7\cdot10^{11}$ and $101$); at $p=173$ the new engine has exactly $4.04\cdot10^{9}$ nodes (stratified estimate $2.5\pm0.6\cdot10^{9}$, plain Knuth $2.0\pm0.8\cdot10^{9}$: both low, the tree has a heavy tail).
+
+**Reading.** The new tree is $15$–$60$ times smaller (about $35$ on average) for $p\ge251$. A node of the new engine costs two to three times more than a node of `covergen.c` at $p\approx300$ (four weight rounds, each a top-$s$ scan), and less from $p\approx700$ on, where `covergen.c` slows down (its node cost grows with $p$, the vector scans grow more slowly). So the time gain grows with $p$: about $10$–$25\times$ for $250\le p\le500$ and $40$–$60\times$ for $p\ge600$. **This falls short of the $\ge100\times$ in nodes that the task hoped for.** Where the rest might be: §8 (the linear-programming limit is about $4\times$ fewer nodes on the test slice).
+
+**Which rule gives what** (exact node counts on the slice `E17_PATH=3,3,3` at $p=401$, 76 covers, wider than the slice of §8): unit weights and $D=2$: $1.086\cdot10^{8}$ nodes, 95 s; one round per node: $3.95\cdot10^{7}$, 75 s; two: $2.58\cdot10^{7}$, 68 s; four (default): $1.71\cdot10^{7}$, 66 s. The remaining factor against `covergen.c` comes from the second orbit level and the nogood propagation (at $p=251$, unit weights: $D=1$ gives $5.3\cdot10^{10}$ nodes, $D=2$ gives $2.2\cdot10^{10}$; `covergen.c` orderly $9.6\cdot10^{10}$).
 
 ## 7. Cost model for the gate set (heuristic)
 
-COST_PLACEHOLDER
+`gate_cost.py` redoes the cost model of `midp17/gate_scenario.py` and `k17/gate_set.py` with the new generator. Cost of a gate $=$ level one $+$ cascade.
+
+- Level one, new: the timed stratified estimate where we ran one (13 primes, §6); elsewhere the plain Knuth estimate of the new tree (`results/knuth_e17_k17.txt`, 150 primes, 2000 probes each) times $1.22$ (the geometric mean of stratified over plain at the 13 primes), times the seconds per node interpolated in $p$.
+- Level one, old: Knuth estimate of the orderly `covergen.c` tree times its measured seconds per node.
+- Cascade: $250$ µs per base ($282$ at $p=251$, $223$ at $p=277$ in production), with the base counts of `results/bases_k17.txt`: ours where we have them, else the row totals of Silver's pages (untrusted, and an over-count by his repeat factor). For the mid-range primes below 173 the sampled model of `gate_scenario.py` is used.
+- Pool and greedy choice as in `gate_scenario.py`: cheapest cost per $\ln p$ first, until $\sum\ln p$ exceeds the target.
+
+| target $\sum\ln p$ | gates | largest $p$ | level one old | level one new | cascade | total old | total new |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| $633.495551$ (ours) | 106 | 863 | $7.33\cdot10^{6}$ | $1.50\cdot10^{5}$ | $4.2\cdot10^{4}$ | $7.37\cdot10^{6}$ CPU-h (841 CPU-years) | $1.92\cdot10^{5}$ CPU-h (**21.9 CPU-years**) |
+| $540.69$ (Silver's) | 91 | 773 | $2.72\cdot10^{6}$ | $6.7\cdot10^{4}$ | $1.9\cdot10^{4}$ | $2.74\cdot10^{6}$ CPU-h (313 CPU-years) | $8.5\cdot10^{4}$ CPU-h (**9.8 CPU-years**) |
+
+By band, for the target $633.495551$ (CPU-h):
+
+| primes | gates | level one old | level one new | cascade |
+| --- | --- | --- | --- | --- |
+| below 173 | 6 | 0 | 0 | 24,525 |
+| 173–311 | 24 | 1,135 | 193 | 16,820 |
+| 313–401 | 15 | 13,586 | 926 | 213 |
+| 409–503 | 17 | 91,177 | 3,155 | 5 |
+| 509–601 | 14 | 428,396 | 11,562 | 0 |
+| 607–719 | 18 | 1,802,977 | 46,865 | 0 |
+| 727–863 | 12 | 4,995,175 | 87,334 | 0 |
+
+**Reading (heuristic).**
+
+- The whole gate set drops from about $840$ to about $22$ CPU-years ($38\times$) for our target and from about $310$ to about $10$ CPU-years for Silver's. Still far beyond 4 cores (5.5 and 2.4 years of wall time), within reach of a few hundred cores for a few weeks.
+- Three quarters of the new cost is level one at $p>600$. Below $p=313$ the cascade is $99\%$ of the cost, and the new generator changes nothing there.
+- Cheapest unclosed gates with the new generator (total CPU-h): 359: 13, 353: 24, 317: 27, 337: 32, 349: 34, 347: 35, 373: 40, 409: 55, 281: 59, 313: 68.
+- Caveats: every tree size above 1021 would be extrapolated (none is needed for these targets); a Knuth estimate can be off by a factor of 2 for one prime; the times were taken on this machine with a generic build; in the band 173–311 the level-one time is dominated by printing covers, which the node-based model undercounts (at $p=173$ the full run took $3.1$ CPU-h against an estimate of $0.2$); and nothing says that a gate not yet run closes.
 
 ## 8. Failed or limited routes (kept)
 

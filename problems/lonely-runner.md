@@ -977,6 +977,13 @@ See `notes/lonely-runner/asymptotic17.md`.
 - **Coordinator review (2026-12-05):** totals re-summed independently, 31 sampled bases re-verified, and a second shard (612) regenerated with identical output; see §2.2 of the note.
 - **Details:** `notes/lonely-runner/gate277.md`, `gate277/results/`.
 
+**A faster level-one generator, `engine17.c`** (2026-12-05; draft, not reviewed). A new generator with a weighted gain bound (Silver's bounds (B) and (E), re-proved; our own inherited integer weights) and a depth-2 orbit-canonical form with nogood propagation (our generalisation of Toner's Lemma B.1). `covergen.c` is unchanged.
+- **Proved:** completeness and one cover per unit orbit, for every depth and every choice of weights (Theorem 5 of the note).
+- **Computed:** identical orbit sets to `covergen.c` (fingerprint of all covers and SHA-256 of sorted canonical lists) in full runs at $(k,p) = (17,173)$ with $1{,}266{,}310{,}054$ orbits, $(14,113)$, $(14,157)$, $(14,251)$, $(15,269)$, $(15,317)$; the lists with at most 16 classes at twelve more $k = 17$ primes match the stored hashes. Exact speed: $18$–$27$ times fewer nodes and $7$–$15$ times less time at $(14,251)$, $(15,269)$, $(15,317)$; no time gain at $(17,173)$.
+- **Heuristic:** at $k = 17$, $15$–$60$ times fewer nodes for $p \ge 251$; level-one CPU about $10$–$25$ times less for $250 \le p \le 500$ and $40$–$60$ times less for $p \ge 600$. The gate set for $\sum \ln p > 633.495551$ drops from about $840$ to about $22$ CPU-years (Silver's target $540.69$: about $310$ to about $10$). Below $p = 313$ the cascade dominates and nothing changes.
+- **Not done:** Silver's engine source is not in his archive, so there is no comparison with it; the hoped-for $100\times$ was not reached.
+- **Details:** `notes/lonely-runner/engine17.md`, `engine17/`.
+
 **Structural lemmas** (`notes/lonely-runner/structure.md`):
 
 - **Lemma S (proved).** For a prime $k+2 \le p \le 2k+1$, a tuple is improper at level one iff its $\pm$ classes cover all $(p-1)/2$ classes. This gives tiny level-one sets at the smallest primes; for $k = 17$ the orbit counts are 1430, 728, 40, 8 at $p = 19, 23, 29, 31$. Allikvere has the same lemma for $k = 15$; ours was derived before we read it.

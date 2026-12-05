@@ -1,18 +1,18 @@
 """Cost model for the LRC(17) gate set with engine17 as level-one generator (heuristic).
 
 Cost of a gate p = level one + cascade:
-  level one, new  = N_new(p) * t_new(p)          N_new: Knuth estimate of the engine17 tree
-                                                 (results/knuth_e17_k17.txt, default settings);
-                                                 t_new(p) = seconds per node, a straight line in p
-                                                 fitted to the timed exact slices of results/rate_e17.txt
-  level one, old  = N_old(p) / RATE_OLD          N_old: Knuth estimate of covergen's orderly tree
-                                                 (results/knuth_old_k17.txt where measured, else
-                                                 k17/knuth_k17.txt / ORDERLY_FACTOR), RATE_OLD nodes/s
-  cascade         = bases(p) * CASC_US           bases: results/bases_k17.txt (our own counts where we
-                                                 have them, else Silver's row totals read from his
-                                                 pages, which over-count by his repeat factor);
-                                                 for the mid primes below 173 the sampled cascade
-                                                 model of midp17/gate_scenario.py is used instead.
+  level one, new  = N_new(p) * t_new(p)   N_new: stratified timed probes (results/rate_e17.txt) where run,
+                                          else the plain Knuth estimate (results/knuth_e17_k17.txt) times the
+                                          mean ratio stratified/plain; t_new = seconds per node of the timed
+                                          probes, interpolated in p
+  level one, old  = N_old(p) * t_old(p)   N_old: Knuth estimate of covergen's orderly tree
+                                          (results/knuth_old_k17.txt where measured, else
+                                          k17/knuth_k17.txt / ORDERLY_FACTOR); t_old from results/rate_old_k17.txt
+  cascade         = bases(p) * CASC_US    bases: results/bases_k17.txt (our own counts where we
+                                          have them, else Silver's row totals read from his
+                                          pages, which over-count by his repeat factor);
+                                          for the mid primes below 173 the sampled cascade
+                                          model of midp17/gate_scenario.py is used instead.
 Pool, as in midp17/gate_scenario.py: the mid-range primes whose every sampled base closed, and the
 J-empty candidates p >= 313.  Greedy by (new total cost) / ln p until sum ln p > target.
 
@@ -31,63 +31,71 @@ sys.path.insert(0, os.path.join(LR, "k17"))
 sys.path.insert(0, os.path.join(LR, "midp17"))
 import gate_set as GS  # noqa: E402
 
-RATE_OLD = 2.1e6        # covergen orderly build, nodes/s (shard 233 at p = 277: 624.3M nodes in 297.5 CPU-s)
 ORDERLY_FACTOR = 6.0    # knuth_k17.txt is the non-orderly tree; orderly is 5.9-6.7 times smaller (problem file, Approach 14)
 CASC_US = 250.0         # expand + xcascq + re-checks per base: 282 us at p = 251, 223 us at p = 277 (production runs)
-LEAF_US = 1.5           # engine17 per printed cover: canonical test, minimality test, printing (measured at p = 173)
 
 
-def table(name, cols):
+def rows(name):
     out = {}
-    path = os.path.join(HERE, "results", name)
-    if not os.path.exists(path):
-        return out
-    for l in open(path):
+    for l in open(os.path.join(HERE, "results", name)):
         if l.startswith("#") or not l.strip():
             continue
         a = l.split()
-        out[int(a[0])] = [float(x) if i < cols - 1 else x for i, x in enumerate(a[1:cols])] if cols else a[1:]
+        out[int(a[0])] = a[1:]
     return out
 
 
-def linfit(xs, ys):
-    n = len(xs)
-    mx, my = sum(xs) / n, sum(ys) / n
-    b = sum((x - mx) * (y - my) for x, y in zip(xs, ys)) / sum((x - mx) ** 2 for x in xs)
-    return my - b * mx, b
+def interp(tab):
+    """piecewise-linear in p, constant outside the measured range"""
+    xs = sorted(tab)
+
+    def f(p):
+        if p <= xs[0]:
+            return tab[xs[0]]
+        if p >= xs[-1]:
+            return tab[xs[-1]]
+        for a, b in zip(xs, xs[1:]):
+            if a <= p <= b:
+                return tab[a] + (tab[b] - tab[a]) * (p - a) / (b - a)
+    return f
 
 
 def load():
-    kn_new = {p: v[0] for p, v in table("knuth_e17_k17.txt", 4).items()}
-    kn_old_meas = {p: v[0] for p, v in table("knuth_old_k17.txt", 4).items()}
+    kn_plain = {p: float(v[0]) for p, v in rows("knuth_e17_k17.txt").items()}
+    timed = {p: (float(v[0]), float(v[1])) for p, v in rows("rate_e17.txt").items()}      # nodes, seconds
+    kn_old_meas = {p: float(v[0]) for p, v in rows("knuth_old_k17.txt").items()}
+    old_rate = {p: float(v[0]) for p, v in rows("rate_old_k17.txt").items()}
     kn_old_plain, tau = GS.load(17)
-    rate = table("rate_e17.txt", 4)        # p nodes seconds label
-    a, b = linfit(list(rate), [v[1] / v[0] for v in rate.values()])
-    bases = {}
-    for l in open(os.path.join(HERE, "results", "bases_k17.txt")):
-        if l.startswith("#") or not l.strip():
-            continue
-        f = l.split()
-        bases[int(f[0])] = (float(f[1]), float(f[2]), f[3])     # bases, orbits, source
-    return kn_new, kn_old_meas, kn_old_plain, tau, (a, b), bases
+    bases = {p: (float(v[0]), float(v[1]), v[2]) for p, v in rows("bases_k17.txt").items()}
+    return kn_plain, timed, kn_old_meas, old_rate, kn_old_plain, tau, bases
 
 
 def main():
     targets = [float(x) for x in sys.argv[1:]]
-    kn_new, kn_old_meas, kn_old_plain, tau, (ra, rb), bases = load()
-    t_new = lambda p: max(ra + rb * p, 0.3e-6)
-    print(f"rate fit: t_new(p) = {ra * 1e6:.3f} us + {rb * 1e6:.5f} us * p   (t_new(277) = {t_new(277) * 1e6:.2f} us, t_new(503) = {t_new(503) * 1e6:.2f} us, t_new(719) = {t_new(719) * 1e6:.2f} us)")
-    # power laws for primes beyond the measured range
-    big = sorted(p for p in kn_new if p >= 400)
-    eb, ea = GS.fit(big, [kn_new[p] for p in big])
+    kn_plain, timed, kn_old_meas, old_rate, kn_old_plain, tau, bases = load()
+    t_new = interp({p: sec / n for p, (n, sec) in timed.items()})
+    t_old = interp({p: 1.0 / r for p, r in old_rate.items()})
+    # the stratified timed estimates are larger than the plain Knuth estimates on average: correct the latter
+    common = sorted(set(timed) & set(kn_plain))
+    corr = math.exp(sum(math.log(timed[p][0] / kn_plain[p]) for p in common) / len(common))
+    print("seconds per node, engine17: " + "  ".join(f"{p}:{timed[p][1] / timed[p][0] * 1e6:.2f}us" for p in sorted(timed)))
+    print("seconds per node, covergen: " + "  ".join(f"{p}:{1e6 / old_rate[p]:.2f}us" for p in sorted(old_rate)))
+    print(f"stratified / plain Knuth estimate of the engine17 tree, geometric mean over {len(common)} primes: {corr:.2f}")
+    print("level-one CPU-h at the timed primes (old = Knuth nodes / rate, new = timed stratified probes) and ratio:")
+    for p in sorted(timed):
+        if p in kn_old_meas:
+            o, n = kn_old_meas[p] * t_old(p) / 3600, timed[p][1] / 3600
+            print(f"   {p:5d}  nodes old/new {kn_old_meas[p]:.2e}/{timed[p][0]:.2e} = {kn_old_meas[p] / timed[p][0]:5.0f}   CPU-h old/new {o:12,.0f}/{n:10,.1f} = {o / n:5.0f}")
+    big = sorted(p for p in kn_plain if p >= 400)
+    eb, ea = GS.fit(big, [kn_plain[p] * corr for p in big])
     ob = sorted(p for p in kn_old_plain if p >= 800)
     fb, fa = GS.fit(ob, [kn_old_plain[p] for p in ob])
-    print(f"fit over {big[0]}..{big[-1]}: N_new ~ exp({ea:.2f}) p^{eb:.2f};   ratio N_old(orderly, measured) / N_new at the primes with both:")
-    both = sorted(set(kn_old_meas) & set(kn_new))
-    print("   " + "  ".join(f"{p}:{kn_old_meas[p] / kn_new[p]:.0f}" for p in both))
+    kn_new = dict(kn_plain)
 
     def n_new(p):
-        return kn_new[p] if p in kn_new else math.exp(ea) * p ** eb
+        if p in timed:
+            return timed[p][0]
+        return kn_plain[p] * corr if p in kn_plain else math.exp(ea) * p ** eb
 
     def n_old(p):
         if p in kn_old_meas:
@@ -124,8 +132,8 @@ def main():
             kind = "J-empty candidate"
         else:
             continue
-        l1n = (n_new(p) * t_new(p) + orbits(p) * LEAF_US * 1e-6) / 3600
-        l1o = n_old(p) / RATE_OLD / 3600
+        l1n = n_new(p) * t_new(p) / 3600
+        l1o = n_old(p) * t_old(p) / 3600
         c = casc_h(p)
         pool.append(dict(p=p, kind=kind, l1_new=l1n, l1_old=l1o, casc=c, new=l1n + c, old=l1o + c, extrap=p not in kn_new))
     pool.sort(key=lambda d: d["new"] / math.log(d["p"]))
