@@ -87,11 +87,11 @@ For fixed $\nu$ the cut applies for some $w$ iff the linear program "$0\le z_x\l
 
 Each node carries weights $w$ on its uncovered times and the gains $g_w(x)$ for all classes.
 
-- **Root.** $w\equiv256$ on $U$.
+- **Root.** $w\equiv32$ on $U$. Weights are 8-bit integers in $[0,254]$.
 - **Child.** The child of $x_j$ inherits the parent's final weights, with the newly covered times set to $0$; the gains are updated by subtracting those weights from the gains of the classes covering them.
 - **Round.** Let $Y$ be the $s$ classes of largest gain (ties to the smaller class) and $c(t)$ the number of classes of $Y$ covering $t$. Then $w(t)\leftarrow w(t)+\lfloor w(t)/2^{a}\rfloor+1$ if $c(t)=0$, and $w(t)\leftarrow w(t)-\lfloor w(t)/2^{b}\rfloor$ if $c(t)\ge2$ (defaults $a=3$, $b=4$). After a round, (B) and (E) are applied again.
 - **Schedule.** `E17_WIT` rounds at every node with $s\ge$ `E17_WMINS`, and `E17_WTOP` rounds at nodes with at most `E17_DTOP` selected classes (defaults 4, 3, 30, 4).
-- **Cap.** If a weight exceeds $2^{20}$, all weights are halved (rounded up) and the gains recomputed. With $m\le341$ covered times per class, gains stay below $2^{30}$, so 32-bit gains and 64-bit sums cannot overflow.
+- **Cap.** A weight that would exceed $254$ is set to $254$, and at the end of that round all weights are halved (rounded up) and the gains recomputed. Any such change is just another choice of integer weights, so Lemma 2 still applies. The program refuses to start unless $254\,m<2^{16}$ ($m$ the number of times a class covers; $m\le56$ for $k=17$, $p\le1021$), so the gains fit 16 bits; sums are 64-bit.
 
 The round is a multiplicative-weights step for the linear program of §3.2: $Y$ is the best reply to $w$, and $1-c(t)$ is a supergradient of $w(U)-\mathrm{Top}_s$. Why inherit: the multipliers of a child are close to those of its parent, so a few rounds per node behave like many rounds along the path. Two things we measured (§6, §8): with the weights fixed at $w\equiv1$ the engine is the unit bound; and rounds applied only "when the node is close to the cut" make the tree **larger** than no rounds at all, because the inherited weights go stale.
 
@@ -197,7 +197,7 @@ All of these were measured on the fixed slice "root child 3, then children 3, 3,
 | `run_compare.sh`, `combine_fp.py` | full comparison of `engine17.c` with `covergen.c` in resumable shards |
 | `run_gate_e17.sh` | the gate pipeline of `gate251/run_gate251.sh` with the generator replaced |
 | `scan_knuth.sh`, `gate_cost.py`, `make_bases.py` | tree-size scans and the cost model of §7 |
-| `test_engine17.py` | 11 tests (about 6 min) |
+| `test_engine17.py` | 12 tests (about 6 min) |
 | `results/` | scans, timings, comparison records |
 
 Build: `gcc -O3 -march=native [-DWFIX=n] -o engine17 engine17.c -lm`, with $n=\lceil((p-1)/2+1)/64\rceil$ for a fixed-width build. The vector paths need AVX-512BW; without it the scalar paths are compiled and give the same tree.
