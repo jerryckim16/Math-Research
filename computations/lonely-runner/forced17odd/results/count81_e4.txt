@@ -1,0 +1,3 @@
+mode 21: cover=259506531 with look=87289044
+digits p=3 E=4 A=6 look=0 fixed=1 split=-1 part=0/1: L1=3 L2=289 L3=144486 L4=183026898 L5=0 L6=0 csp=573801791
+digits p=3 E=4 A=6 look=0 fixed=1 split=-1 part=0/1: L1=3 L2=28 L3=9009 L4=87289044 L5=0 L6=0 csp=268723521

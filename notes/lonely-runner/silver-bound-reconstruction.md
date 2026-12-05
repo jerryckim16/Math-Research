@@ -27,7 +27,7 @@ Labels follow `README.md`: **proved**, **computed (exact)**, **numerically cross
 | the same from the plain flag bound $686.6029$ as prior (no relation-rank input) | closes at $T=581$: gate target $564.678781$ | same |
 | the same with $D=4\operatorname{lcm}(2,\ldots,18)$ (forced $2^6$) | closes at $T=582$: gate target $564.292486$. A larger divisor does not help here | same, plus `forced-divisor17.md` |
 | **Lemma F (refined waste inequality), new 2026-12-06, reviewed** | the forced divisor enters the bound for the gcd of a class: $(k-1)\ln d<B-T+\sum_{p\mid D}\beta_p(k)\ln p$, with at most $3\ln2+\ln3$ in place of $\ln D$ for $D=\operatorname{lcm}(2,\ldots,18)$ | **proved** (§5.4); brute-force checked |
-| **Theorem C′ with Lemma F** (§6.4), reviewed | every chain now reaches the floor: $T=571.43$. **Gate target $555.108781$** with $D=\operatorname{lcm}(2,\ldots,18)$; **$553.029339$** with $D_7=2^7\cdot3^2\cdot5\cdot7\cdot11\cdot13\cdot17$ (forced $2^7$, `forced-divisor17.md`); $550.832115$ **conditional on $3^4\mid\prod v$** (under review, PR #132) | **proved** given the same inputs and the divisor named: $2^7$ is on main (computed, no hypotheses), $3^4$ is not; computed in exact and interval arithmetic |
+| **Theorem C′ with Lemma F** (§6.4), reviewed | every chain now reaches the floor: $T=571.43$. **Gate target $555.108781$** with $D=\operatorname{lcm}(2,\ldots,18)$; **$553.029339$** with $D_7=2^7\cdot3^2\cdot5\cdot7\cdot11\cdot13\cdot17$ (forced $2^7$, `forced-divisor17.md`); **$550.832115$** with $2^7\cdot3^4\cdot5\cdot7\cdot11\cdot13\cdot17$ (forced $3^4$, computed and reviewed, `forced-divisor17-odd.md`) | **proved** given the same inputs and the divisor named: $2^7$ is on main (computed, no hypotheses), $3^4$ is not; computed in exact and interval arithmetic |
 | floor of this code | with $\Psi$ bounded on a grid of 2000 cells, $\ln\prod v<571.4216$ is the best any chain can give ($T>571.42$). This is partly an artefact of the grid: the referee's floating-point runs give about $571.409$ with 6000 cells and $571.4045$ with 20000, so the true floor of the scenario table is about $0.02$ lower | computed (exact) for 2000 cells; the finer values are floating point, not proved |
 | Silver's claim, for comparison | $561.98$ with $D_2$: target $540.69$, conditional on his 91 gates | from his paper; not verified |
 | Theorems K, P, P1, Lemma PB | not stated anywhere in the archive | **not reconstructed** |
@@ -380,7 +380,7 @@ Proposition 6.1 and Theorem C are unchanged except that $\Delta^{(\sigma)}$ depe
 
 - With $D=\operatorname{lcm}(2,\ldots,18)$ (proved): **$555.108781$**.
 - With $D_7$: **$553.029339$**. This needs $2^7\mid\prod v$, which is on the main branch as computed, with no hypotheses (`forced-divisor17.md`, Theorem 3).
-- With $2^7\cdot3^4$: $550.832115$, **conditional on $3^4\mid\prod v$**. That divisibility is still under review (PR #132) and is not on the main branch; until it is, this number is not a target.
+- With $2^7\cdot3^4$: $550.832115$. This uses $3^4\mid\prod v$, computed in `forced-divisor17-odd.md` (reviewed 2026-12-05; merged after this section was first written, when it was still conditional).
 
 Observations.
 
