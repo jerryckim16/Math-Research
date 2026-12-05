@@ -1,0 +1,34 @@
+{
+ "all_shards_present_and_counts_consistent": true,
+ "engines_agree": true,
+ "new": {
+  "canon_kept_lines": 2253938,
+  "canon_kept_sha256": "bfe0771297aed1627b5683d2a8576854f02f7f13958162b7b40afff55eb30d27",
+  "covers_reported": 2253938,
+  "lines": 2253938,
+  "missing": [],
+  "nodes": 135703200,
+  "seconds": 120,
+  "sizes": {
+   "13": 1226,
+   "14": 2252712
+  },
+  "sum": "61f7f5c9d5952680664a198ff91a4e59",
+  "xor": "77a595d937b6eedb"
+ },
+ "old": {
+  "canon_kept_lines": 2253938,
+  "canon_kept_sha256": "bfe0771297aed1627b5683d2a8576854f02f7f13958162b7b40afff55eb30d27",
+  "covers_reported": 2253938,
+  "lines": 2253938,
+  "missing": [],
+  "nodes": 2510093922,
+  "seconds": 871,
+  "sizes": {
+   "13": 1226,
+   "14": 2252712
+  },
+  "sum": "61f7f5c9d5952680664a198ff91a4e59",
+  "xor": "77a595d937b6eedb"
+ }
+}
