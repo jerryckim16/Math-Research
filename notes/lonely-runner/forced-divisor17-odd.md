@@ -180,7 +180,29 @@ The root cases for $3^5$ are a coordinate $\equiv 9$, $27$ or $81$. One subtree 
 
 ## 6. Plan and cost estimate for $2^8$
 
-To be written in a follow-up; a sample of the $E = 8$ lifting tree is running to calibrate the estimate.
+Not run, as instructed; the $2^7$ step is being run by another session and is not touched here. What follows is a **heuristic** estimate from small samples made with the unchanged `lift3` of `forced17/`, in a scratch directory.
+
+**Measured for $E = 8$.**
+
+- The chain to $M = 64$ is immediate: $1, 1, 1, 1, 2, 197$ orbits at $M = 2, \dots, 64$ (for $E = 5, 6, 7$ the list at 64 has $7, 36, 104$).
+- Step $64 \to 128$ on every 10th parent (20 of 197): $6.0\cdot10^7$ DFS nodes, 282 CPU-s, 1,876,943 distinct children. So the full step costs about 50 CPU-min, and the list at 128 has between $1.9\cdot10^6$ and $1.9\cdot10^7$ orbits, depending on how much the children of different parents coincide. At $E = 7$ the list at 128 has 758,746 orbits.
+- Step $128 \to 256$: a first sample of 470 parents (every 4000th of the sample list) did not finish in 90 min on a shared core and was stopped. Twelve single parents spread over the list, each capped at $3\cdot10^7$ DFS nodes: eleven took between $6$ and $3\cdot10^5$ DFS nodes (under 0.5 s), and one, a node with only 12 elements, hit the cap after 40 s. The cost is heavy-tailed and dominated by the nodes with few elements, which leave several coordinates free. In the sample list 0.9% of the nodes have at most 13 elements, 4.3% have 14, 18% have 15, 40% have 16 and 37% have 17.
+
+**Estimate.** Even counting the capped parent at its cap, the mean is at least 3.4 CPU-s per parent, against 0.3 s at $E = 7$. With $2\cdot10^6$ to $2\cdot10^7$ parents, the step $128 \to 256$ at $E = 8$ costs **at least $2\cdot10^3$ to $2\cdot10^4$ CPU-h**, and probably several times more, since the capped parent is only a lower bound and twelve parents are a very small sample. That is one to two orders of magnitude above the 65 CPU-h estimated for $E = 7$, and too much for one machine.
+
+**Plan.**
+
+1. *Wait for $2^7$.* Its actual cost and the size of its list at 256 calibrate everything below; the $E = 7$ estimate itself has a factor-3 uncertainty (`forced-divisor17.md` §5).
+2. *Do not lift the few-element nodes directly.* The expensive parents are the nodes with few elements. Two remedies, both sound:
+   - split such a node into its completions by one further class mod 128 (a case split on a free coordinate, in the spirit of the root cases of Lemma N), so that every parent has at least 16 elements;
+   - or filter first with the direct CSP: a node of 128 without an extension to $\mathcal S(512)$ can be dropped (as in `forced-divisor17.md` §3.3 for $256 \to 512$). Measured there: 0.16 s per 17-element node and about 7 s per 15-element node for the double step, so this only pays if most nodes are infeasible.
+3. *Add a look-ahead to the tree.* The capacity condition of §2 (Lemma C) is a necessary condition on a partial cover: for $p = 2$ every time of level $b$ needs two candidate coordinates for its two lifts, and coordinates not yet in the node count as candidates for everything. At $p = 3$ this look-ahead cut the level-81 list from $1.09\cdot10^8$ to $3.5\cdot10^7$ and the level-243 list by about two orders of magnitude; for $p = 2$ it is weaker (two lifts instead of three), and its effect on the tree is not measured.
+4. *Use the symmetry that is left.* Lemma N has a 2-adic form: the times $1/2, \dots, 1/16$ force a coordinate divisible by 16, so one may fix a coordinate $\equiv 2^k$, $4 \le k \le E - 1$, and then Lemma R applies. The lifting tree instead canonicalises under all units, which is at least as strong; nothing to gain there.
+5. *Resumable parts.* With `run_parts.sh` (parts of at most 2 h) the step parallelises trivially; at $10^4$ CPU-h it needs about 100 machines of this size for a day.
+
+The digit search of this note is **not** a route to $2^8$: complete residue vectors are far too many for $p = 2$ (§7).
+
+**Closing modulus.** For $E = 5$ and $6$ the tree closes at 1024, with 2 and 27 nodes left at 512. If the pattern persists, $E = 8$ also closes at 1024, and the steps after 256 cost minutes with the CSP filter. This is a guess. The survivors of `silver-audit-divisor.md` show only that $M = 256$ is not enough.
 
 ## 7. Failed routes (kept)
 
