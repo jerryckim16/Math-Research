@@ -1,0 +1,6 @@
+csp E=3 fix=9 subtree 53: level-243 nodes 798, feasible at 729: 0
+csp E=3 fix=9 subtree 160: level-243 nodes 1494, feasible at 729: 0
+csp E=3 fix=9 subtree 267: level-243 nodes 474, feasible at 729: 0
+csp E=3 fix=9 subtree 374: level-243 nodes 557, feasible at 729: 0
+csp E=3 fix=9 subtree 481: level-243 nodes 564, feasible at 729: 0
+csp E=3 fix=9 subtree 588: level-243 nodes 2178, feasible at 729: 0

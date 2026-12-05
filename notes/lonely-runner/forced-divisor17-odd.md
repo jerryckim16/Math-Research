@@ -12,7 +12,7 @@ Labels follow `README.md`. Code: `computations/lonely-runner/forced17odd/`. All 
 
 | statement | result | label | cost |
 | --- | --- | --- | --- |
-| $3^3 \mid \prod v$ | every $v \in \mathbb Z^{17}$ with no lonely time on $(1/729)\mathbb Z$ has $27 \mid \prod v$ (Theorem 1). Sharp: there are survivors on $(1/243)\mathbb Z$ and on $(1/486)\mathbb Z$ | **computed**, no hypotheses. One implementation in full; an independent count at level 81, a second implementation on sample subtrees and a third code path on a sample of the last step agree (§4) | run in progress (about 3 CPU-h) |
+| $3^3 \mid \prod v$ | every $v \in \mathbb Z^{17}$ with no lonely time on $(1/729)\mathbb Z$ has $27 \mid \prod v$ (Theorem 1). Sharp: there are survivors on $(1/243)\mathbb Z$ and on $(1/486)\mathbb Z$ | **computed**, no hypotheses. One implementation in full; an independent count at level 81, a second implementation on sample subtrees and a third code path on a sample of the last step agree (§4) | 3.9 CPU-h |
 | $3^4 \mid \prod v$ | not yet run; samples (1 subtree in 2000) show no survivor at 729 and a cost of about 20 CPU-h | pending | — |
 | $3^5$ | not attempted: about 400 CPU-h by the same method, from samples (§5.3) | heuristic estimate | 3 CPU-min of samples |
 | $3^7$, $5^4$, $7^3$, $11^2$, $13^2$, $17^2$, $19$, $23$ | **cannot** be forced on any grid $(1/M)\mathbb Z$ with $18 \nmid M$: the tight vector $(1, \dots, 17)$ survives (Proposition T) | **proved** | — |
@@ -22,7 +22,7 @@ Labels follow `README.md`. Code: `computations/lonely-runner/forced17odd/`. All 
 
 **New forced divisor.** With `forced-divisor17.md` (Theorem 2, $2^6$) and Theorem 1 here, every counterexample to $\mathrm{LRC}(17)$ has
 $$2^6 \cdot 3^3 \cdot 5 \cdot 7 \cdot 11 \cdot 13 \cdot 17 \;\Big|\; \prod_i v_i ,$$
-once the run of §3.1 is complete (it is in progress as this draft is committed; see §3.1).
+which is $27\cdot 2^6 \cdot 85085 = 147{,}026{,}880 = 12 \operatorname{lcm}(2, \dots, 18)$: a further factor $3$ over the divisor $4\operatorname{lcm}(2,\dots,18)$ used in the problem file, i.e. $\ln 3 \approx 1.0986$ off the gate target. (The gate-target row of the problem file is not edited here.)
 
 As in `forced-divisor17.md`, the positive results use **no hypothesis**: not $\mathrm{LRC}(m)$ for $m \le 16$, not primitivity.
 
@@ -106,7 +106,12 @@ In the search this is the rule "the first coordinate of the first group of free 
 
 `digits 3 3 6 9`: $p = 3$, $E = 3$, $A = 6$ ($M = 729$), one fixed coordinate $9$, split into the 6435 subtrees below the nodes of level 3.
 
-**Status: run in progress.** At the time of this commit 4387 of the 6435 subtrees are finished, with no node at level 6. Theorem 1 below is **not yet established**; this section will be completed when the run and its checks are done.
+| level $b$ | 1 | 2 | 3 | 4 | 5 | 6 |
+| --- | --- | --- | --- | --- | --- | --- |
+| modulus $3^b$ | 3 | 9 | 27 | 81 | 243 | 729 |
+| nodes | 2 | 36 | 6435 | 34,834,905 | 14,397,105 | **0** |
+
+The nodes of levels 1 to 5 satisfy look($b$); those of level 5 are counted up to the residual symmetry of Lemma R (without it there are about three times as many). The run took $9.50\cdot10^9$ search nodes, 58 min on 4 cores (about 3.9 CPU-h, partly under contention). Every one of the 6435 subtrees reports no node at level 6 (`results/e3_fix9_A6.done.txt.gz`).
 
 **Theorem 1 (computed; no hypotheses).** Every $v \in \mathbb Z^{17}$ with no lonely time on $(1/729)\mathbb Z$ has $27 \mid \prod_i v_i$. In particular $3^3 \mid \prod v$ for every counterexample to $\mathrm{LRC}(17)$, primitive or not, without assuming $\mathrm{LRC}(m)$ for any $m \le 16$.
 
@@ -114,7 +119,7 @@ In the search this is the rule "the first coordinate of the first group of free 
 
 **The modulus is sharp.** $\mathcal S(243) \ne \emptyset$: for example
 $$(9, 1, 10, 19, 46, 58, 70, 73, 88, 94, 100, 130, 154, 187, 208, 235, 235)$$
-has no lonely time on $(1/243)\mathbb Z$ and 3-adic valuation sum $2$ (brute force, `check_witness.py`). There is also a survivor on $(1/486)\mathbb Z$ (`results/witnesses.txt`), so adding the prime 2 at level 243 does not help. The search has (count pending) nodes at level 5, each of them an element of $\mathcal S(243)$ containing the coordinate 9.
+has no lonely time on $(1/243)\mathbb Z$ and 3-adic valuation sum $2$ (brute force, `check_witness.py`). There is also a survivor on $(1/486)\mathbb Z$ (`results/witnesses.txt`), so adding the prime 2 at level 243 does not help. The search has 14,397,105 nodes at level 5; each is an element of $\mathcal S(243)$ containing the coordinate 9 (cover and budget hold at every level up to 5).
 
 The earlier attempts (`forced-divisor17.md` §4) left $729$ undecided; the population model there predicted that $729$ closes.
 
