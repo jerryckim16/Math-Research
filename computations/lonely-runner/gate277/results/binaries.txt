@@ -1,0 +1,3 @@
+all shards 0-1023: built by run_gate251.sh (P=277) from covergen.c at 2510670 (-DWFIX=3) and gate251/ at a717cfd (unchanged through the run)
+sha256 (first 16 hex) of the binaries: cg3 1daa574f1d24a26c, expand 19c73c572dfa69cf, xcascq 56d38cf505492dd4, cv (k17struct/cascade_verify.c) 4e8a9e8496bf1805
+regeneration of shard 233 (different host, fresh builds): cg3 c16b3d2c2c05d3b2, expand 19c73c572dfa69cf, xcascq 56d38cf505492dd4, cv 1d94f2afd8e1418d (cg3 and cv are -march=native builds)
