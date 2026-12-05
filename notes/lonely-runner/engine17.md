@@ -85,7 +85,17 @@ For fixed $\nu$ the cut applies for some $w$ iff the linear program "$0\le z_x\l
 
 ### 3.3 The weights used (design; any choice is sound)
 
-WEIGHTS_PLACEHOLDER
+Each node carries weights $w$ on its uncovered times and the gains $g_w(x)$ for all classes.
+
+- **Root.** $w\equiv256$ on $U$.
+- **Child.** The child of $x_j$ inherits the parent's final weights, with the newly covered times set to $0$; the gains are updated by subtracting those weights from the gains of the classes covering them.
+- **Round.** Let $Y$ be the $s$ classes of largest gain (ties to the smaller class) and $c(t)$ the number of classes of $Y$ covering $t$. Then $w(t)\leftarrow w(t)+\lfloor w(t)/2^{a}\rfloor+1$ if $c(t)=0$, and $w(t)\leftarrow w(t)-\lfloor w(t)/2^{b}\rfloor$ if $c(t)\ge2$ (defaults $a=3$, $b=4$). After a round, (B) and (E) are applied again.
+- **Schedule.** `E17_WIT` rounds at every node with $s\ge$ `E17_WMINS`, and `E17_WTOP` rounds at nodes with at most `E17_DTOP` selected classes (defaults 4, 3, 30, 4).
+- **Cap.** If a weight exceeds $2^{20}$, all weights are halved (rounded up) and the gains recomputed. With $m\le341$ covered times per class, gains stay below $2^{30}$, so 32-bit gains and 64-bit sums cannot overflow.
+
+The round is a multiplicative-weights step for the linear program of §3.2: $Y$ is the best reply to $w$, and $1-c(t)$ is a supergradient of $w(U)-\mathrm{Top}_s$. Why inherit: the multipliers of a child are close to those of its parent, so a few rounds per node behave like many rounds along the path. Two things we measured (§6, §8): with the weights fixed at $w\equiv1$ the engine is the unit bound; and rounds applied only "when the node is close to the cut" make the tree **larger** than no rounds at all, because the inherited weights go stale.
+
+The node function is deterministic: weights, deletions, the branching time and the candidate list depend only on the path. §4 needs this.
 
 ## 4. Orbit reduction: a depth-$D$ canonical form with nogood propagation (proved)
 
@@ -126,12 +136,28 @@ Both remove only covers outside $\mathcal K_{j+1}$, by Lemma 4 (for (N2): a cove
 
 **Theorem 5 (completeness and uniqueness).** For every $D\ge0$ and every choice of weights, the program prints exactly the canonical members of $\mathcal M$: one cover from each unit orbit of minimal covers with at most $K$ classes, and no cover twice.
 
-*Proof.* Let $C$ be canonical. It lies in $\mathcal K_{D'}$, so no rule of a level $<D'$ removes it, and rules of levels $j\ge D'$ never see it as a full nogood... 
-THEOREM_PLACEHOLDER
+*Proof.* *Every canonical cover is printed.* Let $C$ be canonical and $D'=\min(D,\lvert C\rvert-1)$, so $C\in\mathcal K_{D'}$. The cuts and deletions of §3 never remove $C$ from $E(\nu)$ (Lemma 2). A rule of level $j<D'$ removes no member of $\mathcal K_{j+1}\supseteq\mathcal K_{D'}$ (Lemma 4). A rule of level $j\ge D'$ exists only if $D'<D$, that is $D'=\lvert C\rvert-1$; it acts on selections with at least $j+2\ge\lvert C\rvert+1$ classes, and no node on the path of $C$ has that many. So $C\in E(\nu)$ for every node on its path, and by the argument of Lemma 1 the path ends at a leaf with selection $C$. The leaf filter accepts it: it is minimal, and the canonical test is exact (§4.3).
+
+*Nothing else is printed, and nothing twice.* A printed leaf passed the exact test, so it is canonical and minimal. Two different leaves have different selections (Lemma 1: the sets $E(\nu_j)$ of the children of a node are disjoint, with or without extra cuts). Each orbit has exactly one canonical member (§4.1). $\square$
+
+**What the proof does not use.** It does not need the rules (N1), (N2) to be applied exhaustively: they are optional strengthenings, and the exact leaf test decides. It does need the node function to be deterministic, and the lists of the depth-$j$ nodes to be computed with the levels $<j$ only; both hold by construction (the level-$j$ data $B_j$ exist only after $L_{j+1}$ is chosen).
+
+**Relation to Silver's F6** ("orbit pruning must be separated from sibling exclusion"). The danger is to prune a selection as a translate of a "closed" one whose subtree was itself thinned by a rule that depends on the search order. Here the question is settled by the definition: canonical is defined through the trees $\mathcal T^{(j)}$, level by level, and Lemma 4 is proved against that definition, not against "what the search has already visited".
 
 ### 4.3 How the program applies (N1), (N2) and the leaf test
 
-IMPL_PLACEHOLDER
+Notation: `L[0..d]` the selection, `idx[j][c]` the position of class $c$ in the candidate list of the depth-$j$ node of the current path (none: $\infty$), `pidx[j]` the position of $L_{j+1}$. So $B_j=\{c:\ \texttt{idx}[j][c]<\texttt{pidx}[j]\}$. A unit $g$ with $g\cdot P_j\subseteq T$ lies in $T$ (as $g=g\cdot L_0$).
+
+- **(N1), `orderly_add`.** For every $s\in T$ the program keeps the *match level* $\mathrm{ml}(s)$, the largest $j\le\min(D-1,\lvert T\rvert-1)$ with $s\cdot P_j\subseteq T$. When a class $c$ is appended it updates the match levels and tests, for every $s\in T$ and every level $j\le\mathrm{ml}(s)$ whose $B_j$ is defined, whether some $t\in T$ has $t/s\in B_j$. Only pairs $(s,t)$ that are new, or levels that became available, are tested. If a test succeeds, $s\cdot(P_j\cup\{t/s\})\subseteq T$ and the child is skipped. This detects every nogood of the levels $<D$ contained in $T$.
+- **(N2) at level 0, `forb[]`.** The level-0 nogoods are the pairs $\{g,\ gb\}$, $b\in B_0$. When the root child is chosen, the table $\mathrm{forb}[s]=\{x:\ x/s\in B_0\ \text{or}\ s/x\in B_0\}$ is built for all classes $s$; when $c$ is selected, $\mathrm{forb}[c]$ is removed from the child's $R$.
+- **(N2) at levels $j\ge1$, `nogood_eval`.** For a unit $g$ the mask `pm[g]` records which of $g L_0,\dots,g L_{D-1}$ are selected. If all of $g\cdot P_j$ is selected, the classes $g\cdot B_j$ are deleted (or the child is skipped if one of them is selected). If exactly one element of $g\cdot P_j$ is missing and some $g b$, $b\in B_j$, is selected, the missing element is deleted. When $c$ is appended this is evaluated for the units $g=c/L_i$ ($i\le j$) and $g=c/b$ ($b\in B_j$), which are the only units whose level-$j$ nogoods contain $c$; when level $j$ has just become available ($\lvert T\rvert=j+2$) it is evaluated for all units of the form $t/L_i$ and $t/b$, $t\in T$.
+- **Exact leaf test, `canonical`.** For each $s\in C$ let $C'=s^{-1}C$ and walk $j=0,1,\dots,D'-1$: let $r$ be the least `idx[j]` over $C'$. If $r<\texttt{pidx}[j]$, reject $C$. If $r>\texttt{pidx}[j]$, go to the next $s$. If equal, continue. If all $D'$ levels tie, compare the sorted tuples and reject $C$ if that of $C'$ is smaller.
+
+**Lemma 6 (the leaf test is exact).** A leaf $C$ is rejected iff it is not canonical.
+
+*Proof.* Say $C'$ *beats* $C$ if the walk rejects at $C'$. A tie at levels $0,\dots,j-1$ means $L_1,\dots,L_j\in C'$ (the class with a given position is unique). *If $C'$ beats $C$ at level $j<D'$,* then $C'\supseteq P_j\cup\{b\}$ with $b\in B_j$, so $C$ contains the nogood $s\cdot(P_j\cup\{b\})$ and $C\notin\mathcal K_{j+1}$ by Lemma 4. *If $C'$ beats $C$ on the tuples,* all $D'$ levels tie; if $C\in\mathcal K_{D'}$ then the induction in the proof of Lemma 4 shows $C'\in\mathcal K_{D'}$, with a smaller tuple; so $C$ is not canonical in either case. *Conversely,* let no translate beat $C$. Suppose $C\in\mathcal K_j$, $j<D'$, but $C\notin\mathcal K_{j+1}$: some translate $C'\in\mathcal K_j$ has $\rho_{j+1}(C')<\rho_{j+1}(C)$. By Lemma 3 (i) it shares the path of $C$ down to depth $j$, so the walk ties at the levels below $j$ and finds $r=\rho_{j+1}(C')<\texttt{pidx}[j]$: $C'$ beats $C$, a contradiction. So $C\in\mathcal K_{D'}$. Its translates in $\mathcal K_{D'}$ tie at all levels (Lemma 3 (i)) and none has a smaller tuple, so $C$ is canonical. $\square$
+
+**Lists exist where the test needs them.** The level-$j$ list is that of a node with $j+1$ selected classes. The program requires $D\le K-2$, so such a node has at least two free slots and is an ordinary node; only the last class of a cover with $K$ classes comes from the finish, and no level refers to its position.
 
 ## 5. Validation (computed)
 

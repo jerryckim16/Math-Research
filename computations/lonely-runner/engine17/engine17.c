@@ -42,7 +42,12 @@
  * A leaf is printed iff it is canonical (canonical(), exact) and minimal.
  *
  * Usage: engine17 k p            full run (or one shard)
- *        engine17 k p PROBES SEED    Knuth estimate of the tree size
+ *        engine17 k p PROBES SEED    Knuth estimate of the tree size.  With
+ *                   E17_PROBE_DEPTH=q each random probe stops at the first node
+ *                   with q selected classes and the whole subtree below it is
+ *                   enumerated and timed (clock()); the same weights 1/prob give
+ *                   unbiased estimates of the node count and of the CPU seconds
+ *                   of the search (no output, no leaf tests).
  * Environment:
  *   E17_KMAX=n      only covers with <= n classes (default k)
  *   E17_D=d         orbit-rule depth D (default 2; 1 = Toner's orderly-root rule
@@ -72,6 +77,10 @@
 #include <stdint.h>
 #include <string.h>
 #include <math.h>
+#include <time.h>
+#ifdef __AVX512BW__
+#include <immintrin.h>
+#endif
 
 #ifdef WFIX
 #define MAXW WFIX
@@ -80,7 +89,7 @@
 #define MAXW 17            /* h <= 1087 */
 static int W;
 #endif
-#define MAXH (64 * MAXW)
+#define MAXH (64 * MAXW)   /* a multiple of 64: the vector loops read whole 64-class blocks */
 #define MAXK 24
 #define MAXD 12
 typedef struct { uint64_t w[MAXW]; } bs;
@@ -230,8 +239,9 @@ static int minimal(void) {
     return 1;
 }
 
+static int probe_run = 0;
 static void leaf(void) {
-    if (probing) return;
+    if (probing || probe_run) return;
     if (nshards > 1 && !shard_passed && shard != 0) return;
     leaves++;
     if (D >= 0 && !canonical()) return;
@@ -268,79 +278,176 @@ static void finish1(const bs *U, const bs *R) {
 }
 
 /* ---- weighted gain bound with inherited weights (note §3) -----------------
- * Per depth d (= number of selected classes): WT[d][t] = weight of time t (0 if t
- * is covered), GW[d][x] = sum of WT[d] over cov(x), WU[d] = total weight.  A child
- * starts from its parent's final weights with the newly covered times set to 0. */
-static int32_t (*WT)[MAXH], (*GW)[MAXH]; static long WU[MAXK + 2];
-#define W0 256
-#define WCAP (1 << 20)
+ * Per depth d (= number of selected classes): WT[d][t] = weight of time t (an
+ * integer in 0..WCAP; 0 if t is covered), GW[d][x] = sum of WT[d] over cov(x)
+ * (below 2^16: checked at start-up), WU[d] = total weight.  A child starts from
+ * its parent's final weights with the newly covered times set to 0.
+ *
+ * With AVX-512BW the gains are updated by masked 16-bit vector adds (the classes
+ * covering a time are a bit mask) and scanned by masked compares; without it the
+ * same integer operations are done one class at a time.  Both builds compute the
+ * same weights, gains and class lists, hence the same tree (tested). */
+static uint8_t (*WT)[MAXH]; static uint16_t (*GW)[MAXH]; static long WU[MAXK + 2];
+#define W0 32
+#define WCAP 254
 static unsigned long long nd[MAXK + 3], wp[MAXK + 3], rounds_done;
+static int gbits = 16;              /* gains < 2^gbits (set at start-up from m * WCAP) */
 
-/* scan R: the s largest weighted gains (values and classes; ties to the smaller class);
- * returns their sum, *ntp = how many (< s only if |R| < s). */
-static inline long topscan(const bs *R, const int32_t *g, int s, int32_t *top, int *topx, int *ntp) {
-    int nt = 0;
+/* g[x] += delta (mod 2^16) for every class x of the mask */
+static inline void gain_add(uint16_t *g, const bs *mask, int delta) {
+#ifdef __AVX512BW__
+    const __m512i dv = _mm512_set1_epi16((short)delta);
+    for (int w = 0; w < W; w++) {
+        uint64_t m = mask->w[w];
+        if (!m) continue;
+        __m512i a = _mm512_loadu_si512((const void *)(g + 64 * w)), b = _mm512_loadu_si512((const void *)(g + 64 * w + 32));
+        _mm512_storeu_si512((void *)(g + 64 * w), _mm512_mask_add_epi16(a, (__mmask32)m, a, dv));
+        _mm512_storeu_si512((void *)(g + 64 * w + 32), _mm512_mask_add_epi16(b, (__mmask32)(m >> 32), b, dv));
+    }
+#else
+    for (int w = 0; w < W; w++) {
+        uint64_t m = mask->w[w];
+        while (m) { int x = w * 64 + __builtin_ctzll(m); m &= m - 1; g[x] = (uint16_t)(g[x] + delta); }
+    }
+#endif
+}
+
+/* The s classes of R with the largest gains, ordered by (gain descending, class
+ * ascending); if |R| < s, all of R.  Returns the sum of their gains; *ntp = how many,
+ * topx[] = the classes (in no particular order), *thr = the smallest gain among them
+ * (used only when *ntp = s).
+ * AVX-512BW version: the s-th largest gain is found by a bitwise binary search on the
+ * value (counting the classes of R with gain >= candidate), then the classes above it
+ * and the first classes equal to it are collected.  The scalar version keeps a sorted
+ * list.  Both return the same set, sum and threshold. */
+static inline long topscan(const bs *R, const uint16_t *g, int s, int *topx, int *ntp, int *thr) {
+#ifdef __AVX512BW__
+    __m512i v[2 * MAXW]; __mmask32 km[2 * MAXW]; int nR = 0;
+    for (int w = 0; w < W; w++) {
+        uint64_t x = R->w[w];
+        v[2 * w] = _mm512_loadu_si512((const void *)(g + 64 * w)); v[2 * w + 1] = _mm512_loadu_si512((const void *)(g + 64 * w + 32));
+        km[2 * w] = (__mmask32)x; km[2 * w + 1] = (__mmask32)(x >> 32);
+        nR += __builtin_popcountll(x);
+    }
+    const __m512i lowb = _mm512_set1_epi16(0x00FF), zero = _mm512_setzero_si512();
+    if (nR <= s) {                               /* all of R */
+        __m512i acc = zero; int nt = 0;
+        for (int i = 0; i < 2 * W; i++) {
+            __m512i a = _mm512_maskz_mov_epi16(km[i], v[i]);
+            acc = _mm512_add_epi64(acc, _mm512_add_epi64(_mm512_sad_epu8(_mm512_and_si512(a, lowb), zero), _mm512_slli_epi64(_mm512_sad_epu8(_mm512_srli_epi16(a, 8), zero), 8)));
+            uint32_t m = km[i]; while (m) { topx[nt++] = 32 * i + __builtin_ctz(m); m &= m - 1; }
+        }
+        *ntp = nt; *thr = 0;
+        return (long)_mm512_reduce_add_epi64(acc);
+    }
+    unsigned th = 0;
+    for (int bit = gbits - 1; bit >= 0; bit--) {      /* gains are below 2^gbits */
+        const __m512i cv = _mm512_set1_epi16((short)(th | 1u << bit));
+        int cnt = 0;
+        for (int i = 0; i < 2 * W; i++) cnt += __builtin_popcount(_mm512_mask_cmpge_epu16_mask(km[i], v[i], cv));
+        if (cnt >= s) th |= 1u << bit;
+    }
+    const __m512i tv = _mm512_set1_epi16((short)th);
+    __m512i acc = zero; int nt = 0; __mmask32 eq[2 * MAXW];
+    for (int i = 0; i < 2 * W; i++) {
+        __mmask32 gt = _mm512_mask_cmpgt_epu16_mask(km[i], v[i], tv);
+        eq[i] = _mm512_mask_cmpeq_epu16_mask(km[i], v[i], tv);
+        __m512i a = _mm512_maskz_mov_epi16(gt, v[i]);
+        acc = _mm512_add_epi64(acc, _mm512_add_epi64(_mm512_sad_epu8(_mm512_and_si512(a, lowb), zero), _mm512_slli_epi64(_mm512_sad_epu8(_mm512_srli_epi16(a, 8), zero), 8)));
+        uint32_t m = gt; while (m) { topx[nt++] = 32 * i + __builtin_ctz(m); m &= m - 1; }
+    }
+    long ts = (long)_mm512_reduce_add_epi64(acc) + (long)(s - nt) * th;
+    for (int i = 0; i < 2 * W && nt < s; i++) { uint32_t m = eq[i]; while (m && nt < s) { topx[nt++] = 32 * i + __builtin_ctz(m); m &= m - 1; } }
+    *ntp = nt; *thr = (int)th;
+    return ts;
+#else
+    int32_t top[MAXK + 2]; int nt = 0;
     for (int w = 0; w < W; w++) {
         uint64_t x = R->w[w];
         while (x) {
             int c = w * 64 + __builtin_ctzll(x); x &= x - 1;
-            int32_t v = g[c];
-            if (nt == s && v <= top[nt - 1]) continue;
+            int32_t val = g[c];
+            if (nt == s && val <= top[nt - 1]) continue;
             int j = nt < s ? nt++ : s - 1;
-            while (j > 0 && top[j - 1] < v) { top[j] = top[j - 1]; topx[j] = topx[j - 1]; j--; }
-            top[j] = v; topx[j] = c;
+            while (j > 0 && top[j - 1] < val) { top[j] = top[j - 1]; topx[j] = topx[j - 1]; j--; }
+            top[j] = val; topx[j] = c;
         }
     }
     long ts = 0; for (int i = 0; i < nt; i++) ts += top[i];
-    *ntp = nt; return ts;
+    *ntp = nt; *thr = nt == s ? top[s - 1] : 0;
+    return ts;
+#endif
 }
-/* rule (E): delete from R every class with g < del */
-static inline void edelete(bs *R, const int32_t *g, long del) {
+/* rule (E): delete from R every class with g < del (0 < del < 2^16) */
+static inline void edelete(bs *R, const uint16_t *g, long del) {
+#ifdef __AVX512BW__
+    const __m512i dv = _mm512_set1_epi16((short)del);
+    for (int w = 0; w < W; w++) {
+        uint64_t x = R->w[w];
+        if (!x) continue;
+        uint64_t lo = _mm512_mask_cmplt_epu16_mask((__mmask32)x, _mm512_loadu_si512((const void *)(g + 64 * w)), dv);
+        uint64_t hi = _mm512_mask_cmplt_epu16_mask((__mmask32)(x >> 32), _mm512_loadu_si512((const void *)(g + 64 * w + 32)), dv);
+        R->w[w] = x & ~(lo | hi << 32);
+    }
+#else
     for (int w = 0; w < W; w++) {
         uint64_t x = R->w[w];
         while (x) { int c = w * 64 + __builtin_ctzll(x); x &= x - 1; if (g[c] < del) R->w[w] &= ~(1ULL << (c & 63)); }
     }
+#endif
 }
 
+static int pdepth = 0; static double p_time;      /* E17_PROBE_DEPTH: probes end in an exact, timed DFS */
 static void dfs(const bs *U, const bs *Rin) {
+    if (probing && pdepth > 0 && nL >= pdepth) {
+        /* stratified probe: enumerate the whole subtree of this node (already counted once by the parent) */
+        unsigned long long n0 = nodes; clock_t t0 = clock();
+        probing = 0; dfs(U, Rin); probing = 1;
+        p_est += p_mult * (double)(nodes - n0 - 1);
+        p_time += p_mult * (double)(clock() - t0) / CLOCKS_PER_SEC;
+        return;
+    }
     nodes++; nd[nL]++;
     if (isempty(U)) { leaf(); return; }
     int d = nL, s = kmax - nL;
     if (s == 0) return;
     if (s == 1) { finish1(U, Rin); return; }
     bs R = *Rin;
-    int32_t *wt = WT[d], *g = GW[d]; long wU = WU[d];
-    int32_t top[MAXK + 2]; int topx[MAXK + 2], nt;
+    uint8_t *wt = WT[d]; uint16_t *g = GW[d]; long wU = WU[d];
+    int topx[MAXK + 2], nt, thr;
     int nr = (s >= wmins) ? wit : 0;
     if (d <= dtop && wtop > nr) nr = wtop;
     for (int it = 0; ; it++) {
-        long ts = topscan(&R, g, s, top, topx, &nt);
+        long ts = topscan(&R, g, s, topx, &nt, &thr);
         if (ts < wU) { wprune++; wp[d]++; return; }                           /* (B) */
-        long del = wU - (ts - (nt == s ? top[s - 1] : 0));                     /* (E): delete x with g(x) < wU - Top_{s-1} */
-        if (del > 0) edelete(&R, g, del);
+        long del = wU - (ts - (nt == s ? thr : 0));                            /* (E): delete x with g(x) < wU - Top_{s-1} */
+        if (del > 0) edelete(&R, g, del < 65535 ? del : 65535);
         if (it >= nr) break;
-        /* multiplicative update: times missed by the top-s classes gain weight, times hit at least twice lose */
+        /* round: times missed by the top-s classes gain weight, times hit at least twice lose */
         rounds_done++;
-        static uint8_t cy[MAXH];
-        memset(cy, 0, h + 1);
-        for (int i = 0; i < nt; i++) { const uint16_t *a = adj + (size_t)topx[i] * mcov; for (int j = 0; j < mcov; j++) cy[a[j]]++; }
+        bs ones, twos; memset(&ones, 0, sizeof ones); memset(&twos, 0, sizeof twos);
+        for (int i = 0; i < nt; i++) { const bs *a = &cov[topx[i]]; for (int w = 0; w < W; w++) { twos.w[w] |= ones.w[w] & a->w[w]; ones.w[w] |= a->w[w]; } }
         int big = 0;
         for (int w = 0; w < W; w++) {
-            uint64_t x = U->w[w];
+            uint64_t x = U->w[w] & ~ones.w[w];                                  /* missed */
             while (x) {
                 int t = w * 64 + __builtin_ctzll(x); x &= x - 1;
-                int c = cy[t]; int32_t dl;
-                if (c == 0) dl = (wt[t] >> upsh) + 1; else if (c >= 2 && dnsh) dl = -(wt[t] >> dnsh); else continue;
+                int v = wt[t], nv = v + (v >> upsh) + 1;
+                if (nv >= WCAP) { nv = WCAP; big = 1; }
+                if (nv == v) continue;
+                wt[t] = (uint8_t)nv; wU += nv - v; gain_add(g, &cov[t], nv - v);
+            }
+            x = dnsh ? U->w[w] & twos.w[w] : 0;                                 /* hit at least twice */
+            while (x) {
+                int t = w * 64 + __builtin_ctzll(x); x &= x - 1;
+                int v = wt[t], dl = v >> dnsh;
                 if (!dl) continue;
-                wt[t] += dl; wU += dl; if (wt[t] > WCAP) big = 1;
-                const uint16_t *a = adj + (size_t)t * mcov;
-                for (int j = 0; j < mcov; j++) g[a[j]] += dl;
+                wt[t] = (uint8_t)(v - dl); wU -= dl; gain_add(g, &cov[t], -dl);
             }
         }
         if (big) {                                    /* rescale: halve every weight (rounding up), recompute the gains */
-            wU = 0;
-            for (int t = 1; t <= h; t++) { wt[t] = (wt[t] + 1) >> 1; wU += wt[t]; }
-            for (int x = 1; x <= h; x++) { const uint16_t *a = adj + (size_t)x * mcov; int32_t v = 0; for (int j = 0; j < mcov; j++) v += wt[a[j]]; g[x] = v; }
+            wU = 0; memset(g, 0, sizeof(uint16_t) * MAXH);
+            for (int t = 1; t <= h; t++) if (wt[t]) { wt[t] = (uint8_t)((wt[t] + 1) >> 1); wU += wt[t]; gain_add(g, &cov[t], wt[t]); }
         }
     }
     /* branching time: fewest coverers in R (ties: least time) */
@@ -408,16 +515,14 @@ static void dfs(const bs *U, const bs *Rin) {
         else if (s == 2) { nodes++; finish1(&U2, &R3); }
         else {
             /* child weights: the parent's, with the newly covered times set to 0 */
-            int32_t *wt2 = WT[d + 1], *g2 = GW[d + 1]; long wU2 = wU;
-            memcpy(wt2, wt, sizeof(int32_t) * (h + 1)); memcpy(g2, g, sizeof(int32_t) * (h + 1));
+            uint8_t *wt2 = WT[d + 1]; uint16_t *g2 = GW[d + 1]; long wU2 = wU;
+            memcpy(wt2, wt, MAXH); memcpy(g2, g, sizeof(uint16_t) * MAXH);
             for (int w = 0; w < W; w++) {
                 uint64_t x = U->w[w] & cov[c].w[w];
                 while (x) {
                     int t = w * 64 + __builtin_ctzll(x); x &= x - 1;
-                    int32_t v = wt2[t]; if (!v) continue;
-                    wt2[t] = 0; wU2 -= v;
-                    const uint16_t *a = adj + (size_t)t * mcov;
-                    for (int j = 0; j < mcov; j++) g2[a[j]] -= v;
+                    int v = wt2[t]; if (!v) continue;
+                    wt2[t] = 0; wU2 -= v; gain_add(g2, &cov[t], -v);
                 }
             }
             WU[d + 1] = wU2;
@@ -434,9 +539,8 @@ static void dfs(const bs *U, const bs *Rin) {
 static void root_init(void) {
     L[0] = 1; nL = 1; memset(&Tb, 0, sizeof Tb); setb(&Tb, 1); ml[0][0] = 0;
     memset(pm, 0, sizeof pm); if (D >= 1) pm[1] = 1;
-    memset(WT[1], 0, sizeof(*WT)); WU[1] = 0;
-    for (int t = 1; t <= h; t++) if (!has(&cov[1], t)) { WT[1][t] = W0; WU[1] += W0; }
-    for (int x = 1; x <= h; x++) { int32_t v = 0; for (int j = 0; j < mcov; j++) v += WT[1][adj[(size_t)x * mcov + j]]; GW[1][x] = v; }
+    memset(WT[1], 0, sizeof(*WT)); memset(GW[1], 0, sizeof(*GW)); WU[1] = 0;
+    for (int t = 1; t <= h; t++) if (!has(&cov[1], t)) { WT[1][t] = W0; WU[1] += W0; gain_add(GW[1], &cov[t], W0); }
 }
 
 int main(int argc, char **argv) {
@@ -454,6 +558,7 @@ int main(int argc, char **argv) {
     if (getenv("E17_WTOP")) wtop = atoi(getenv("E17_WTOP"));
     if (getenv("E17_DTOP")) dtop = atoi(getenv("E17_DTOP"));
     if (getenv("E17_FWD")) fwd = atoi(getenv("E17_FWD"));
+    if (getenv("E17_PROBE_DEPTH")) pdepth = atoi(getenv("E17_PROBE_DEPTH"));
     if (getenv("E17_QUIET")) quiet = atoi(getenv("E17_QUIET"));
     if (getenv("E17_PATH")) { const char *q = getenv("E17_PATH"); while (*q && npathsel < MAXK) { pathsel[npathsel++] = (int)strtol(q, (char **)&q, 10); if (*q == ',') q++; } }
     if (getenv("E17_SHARD_DEPTH")) sharddepth = atoi(getenv("E17_SHARD_DEPTH"));
@@ -486,22 +591,26 @@ int main(int argc, char **argv) {
         invc[b] = fold(r);
         for (int a = 1; a <= h; a++) quot[a * (h + 1) + b] = (uint16_t)fold((long)a * r);
     }
-    WT = malloc(sizeof(*WT) * (MAXK + 2)); GW = malloc(sizeof(*GW) * (MAXK + 2));
+    WT = calloc(MAXK + 2, sizeof(*WT)); GW = calloc(MAXK + 2, sizeof(*GW));
+    if ((long)mcov * WCAP >= 65536) { fprintf(stderr, "gains would not fit 16 bits (m = %d)\n", mcov); return 2; }
+    gbits = 1; while ((1L << gbits) <= (long)mcov * WCAP) gbits++;
     bs U, R; memset(&U, 0, sizeof U); memset(&R, 0, sizeof R);
     for (int a = 1; a <= h; a++) { setb(&U, a); setb(&R, a); }
     for (int w = 0; w < W; w++) U.w[w] &= ~cov[1].w[w];
     clr(&R, 1);
     memset(idx, 0xFF, sizeof idx);
     if (probes > 0) {
-        probing = 1; double sum = 0, sum2 = 0;
+        probing = 1; probe_run = 1; double sum = 0, sum2 = 0, tsum = 0, tsum2 = 0;
         for (long r = 0; r < probes; r++) {
             root_init();
-            p_est = 1.0; p_mult = 1.0;
+            p_est = 1.0; p_mult = 1.0; p_time = 0.0;
             dfs(&U, &R);
-            sum += p_est; sum2 += p_est * p_est;
+            sum += p_est; sum2 += p_est * p_est; tsum += p_time; tsum2 += p_time * p_time;
         }
         double mean = sum / probes, var = sum2 / probes - mean * mean;
-        fprintf(stderr, "E17 knuth_estimate_nodes %.6e stderr %.3e probes %ld k %d p %d kmax %d D %d wit %d wmins %d\n", mean, var > 0 ? sqrt(var / probes) : 0.0, probes, k, p, kmax, D, wit, wmins);
+        fprintf(stderr, "E17 knuth_estimate_nodes %.6e stderr %.3e probes %ld k %d p %d kmax %d D %d wit %d wmins %d", mean, var > 0 ? sqrt(var / probes) : 0.0, probes, k, p, kmax, D, wit, wmins);
+        if (pdepth > 0) { double tm = tsum / probes, tv = tsum2 / probes - tm * tm; fprintf(stderr, " probe_depth %d est_cpu_seconds %.4e stderr %.3e", pdepth, tm, tv > 0 ? sqrt(tv / probes) : 0.0); }
+        fprintf(stderr, "\n");
         return 0;
     }
     root_init();
