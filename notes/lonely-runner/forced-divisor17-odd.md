@@ -257,7 +257,14 @@ All under `computations/lonely-runner/forced17odd/`.
 | `results/witnesses.txt` | the negative controls |
 | `results/crosscheck_e3.txt`, `results/e3_fix9_A7_partial.done.txt.gz` | output of `crosscheck.sh` for §4 items 2 and 3; log of the stopped $A = 7$ run (§4 item 4) |
 
-SHA-256 of the uncompressed merged logs: `e3_fix9_A6` `b7c3324eec9739dc5dbd2565f9fe6f848945e2422fb452698b4481e1d8cc0247`; `e4_fix27_A6` `e697ff235ba47c9a38e529b4080e17e5bd6aba35589fb9ea01520bddde0a29d6`; `e4_fix9v3_A6` `04e660ef78d5c0dd555ca8e5ac03a3ef617a8558669f57577c4d7e81aabf95c4`.
+**Provenance of the merged logs.** Each run was started as 4 or 8 parts with `run_part.sh TAG PART NPARTS 3 <digits arguments>` (split below level 3) and merged with `merge_done.py TAG NSUB`. The binary was built with `gcc -O2 -march=native` from `digits.c` as first committed in `3863d58` on branch `claude/forced-odd` (merged to `main` through PR #132), except that the `DIG_MAXLEVEL` option was added to the source after the binary was built; it changes nothing unless set. The tests recompute sample subtrees of every log with the committed source.
+
+| log (`results/…done.txt.gz`) | command of part $i$ | subtrees | SHA-256 of the uncompressed merged log |
+| --- | --- | --- | --- |
+| `e3_fix9_A6` | `DIG_PRINT=20 ./run_part.sh e3_fix9_A6 i 4 3 3 3 6 9` | 6435 | `b7c3324eec9739dc5dbd2565f9fe6f848945e2422fb452698b4481e1d8cc0247` |
+| `e4_fix27_A6` | `DIG_PRINT=20 ./run_part.sh e4_fix27_A6 i 8 3 3 4 6 27` | 144,486 | `e697ff235ba47c9a38e529b4080e17e5bd6aba35589fb9ea01520bddde0a29d6` |
+| `e4_fix9v3_A6` | `DIG_MINVAL=3 DIG_MINVALLEVEL=2 DIG_PRINT=20 ./run_part.sh e4_fix9v3_A6 i 8 3 3 4 6 9` | 9009 | `04e660ef78d5c0dd555ca8e5ac03a3ef617a8558669f57577c4d7e81aabf95c4` |
+| `e3_fix9_A7_partial` | `DIG_NOLOOKLEVEL=6 DIG_PRINT=20 ./run_part.sh e3_fix9_A7 i 4 3 3 3 7 9`, stopped; earlier build of `digits.c` (before Lemma R and the fast capacity counter; not committed) | 1636 of 6435 | — |
 
 
 
