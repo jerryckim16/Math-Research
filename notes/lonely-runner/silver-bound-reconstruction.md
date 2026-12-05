@@ -2,7 +2,7 @@
 
 *Best read on the [progress site](https://jerryckim16.github.io/Math-Research/notes/lonely-runner/silver-bound-reconstruction.html), where all the math is typeset. GitHub's own preview does not render the math in long files.*
 
-> **Draft, work in progress.** This page is written by a research agent and has not yet been reviewed by the coordinator. Treat its claims as unreviewed until this notice is removed.
+> **Reviewed (2026-12-05).** Written by a research agent. An independent referee agent re-checked Lemmas D, S and S′ step by step (with an exact random-lattice test of Lemma D), the exhaustiveness of the scenario table (brute force over 4000 random linear matroids), Theorem G, Lemma W (Barthe's theorem cited, not re-proved), Lemma 3.4 and Proposition 6.1, and re-derived all ten steps of the main chain with its own code at 40 digits. No error was found. The coordinator restated Theorem C below, which first read as if valid for any $D$.
 
 Scope: the product bound for $\mathrm{LRC}(17)$ (18 runners). D. H. Silver's preprint (Zenodo 10.5281/zenodo.24641893, record 24662550, v1.0.1, unrefereed) claims $\ln\prod v<561.98$ through seven stages whose key results are not stated (`silver-audit-bound.md`). This note
 
@@ -23,7 +23,7 @@ Labels follow `README.md`: **proved**, **computed (exact)**, **numerically cross
 | **Lemma D** (a parallel class makes the partial determinant large) | $\prod_{i\le j}t_i\ge\rho_C/(d^2Q_j)\ge\rho_C/(d^22^j)$. This is the inequality `hprod` that Silver's `lemma_X1_mass` takes as a hypothesis | **proved; new** (§5.1) |
 | **scenario table** (Theorem 4.2) | for every matroid of $V_j$, classified by its largest parallel class: a proved radius at every level | **proved**; table **computed (exact)** (§4) |
 | **Lemmas S and S′** (a light class makes $\prod v$ small) | self-contained replacements for Silver's Lemma X (X2), (X3) | **proved; new** (§5.2) |
-| **Theorem C, gate-conditional target** with $D=\operatorname{lcm}(2,\ldots,18)$, prior $651.2030$ | closes at $T=580.25$: **gate target $563.928781$** (was $634.881845$); $89$ gates in the model of `gate_set.py` (was $99$) | **proved** given the inputs listed in §6.3; computed in exact and interval arithmetic; **not yet reviewed** |
+| **Theorem C, gate-conditional target** with $D=\operatorname{lcm}(2,\ldots,18)$, prior $651.2030$ | closes at $T=580.25$: **gate target $563.928781$** (was $634.881845$); $89$ gates in the model of `gate_set.py` (was $99$) | **proved** given the inputs listed in §6.3; computed in exact and interval arithmetic; reviewed 2026-12-05 |
 | the same from the plain flag bound $686.6029$ as prior (no relation-rank input) | closes at $T=581$: gate target $564.678781$ | same |
 | the same with $D=4\operatorname{lcm}(2,\ldots,18)$ (forced $2^6$) | closes at $T=582$: gate target $564.292486$. A larger divisor does not help here | same, plus `forced-divisor17.md` |
 | floor of this scenario table | $\ln\prod v<571.4216$ is the best any chain can give ($T>571.43$, target $>555.10$) | computed (exact) |
@@ -33,7 +33,9 @@ Labels follow `README.md`: **proved**, **computed (exact)**, **numerically cross
 
 **What "gate-conditional" means.** The statement proved is of the following form, for an explicit number $T$.
 
-> **Theorem C.** Assume $\mathrm{LRC}(m)$ for $m\le16$. Let $D$ be an integer and $P$ a finite set of primes not dividing $D$ such that $D$ and every $p\in P$ divide $\prod v$ for every primitive counterexample $v$ to $\mathrm{LRC}(17)$. If $\ln D+\sum_{p\in P}\ln p\ge T$, then $\mathrm{LRC}(17)$ holds.
+> **Theorem C.** Assume $\mathrm{LRC}(m)$ for $m\le16$ and the inputs of §6.3. Let $P$ be a finite set of primes $p > 18$ such that every $p\in P$ divides $\prod v$ for every primitive counterexample $v$ to $\mathrm{LRC}(17)$. If $\sum_{p\in P}\ln p\ge 563.928781$, then $\mathrm{LRC}(17)$ holds.
+
+Here the forced divisor $D=\operatorname{lcm}(2,\ldots,18)$ is built into the number $563.928781 = T-\ln D$ with $T = 580.25$ (§6.3, precise form). **A larger forced divisor must not be subtracted from this target.** The chain of §6 depends on $\ln N_L$, the gate part, and not on $\ln D$. With $D' = 2^7\cdot3^4\cdot5\cdot7\cdot11\cdot13\cdot17$ the same greedy chain search closes at $563.93$ but stalls at $563.68$ and below, including at $563.93-\ln 72$ (referee check, 2026-12-05). A stall is not a proof that no chain exists, but no lower target is claimed. The statement stays valid with any larger forced divisor, since $\operatorname{lcm}(2,\ldots,18)$ divides it.
 
 So $T-\ln D$ is a gate target in exactly the sense of the table in `problems/lonely-runner.md`: it is the amount of $\sum\ln p$ that the gates have to supply. The difference from the earlier rows is that Theorem C is not derived from an unconditional inequality $\ln\prod v<T$. The proof uses the divisibility by the gate primes inside the argument, through the waste inequality (§5.3). This is the same logical shape as the last stage of Silver's argument (`silver-audit-bound.md` §1.3, finding G7), and it is not circular: the gate certificates prove $p\mid\prod v$ without any product bound.
 
