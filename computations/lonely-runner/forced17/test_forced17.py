@@ -210,6 +210,30 @@ def test_csp_e6_tail(bins, cspbin):
     assert read_gz("e6_M1024.txt.gz") == []
 
 
+def test_csp_e7_tail(bins, cspbin):
+    """E = 7 tail: the 149 CSP-feasible nodes at 256 extend to S(512) with checked
+    witnesses, lift3 on them gives exactly the 148 nodes at 512, every one is a real
+    survivor mod 512 (negative control), the E = 5 and E = 6 survivors at 512 are
+    captured, and none extends to S(1024)."""
+    f149, n512 = read_gz("e7_M256_feasible512.txt.gz"), read_gz("e7_M512.txt.gz")
+    assert len(f149) == 149 and len(n512) == 148
+    f = csp(cspbin, 2, 7, 256, 512, f149)
+    assert len(f) == 149
+    for (line, X) in f:
+        check_witness(parse([line])[0], X, 2, 7, 512)
+        assert audit.captured(X, parse(n512), 2, 512) is not None
+    assert step(bins["lift3"], 2, 7, 256, 2, f149) == sorted(n512)
+    for C in parse(n512):
+        assert audit.node_valid(C, 2, 7, 512)
+    for E in (5, 6):
+        for C in parse(read_gz("e%d_M512.txt.gz" % E))[:3]:
+            X = audit.survivor_from_node(C, 2, E, 512)
+            assert audit.captured(X, parse(n512), 2, 512) is not None
+    assert csp(cspbin, 2, 7, 512, 1024, n512) == []
+    assert step(bins["lift3"], 2, 7, 512, 2, n512) == []
+    assert read_gz("e7_M1024.txt.gz") == []
+
+
 @pytest.mark.skipif(not os.path.exists(os.path.join(RES, "e6_M64.txt.gz")), reason="results missing")
 def test_e6_small_levels(bins):
     """The committed E = 6 lists at M <= 64 are what both programs compute."""
