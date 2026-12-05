@@ -6,3 +6,4 @@ csp_f17
 results/*.part*
 count81
 digits_chk
+results/crosscheck_e4_*.txt
