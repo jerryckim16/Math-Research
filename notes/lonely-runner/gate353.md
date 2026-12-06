@@ -2,7 +2,7 @@
 
 *Best read on the [progress site](https://jerryckim16.github.io/Math-Research/notes/lonely-runner/gate353.html), where all the math is typeset. GitHub's own preview does not render the math in long files.*
 
-> **Draft, work in progress.** This page is written by a research agent and has not yet been reviewed by the coordinator. Treat its claims as unreviewed until this notice is removed.
+> **Coordinator-checked (2026-12-06).** Written by a research agent. Shard records re-summed and one shard regenerated identically; see the last section. Not refereed independently; the method is that of gate 359.
 
 Scope: a full closure of the 18-runner gate $p=353$, the second run with the level-one generator `engine17.c` after $p=359$. Method, pipeline, checks and dependencies are exactly those of `gate359.md` (§1–2 there); only the differences and the figures are given here. Code: `computations/lonely-runner/engine17/run_gate_e17.sh`; results in `computations/lonely-runner/gate353/results/`.
 
@@ -45,3 +45,7 @@ The only base closing above level 3 is the tight orbit $(1,2,\dots,17)$, at leve
 `computations/lonely-runner/gate353/results/`: `summary.json`, `shards.jsonl`, `level_ge9_bases.jsonl.gz` (the tight base with its trace), `binaries.txt`.
 
 Reproduce: `engine17/run_gate_e17.sh WORKDIR 353`, then `python3 -I gate251/summarize.py WORKDIR/p353 OUT`.
+
+## Coordinator check (2026-12-06)
+
+All 512 records in `shards.jsonl` were re-summed with separate code: every shard is present with `ok` and every check true, and the totals, closing-level histogram and orbit counts by size equal `summary.json`. Shard 207 was regenerated from scratch with `run_gate_e17.sh` (same engine source); its nodes, covers, bases, 1% sample and closing levels are identical to the committed record. This is a consistency check, not an independent implementation.
