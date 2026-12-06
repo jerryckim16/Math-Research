@@ -1,0 +1,61 @@
+seconds per node, engine17: 173:0.24us  251:0.94us  277:1.09us  317:1.23us  359:1.41us  401:1.50us  431:1.40us  503:1.53us  601:1.76us  719:1.63us  829:1.77us  937:1.76us  1021:2.70us
+seconds per node, covergen: 173:0.57us  251:0.38us  277:0.42us  317:0.51us  359:0.58us  401:0.76us  431:0.90us  503:0.97us  601:1.34us  719:1.85us  829:2.32us  937:2.95us  1021:3.08us
+stratified / plain Knuth estimate of the engine17 tree, geometric mean over 13 primes: 1.22
+level-one CPU-h at the timed primes (old = Knuth nodes / rate, new = timed stratified probes) and ratio:
+     173  nodes old/new 1.11e+10/2.48e+09 =     4   CPU-h old/new            2/       0.2 =    11
+     251  nodes old/new 9.59e+10/4.31e+09 =    22   CPU-h old/new           10/       1.1 =     9
+     277  nodes old/new 8.70e+11/2.24e+10 =    39   CPU-h old/new          101/       6.8 =    15
+     317  nodes old/new 6.06e+11/3.95e+10 =    15   CPU-h old/new           86/      13.5 =     6
+     359  nodes old/new 1.84e+12/3.11e+10 =    59   CPU-h old/new          296/      12.2 =    24
+     401  nodes old/new 9.62e+12/2.55e+11 =    38   CPU-h old/new        2,022/     106.0 =    19
+     431  nodes old/new 4.84e+12/1.85e+11 =    26   CPU-h old/new        1,203/      72.1 =    17
+     503  nodes old/new 1.78e+13/4.03e+11 =    44   CPU-h old/new        4,772/     171.5 =    28
+     601  nodes old/new 1.28e+14/2.33e+12 =    55   CPU-h old/new       47,749/   1,140.4 =    42
+     719  nodes old/new 2.16e+14/6.45e+12 =    33   CPU-h old/new      111,099/   2,918.9 =    38
+     829  nodes old/new 1.25e+15/3.65e+13 =    34   CPU-h old/new      805,219/  17,922.5 =    45
+     937  nodes old/new 3.43e+15/9.05e+13 =    38   CPU-h old/new    2,808,253/  44,136.1 =    64
+
+target 563.928781: 95 gates, primes 89..773, sum ln p = 569.285 (29 mid-range, 0 with extrapolated tree size)
+  level one, old generator :    3,370,647 CPU-h
+  level one, engine17      :       82,476 CPU-h   (ratio 40.9)
+  cascade                  :       22,121 CPU-h
+  total old / new          :    3,392,768 / 104,597 CPU-h  (11.9 CPU-years; ratio 32.4)
+      19- 172:   3 gates  L1 old           0  L1 new           0  cascade       5,083
+     173- 311:  24 gates  L1 old       1,135  L1 new         193  cascade      16,820
+     313- 401:  15 gates  L1 old      13,586  L1 new         926  cascade         213
+     409- 503:  17 gates  L1 old      91,177  L1 new       3,155  cascade           5
+     509- 601:  14 gates  L1 old     428,396  L1 new      11,562  cascade           0
+     607- 719:  18 gates  L1 old   1,802,977  L1 new      46,865  cascade           0
+     727- 839:   4 gates  L1 old   1,033,375  L1 new      19,775  cascade           0
+  cheapest (p: new total CPU-h): 359:13  353:24  317:27  337:32  269:33  349:34  347:35  373:40  251:46  409:55  281:59  313:68
+  gates: 89 103 107 173 179 191 193 197 199 211 223 227 229 233 239 241 251 257 263 269 271 277 281 283 293 307 311 313 317 331 337 347 349 353 359 367 373 379 383 389 397 401 409 419 421 431 433 439 443 449 457 461 463 467 479 487 491 499 503 509 521 523 541 547 557 563 569 571 577 587 593 599 601 607 613 617 619 631 641 643 647 653 659 661 673 677 683 691 701 709 719 727 733 751 773
+
+target 553.030000: 93 gates, primes 89..773, sum ln p = 558.029 (28 mid-range, 0 with extrapolated tree size)
+  level one, old generator :    3,120,250 CPU-h
+  level one, engine17      :       76,770 CPU-h   (ratio 40.6)
+  cascade                  :       18,557 CPU-h
+  total old / new          :    3,138,807 / 95,327 CPU-h  (10.9 CPU-years; ratio 32.9)
+      19- 172:   2 gates  L1 old           0  L1 new           0  cascade       1,519
+     173- 311:  24 gates  L1 old       1,135  L1 new         193  cascade      16,820
+     313- 401:  15 gates  L1 old      13,586  L1 new         926  cascade         213
+     409- 503:  17 gates  L1 old      91,177  L1 new       3,155  cascade           5
+     509- 601:  14 gates  L1 old     428,396  L1 new      11,562  cascade           0
+     607- 719:  18 gates  L1 old   1,802,977  L1 new      46,865  cascade           0
+     727- 839:   3 gates  L1 old     782,978  L1 new      14,069  cascade           0
+  cheapest (p: new total CPU-h): 359:13  353:24  317:27  337:32  269:33  349:34  347:35  373:40  251:46  409:55  281:59  313:68
+  gates: 89 107 173 179 191 193 197 199 211 223 227 229 233 239 241 251 257 263 269 271 277 281 283 293 307 311 313 317 331 337 347 349 353 359 367 373 379 383 389 397 401 409 419 421 431 433 439 443 449 457 461 463 467 479 487 491 499 503 509 521 523 541 547 557 563 569 571 577 587 593 599 601 607 613 617 619 631 641 643 647 653 659 661 673 677 683 691 701 709 719 727 733 773
+
+target 550.832115: 92 gates, primes 89..773, sum ln p = 551.491 (28 mid-range, 0 with extrapolated tree size)
+  level one, old generator :    2,947,811 CPU-h
+  level one, engine17      :       71,845 CPU-h   (ratio 41.0)
+  cascade                  :       18,557 CPU-h
+  total old / new          :    2,966,368 / 90,402 CPU-h  (10.3 CPU-years; ratio 32.8)
+      19- 172:   2 gates  L1 old           0  L1 new           0  cascade       1,519
+     173- 311:  24 gates  L1 old       1,135  L1 new         193  cascade      16,820
+     313- 401:  15 gates  L1 old      13,586  L1 new         926  cascade         213
+     409- 503:  17 gates  L1 old      91,177  L1 new       3,155  cascade           5
+     509- 601:  14 gates  L1 old     428,396  L1 new      11,562  cascade           0
+     607- 719:  17 gates  L1 old   1,630,539  L1 new      41,939  cascade           0
+     727- 839:   3 gates  L1 old     782,978  L1 new      14,069  cascade           0
+  cheapest (p: new total CPU-h): 359:13  353:24  317:27  337:32  269:33  349:34  347:35  373:40  251:46  409:55  281:59  313:68
+  gates: 89 107 173 179 191 193 197 199 211 223 227 229 233 239 241 251 257 263 269 271 277 281 283 293 307 311 313 317 331 337 347 349 353 359 367 373 379 383 389 397 401 409 419 421 431 433 439 443 449 457 461 463 467 479 487 491 499 503 509 521 523 541 547 557 563 569 571 577 587 593 599 601 607 613 617 619 631 641 643 647 653 659 661 673 677 683 701 709 719 727 733 773
