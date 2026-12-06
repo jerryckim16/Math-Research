@@ -10,9 +10,10 @@
  * the set of minimal covers (no proper subset is a cover).
  *
  * If v in Z^17 has no lonely time in (1/N)Z and q divides no v_i, then the
- * classes of the v_i mod N form a cover, so C(N) is non-empty.  Hence
- *     C(N_J) empty  ==>  q | prod v_i for every v with no lonely time in
- *                        (1/N_J)Z, in particular for every counterexample.
+ * classes of the v_i mod N form a cover, so C(N) is never empty.  The gate
+ * criterion is instead Lemma 2 of the note: the tree of OPEN nodes (not
+ * closed by a witness, the shift lemma or the tight orbit) is empty at some
+ * level ==> q | prod v_i for every counterexample.
  *
  * TREE.  For A' in C(2N), B = A' mod N is a cover at N.  Pi(A') is the set of
  * minimal subcovers C of B of maximal size and, among those, of smallest
