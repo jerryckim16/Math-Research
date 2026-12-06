@@ -1,0 +1,20 @@
+{
+ "all_shards_present_and_counts_consistent": true,
+ "engines_agree": null,
+ "new": {
+  "canon_kept_lines": 1273316,
+  "canon_kept_sha256": "e4044540ae6e0c058097f4feb6593393df84074e9571970bffeb52ae6bb5540b",
+  "covers_reported": 482629287,
+  "lines": 482629287,
+  "missing": [],
+  "nodes": 4176368728,
+  "seconds": 6049,
+  "sizes": {
+   "15": 897,
+   "16": 1272419,
+   "17": 481355971
+  },
+  "sum": "e338a4f84d8a926769be192514bbd0f5",
+  "xor": "463a23625a724634"
+ }
+}
