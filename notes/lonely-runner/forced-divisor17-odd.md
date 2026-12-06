@@ -8,7 +8,7 @@ Scope: `forced-divisor17.md` proves $2^6 \mid \prod v$ for every counterexample 
 
 Labels follow `README.md`. Code: `computations/lonely-runner/forced17odd/`. All code is ours.
 
-> **Second round (2026-12-06), after the review above; not yet reviewed.** A full second pass with an independent program (`pass2.c`) covers all three cases completely and finds nothing feasible at 729 (§4 item 9), so the steps $81 \to 243 \to 729$ no longer rest on one implementation. The $3^5$ estimate is refined to about 90 CPU-h and was not run (§5.3). The forced divisor is unchanged.
+> **Second round (2026-12-06), after the review above; coordinator-checked, not refereed.** The coordinator re-ran the tests (15 passed, 2 slow skipped) and re-checked the committed logs `pass2_{A,B,C}.done.txt.gz` with separate code: every level-27 subtree occurs exactly once, the level-81 totals equal `count81.c` (and, in case C, the orbit sums do too), and no node is feasible. A full second pass with an independent program (`pass2.c`) covers all three cases completely and finds nothing feasible at 729 (§4 item 9), so the steps $81 \to 243 \to 729$ no longer rest on one implementation. The $3^5$ estimate is refined to about 90 CPU-h and was not run (§5.3). The forced divisor is unchanged.
 
 ## Summary
 
