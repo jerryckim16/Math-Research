@@ -27,6 +27,11 @@
  *   all its remaining lifts do.  Every positive answer is re-checked by brute
  *   force over all T mod 729 before it is reported.
  *
+ * Test options: PASS2_NOSEARCH=1 (stages 1, 2 only), PASS2_PRINT=1 (print
+ * every searched node as "NODE feasible: residues"), PASS2_ONLY243=1 (stage 3
+ * asks for the times of denominator 243 only: a positive control, compared
+ * in the tests with csp.c of forced17/).
+ *
  * Usage: pass2 A|B|C part nparts donefile
  * Subtree i is processed iff i % nparts == part and it is not in donefile;
  * each finished subtree appends "i level81-nodes kept feasible search-nodes"
@@ -58,6 +63,8 @@ static int nu;                 /* number of unit coordinates */
 static long long searchnodes;
 
 /* ---------- stage 3 ---------- */
+static tset skipT;             /* PASS2_ONLY243=1 (tests): the times of denominator 729 are ignored */
+static int only243, printnodes;
 static int nv, base[17];       /* variable i has the lifts base[i] + 81 c, c = 0..8 */
 static int solve(const uint16_t *dom0, int *wit) {
     uint16_t dom[17];
@@ -74,7 +81,7 @@ static int solve(const uint16_t *dom0, int *wit) {
             }
             any[i] = o;
             for (int x = 0; x < TW; x++) {
-                sure.w[x] |= a.w[x];
+                sure.w[x] |= a.w[x] | skipT.w[x];
                 three.w[x] |= two.w[x] & o.w[x]; two.w[x] |= one.w[x] & o.w[x]; one.w[x] |= o.w[x];
             }
         }
@@ -104,7 +111,7 @@ static int solve(const uint16_t *dom0, int *wit) {
     }
 }
 static int bruteforce(const int *v, int n) {     /* no lonely time on (1/729)Z ? */
-    for (int T = 1; T < 729; T++) { int k = 0; for (int i = 0; i < n && !k; i++) k = kills(v[i], T, 729); if (!k) return 0; }
+    for (int T = only243 ? 3 : 1; T < 729; T += only243 ? 3 : 1) { int k = 0; for (int i = 0; i < n && !k; i++) k = kills(v[i], T, 729); if (!k) return 0; }
     return 1;
 }
 
@@ -142,7 +149,9 @@ static void level81_node(void) {
     if (mode == 'B') { base[nv] = 3 * z27; dom[nv++] = 0x1ff; }      /* 3 z, z = z27 + 27 c */
     for (int i = 0; i < nu; i++) { base[nv] = u81[i]; dom[nv++] = 0x1ff; }
     if (nv != 17) { fprintf(stderr, "internal: %d coordinates\n", nv); exit(5); }
-    if (solve(dom, wit)) {
+    int feas = solve(dom, wit);
+    if (printnodes) { printf("NODE %d:", feas); for (int i = 0; i < nv; i++) printf(" %d", base[i]); printf("\n"); }
+    if (feas) {
         if (!bruteforce(wit, 17)) { fprintf(stderr, "internal: bad witness\n"); exit(6); }
         nfeas++;
         printf("FEASIBLE:"); for (int i = 0; i < 17; i++) printf(" %d", wit[i]); printf("\n"); fflush(stdout);
@@ -190,12 +199,14 @@ static void choose27(int i, int from, uint16_t cov) {       /* units mod 27: 1, 
 int main(int argc, char **argv) {
     if (argc < 5) { fprintf(stderr, "usage: pass2 A|B|C part nparts donefile\n"); return 1; }
     nosearch = getenv("PASS2_NOSEARCH") != NULL;
+    only243 = getenv("PASS2_ONLY243") != NULL; printnodes = getenv("PASS2_PRINT") != NULL;
     mode = argv[1][0]; part = atoi(argv[2]); nparts = atoi(argv[3]);
     nu = mode == 'B' ? 15 : 16;
     int n = 0;
     for (int D = 243; D <= 729; D *= 3) for (int s = 1; 2 * s < D; s++) if (s % 3) { tden[n] = D; tnum[n] = s; n++; }
     if (n != NT) return 2;
     for (int y = 0; y < 729; y++) for (int t = 0; t < NT; t++) if (kills(y, tnum[t], tden[t])) KT[y].w[t >> 6] |= 1ULL << (t & 63);
+    if (only243) for (int t = 0; t < NT; t++) if (tden[t] == 729) skipT.w[t >> 6] |= 1ULL << (t & 63);
     n = 0; for (int s = 1; 2 * s < 81; s++) if (s % 3) t81[n++] = s;
     for (int y = 0; y < 81; y++) for (int t = 0; t < 27; t++) if (kills(y, t81[t], 81)) K81[y] |= 1u << t;
     n = 0; for (int s = 1; 2 * s < 27; s++) if (s % 3) t27[n++] = s;
