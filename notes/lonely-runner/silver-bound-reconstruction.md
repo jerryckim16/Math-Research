@@ -415,6 +415,7 @@ Observations.
 - *Pinning only the fastest few runners (failed, floating point).* If the top $r$ runners are prescribed and the others only bounded by the $r$-th, the best bound is $591$, $585$, $580$, $575$, $566$, $558$ for $r=1,2,3,4,6,8$: worse than the floor until $r\ge6$. All sixteen runners must be accounted for.
 - *One step from the flag bound, exclusion (W) only (failed, floating point).* Without the chain and without the light branch (L), cells that contain slow runners never close ($X^{\mathrm{bot}}_k=0$), and the search did not finish with $50000$ cells at $T=560$. The chain of lower values and (L) are what handle slow runners.
 - *A caution on Jensen.* $\ln\varphi_n$ is concave in $x$ only for $u\le0.1367$. A tangent line at $u=0.13$ has slope $-44$ and lies far below $\ln\varphi_n$ for larger $u$, so tangents are not majorants; an early prototype used them and was too optimistic. §9.2 uses the concave hull, and the concave or convex zone only when all elements of a block lie in it.
+- *Shape cells at $T=552$ (computed, floating-point search only; did not close, stopped 2026-12-06).* `cells_search.py d74_552 552 d74 5 80000 4`, the search of §9 with at most $80000$ nodes per step and steps halved on failure, ran for about nine hours on four cores. It closed $45$ steps with $759119$ cells in total ($22432$ suffice for the whole chain at $T=560$), but the steps between $633.5$ and $616$ still failed at step length $0.625$ and the steps between $553.5$ and $552$ failed at length $0.5$; the step from $554$ to $553.5$ alone took $36976$ cells. No certificate was produced and nothing was verified, so no bound below $560$ is claimed. The cost grows quickly below $560$ with this cell family; reaching the heuristic limit near $545$ would need a better cover (a different split rule or a finer shape description), not more time.
 - *Not used:* a parallel class of $M(V_j)$ has rank one in every $M(V_{j'})$ with $j' < j$, so the size of the largest class does not increase with the level. The closure takes the worst scenario at each level independently.
 
 **What would lower the number further** (heuristic): a table split by the number of coloops; a second pinned class; Lemma R on the pinned class; the forced powers of $2$ and $3$.
@@ -528,7 +529,9 @@ Then $T_j>4R^2$ in each of the following cases.
 - **(W) weight.** $X^{\mathrm{bot}}_k/\Sigma^{\mathrm{hi}}\ge\rho^*$.
 - **(L) light.** $\ln\prod v\ge\Lambda_0$, $\prod_{i\le d}t_i\ge K$, $\rho^*<\tfrac1{n-k+1}$, and
 $$\tfrac12\Bigl[k\ln\bar\psi\Bigl(\frac{\rho^*\Sigma^{\mathrm{lo}}}k\Bigr)-n\ln(2\Sigma^{\mathrm{lo}})+\mathrm{rest}_{n-1-k}\Bigr]-\tfrac n2\ln K<\Lambda_0.$$
-- **(S′)** $\ln\prod v\ge\Lambda_0$, $\prod_{i\le d}t_i\ge K$, $j\le n-k$, and the second alternative of Lemma E holds with $F=4R^2$, $\Delta=\Delta(k)$ and $\Lambda_0$.
+- **(S′)** $\ln\prod v\ge\Lambda_0$, $\prod_{i\le d}t_i\ge K$, $j\le n-k$, $\rho_0\,2^j<\tfrac1{n-k+1}$ for $\ln\rho_0=\frac{2\Delta(k)}{k-1}+j\ln\frac{4R^2}j$, and the second inequality of Lemma E holds with $F=4R^2$, $\Delta=\Delta(k)$ and $\Lambda_0$ (`joint_ok` checks all of these).
+
+A class at level $j$ has $k\le n-j\le n-1$ elements, so $X^{\mathrm{bot}}_k$ and $\mathrm{rest}_{n-1-k}$ are defined.
 
 *Proof.* Suppose $T_j\le4R^2$. By Lemma F, $d=\gcd(v_C)$ has $d^2<e^{2\Delta(k)/(k-1)}$. By Lemma D and (C4), $\rho_C\le d^2Q_j(4R^2/j)^j<\rho^*$.
 
@@ -567,7 +570,7 @@ $$\tfrac12\Bigl[k\ln\bar\psi\Bigl(\frac{\rho^*\Sigma^{\mathrm{lo}}}k\Bigr)-n\ln(
 
 **Theorem C″ (result).** Assume the inputs of §6.3 (without the relation-rank prior: the chain starts at the plain flag bound). Let $D'$ be one of the three divisors, known to divide $\prod v$ for every primitive counterexample, and $P$ a set of primes $p > 18$ each dividing $\prod v$ for every primitive counterexample. If $\sum_{p\in P}\ln p$ is at least the gate target of $D'$ in the table, then $\mathrm{LRC}(17)$ holds.
 
-Every one of the $22432$ leaves passed `verify_leaf` (`python3 cells.py d74_560`, about 9 minutes on 4 cores). The improvement over §6.4 is $11.41$ in every target.
+Every one of the $22432$ leaves passed `verify_leaf` (`python3 cells.py d74_560`, about 9 minutes on 4 cores). *Run record:* 2026-12-06, `python3 cells.py d74_560` from `computations/lonely-runner/bound/multistep/`; output: the three facts about $\ell$ `True`, each of the 26 steps `ok` with the cell counts of the table, and `closes: True;  gate target T - ln D < 539.402115`. The improvement over §6.4 is $11.41$ in every target.
 
 Observations.
 
