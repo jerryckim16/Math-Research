@@ -31,6 +31,9 @@
  * Subtree i is processed iff i % nparts == part and it is not in donefile;
  * each finished subtree appends "i level81-nodes kept feasible search-nodes"
  * (kept = after the orbit rule of case C; equal to level81-nodes in A, B).
+ * Case C appends a sixth column: the sum of the orbit sizes of the kept nodes.
+ * Summed over all subtrees it must equal the number of level-81 nodes, since
+ * the orbits partition them (an orbit may cross subtrees).
  */
 #include <stdio.h>
 #include <stdlib.h>
@@ -108,22 +111,30 @@ static int bruteforce(const int *v, int n) {     /* no lonely time on (1/729)Z ?
 /* ---------- stages 1, 2 ---------- */
 static int u27[16], z9, u81[16], z27;
 static long long n81, nkept, nfeas;
+static int nosearch;           /* PASS2_NOSEARCH=1: stages 1 and 2 only (counts) */
 
 static int cmpint(const void *a, const void *b) { return *(const int *)a - *(const int *)b; }
-static int orbit_least(void) {           /* case C: u81 (sorted) least among its 27 unit multiples */
-    for (int u = 1; u < 81; u += 3) {    /* u = 1 mod 3: all units up to sign */
-        if (u == 1) continue;
-        int img[16];
-        for (int i = 0; i < nu; i++) { int x = (u81[i] * u) % 81; if (x % 3 == 2) x = 81 - x; img[i] = x; }
+static long long norbit;                 /* case C: sum of the orbit sizes of the kept nodes */
+static int orbit_least(void) {           /* case C: sorted u81 least among its 27 unit multiples (sorted) */
+    int me[16], size = 1;
+    memcpy(me, u81, sizeof me); qsort(me, nu, sizeof(int), cmpint);      /* u81 itself is sorted mod 27 only */
+    for (int u = 4; u < 81; u += 3) {    /* u = 1 mod 3: all units up to sign */
+        int img[16], c = 0;
+        for (int i = 0; i < nu; i++) { int x = (me[i] * u) % 81; if (x % 3 == 2) x = 81 - x; img[i] = x; }
         qsort(img, nu, sizeof(int), cmpint);
-        for (int i = 0; i < nu; i++) { if (img[i] < u81[i]) return 0; if (img[i] > u81[i]) break; }
+        for (int i = 0; i < nu && !c; i++) c = img[i] - me[i];
+        if (c < 0) return 0;
+        if (c > 0) size++;               /* c == 0: u stabilises the multiset */
     }
+    /* the orbit has 27 / |stabiliser| elements, and size - 1 units are outside the stabiliser */
+    norbit += 27 / (27 - (size - 1));
     return 1;
 }
 static void level81_node(void) {
     n81++;
     if (mode == 'C' && !orbit_least()) return;
     nkept++;
+    if (nosearch) return;
     uint16_t dom[17]; int wit[17];
     nv = 0;
     if (mode == 'C') { base[nv] = 27; dom[nv++] = 0x1ff; }          /* 27 w, w = 1 + 3c */
@@ -157,11 +168,13 @@ static long long subtree; static int part, nparts; static char *done; static FIL
 static void level27_node(void) {
     long long id = subtree++;
     if (id % nparts != part || (id < (1 << 22) && done[id])) return;
-    long long a = n81, b = nkept, c = nfeas, s = searchnodes;
+    long long a = n81, b = nkept, c = nfeas, s = searchnodes, o = norbit;
     later81[nu] = (mode == 'B') ? (1u << 27) - 1 : 0;      /* z is placed last and is not bounded here */
     for (int i = nu - 1; i >= 0; i--) { later81[i] = later81[i + 1]; for (int d = 0; d < 3; d++) later81[i] |= K81[u27[i] + 27 * d]; }
     lift81(0, mode == 'C' ? 0 : K81[9]);
-    fprintf(donef, "%lld %lld %lld %lld %lld\n", id, n81 - a, nkept - b, nfeas - c, searchnodes - s); fflush(donef);
+    if (mode == 'C') fprintf(donef, "%lld %lld %lld %lld %lld %lld\n", id, n81 - a, nkept - b, nfeas - c, searchnodes - s, norbit - o);
+    else fprintf(donef, "%lld %lld %lld %lld %lld\n", id, n81 - a, nkept - b, nfeas - c, searchnodes - s);
+    fflush(donef);
 }
 static void choose27(int i, int from, uint16_t cov) {       /* units mod 27: 1, 4, .., 25, non-decreasing */
     if (i == nu) {
@@ -176,6 +189,7 @@ static void choose27(int i, int from, uint16_t cov) {       /* units mod 27: 1, 
 
 int main(int argc, char **argv) {
     if (argc < 5) { fprintf(stderr, "usage: pass2 A|B|C part nparts donefile\n"); return 1; }
+    nosearch = getenv("PASS2_NOSEARCH") != NULL;
     mode = argv[1][0]; part = atoi(argv[2]); nparts = atoi(argv[3]);
     nu = mode == 'B' ? 15 : 16;
     int n = 0;
@@ -193,7 +207,7 @@ int main(int argc, char **argv) {
     if (f) { char ln[256]; while (fgets(ln, sizeof ln, f)) { long long id; if (strchr(ln, '\n') && sscanf(ln, "%lld", &id) == 1 && id >= 0 && id < (1 << 22)) done[id] = 1; } fclose(f); }
     donef = fopen(argv[4], "a");
     choose27(0, 1, 0);
-    printf("pass2 case %c part %d/%d: subtrees %lld, level-81 nodes %lld, kept %lld, feasible %lld, search nodes %lld\n",
-           mode, part, nparts, subtree, n81, nkept, nfeas, searchnodes);
+    printf("pass2 case %c part %d/%d: subtrees %lld, level-81 nodes %lld, kept %lld, feasible %lld, search nodes %lld, orbit sum %lld\n",
+           mode, part, nparts, subtree, n81, nkept, nfeas, searchnodes, norbit);
     return 0;
 }
