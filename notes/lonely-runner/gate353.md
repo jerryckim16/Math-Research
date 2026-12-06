@@ -33,6 +33,7 @@ The only base closing above level 3 is the tight orbit $(1,2,\dots,17)$, at leve
 - **Per-shard checks** (`shard_check.py`, as at 359, with $h=176$): all 512 pass. `times.txt` has 512 lines, no duplicates; `failed.txt` was never written.
 - **Re-sum of the totals** from `shards.jsonl` with separate code: all records `ok` with every check true; per shard the size counts add to the cover count and the bases equal the binomial identity; the totals equal `summary.json`.
 - **Re-checks with `cascade_verify`:** 1% sample, $201{,}146$ bases, no level-2 survivor among the sampled bases closed at level 2; 77 per-base re-runs of the chain $3,3,2,2$, all closing at the same level. **The other 99% of the level-2 and level-3 closures rest on `xcascq` alone.**
+- **Shard 233 regenerated** in a new work directory with fresh builds (same host, same binary hashes): the record is identical in every field except wall time. This checks reproducibility, not independence of the build.
 - **Binaries** are those of the 359 run (same hashes, `results/binaries.txt`).
 
 ## 2. Cost against the estimate
