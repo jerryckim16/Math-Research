@@ -39,6 +39,15 @@
  *      DIG_PRINTSPLIT=1  print every level-DIG_SPLIT node as "SPLIT idx: y";
  *      DIG_STOPFIRST=1  exit at the first node of level A (witness search);
  *      DIG_STAB=0   do not use the residual symmetry (see lift());
+ *      DIG_UNITSONLY=1  every free coordinate is a unit (a case of (V));
+ *      DIG_CANON=L  (p = 3, with DIG_UNITSONLY) the caller asserts that every
+ *                   unit maps S(p^A) with the fixed coordinates to itself.
+ *                   Then nodes of level b <= L are kept only if their sorted
+ *                   list of free residues mod p^b is least among its images
+ *                   under the units fixing the parent multiset mod p^(b-1),
+ *                   and the residual-symmetry rule is used from position L on;
+ *      DIG_STABFROM=a0  use it from digit position a0 on (see lift(); the
+ *                   caller must justify it);
  *      DIG_MAXLEVEL=b  stop at level b < A and print its nodes (they satisfy
  *                   look(b), computed for the grid p^A);
  *      DIG_PRINT=n  print the first n nodes of level A (default 5);
@@ -64,11 +73,12 @@ static long long pw[MAXA + 2], fixv[K];
 static long long cnt[MAXA + 2], cntc[MAXA + 2], cspn, maxcsp, sub0[MAXA + 2], subc0[MAXA + 2];
 static int nolook = -1, minval = 0, minvallev = -1;
 static int splitb = -1, part = 0, nparts = 1;
-static int fastcap, tightprop, capbranch = 1, printsplit, stopfirst, stab = 1, maxlevel = -1;
+static int fastcap, tightprop, capbranch = 1, printsplit, stopfirst, stab = 1, maxlevel = -1, stabfrom = 0, canon = 0, unitsonly = 0;
 static long long subidx; static FILE *donef; static char *doneset; static long long donecap = 1 << 26;
 
 typedef struct {
     int b, nT, w, look, lookcsp;
+    int nstab; int stabu[243];  /* DIG_CANON: units fixing the parent multiset */
     long long y[K];             /* values mod p^(b-1) */
     int grp[K];                 /* group id; equal ids are interchangeable */
     uint64_t Kl[K][MAXP][W];    /* (i,d): times killed */
@@ -88,6 +98,18 @@ static void emit(lev_t *L, const uint32_t *dom) {
     for (int i = 0; i < K; i++) { y[i] = L->y[i] + pw[b - 1] * __builtin_ctz(dom[i]); isfix[i] = i < nfix; }
     /* sort the free coordinates */
     for (int i = nfix + 1; i < K; i++) { long long v = y[i]; int j = i; while (j > nfix && y[j - 1] > v) { y[j] = y[j - 1]; j--; } y[j] = v; }
+    if (canon && b <= canon) {      /* least in its orbit, level by level */
+        long long P = pw[b];
+        for (int k = 0; k < L->nstab; k++) {
+            long long u = L->stabu[k], img[K];
+            int n = 0;
+            for (int i = nfix; i < K; i++) img[n++] = (y[i] * u) % P;
+            for (int i = 1; i < n; i++) { long long v = img[i]; int j = i; while (j > 0 && img[j - 1] > v) { img[j] = img[j - 1]; j--; } img[j] = v; }
+            int c = 0;
+            for (int i = 0; i < n && !c; i++) c = (img[i] > y[nfix + i]) - (img[i] < y[nfix + i]);
+            if (c < 0) return;
+        }
+    }
     if (L->look && !L->lookcsp) {   /* cover-only node: count, print, then the exact look test */
         cntc[b]++;
         if (cntc[b] <= nprint) { printf("COVER %d:", b); for (int i = 0; i < K; i++) printf(" %lld", y[i]); printf("\n"); fflush(stdout); }
@@ -334,12 +356,29 @@ static void lift(int a, const long long *y, const int *isfix) {
        below position a, and adds k (y mod p) to digit a of every unit
        coordinate.  So digit a of one coordinate of the first group of free
        unit coordinates may be taken to be 0; in sorted order it is the first. */
-    if (stab && !LOOK && a >= (p == 2 ? 2 : 1)) {
+    if (canon && b <= canon) {      /* units u = 1 mod 3, mod p^b, fixing the multiset y mod p^a */
+        L->nstab = 0;
+        for (long long u = 1; u < P; u += 3) {
+            long long img[K]; int n = 0, same = 1;
+            for (int i = nfix; i < K; i++) img[n++] = (y[i] * u) % pw[a];
+            for (int i = 1; i < n; i++) { long long v = img[i]; int j = i; while (j > 0 && img[j - 1] > v) { img[j] = img[j - 1]; j--; } img[j] = v; }
+            for (int i = 0; i < n; i++) if (img[i] != y[nfix + i]) same = 0;
+            if (same && u != 1) L->stabu[L->nstab++] = (int)u;
+        }
+    }
+    if (stab && !LOOK && a >= (p == 2 ? 2 : 1) && (!canon || a >= canon)) {
         int ok = 1;
         for (int i = 0; i < nfix; i++) if ((fixv[i] % pw[A - a < 0 ? 0 : (A - a)]) != 0) ok = 0;
+        /* DIG_STABFROM=a0: the caller asserts that every unit u = 1 mod p^a0 maps
+           S(p^A) with the fixed coordinates to itself (e.g. p = 3, A = 6, fixed
+           81: whether 81 w kills a time of denominator <= 729 does not depend on
+           the unit w, so the fixed coordinate stands for all 81 w). */
+        if (stabfrom > 0 && a >= stabfrom) ok = 1;
+        if (canon) ok = 1;
         if (ok) for (int i = z2; i < K; i++) if (y[i] % p) { dom0[i] = 1u; break; }
     }
     for (int z0 = 0; z0 <= z2 - z1; z0++) {
+        if (unitsonly && (z0 > 0 || (a > 0 && z2 > z1))) continue;
         int val = base + z0 * (b < E ? b : E) + (z2 - z1 - z0) * (a < E ? a : E);
         if (val >= E) continue;
         uint32_t dom[K]; memcpy(dom, dom0, sizeof dom);
@@ -365,6 +404,10 @@ int main(int argc, char **argv) {
     if (getenv("DIG_MINVAL")) { minval = atoi(getenv("DIG_MINVAL")); minvallev = atoi(getenv("DIG_MINVALLEVEL")); }
     if (getenv("DIG_PRINTSPLIT")) printsplit = atoi(getenv("DIG_PRINTSPLIT"));
     if (getenv("DIG_STOPFIRST")) stopfirst = atoi(getenv("DIG_STOPFIRST"));
+    if (getenv("DIG_STABFROM")) stabfrom = atoi(getenv("DIG_STABFROM"));
+    if (getenv("DIG_CANON")) canon = atoi(getenv("DIG_CANON"));
+    if (getenv("DIG_UNITSONLY")) unitsonly = atoi(getenv("DIG_UNITSONLY"));
+    if (canon && (p != 3 || !unitsonly || canon > 5)) { fprintf(stderr, "DIG_CANON needs p = 3, DIG_UNITSONLY=1, level <= 5\n"); return 1; }
     if (getenv("DIG_STAB")) stab = atoi(getenv("DIG_STAB"));
     if (getenv("DIG_MAXLEVEL")) maxlevel = atoi(getenv("DIG_MAXLEVEL"));
     if (getenv("DIG_PRINT")) nprint = atoi(getenv("DIG_PRINT"));

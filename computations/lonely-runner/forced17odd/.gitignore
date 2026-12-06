@@ -6,3 +6,10 @@ csp_f17
 results/*.part*
 count81
 digits_chk
+pass2
+pass2_run
+pass2_run2
+results/pass2.lock.*
+results/*.tmp
+digits_run5
+results/lock.*
