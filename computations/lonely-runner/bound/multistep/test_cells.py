@@ -379,3 +379,10 @@ def test_gate_targets_of_d74_560():
     assert (T - iv.log(M.D7)).b < 541.599340 < (T - iv.log(M.D7)).b + 2e-6
     assert (T - iv.log(M.LCM18)).b < 543.678781 < (T - iv.log(M.LCM18)).b + 1e-6
     assert sum(len(C.leaves(s["tree"])) for s in cert["steps"]) == 22432
+
+
+def test_prior_is_the_plain_flag_bound():
+    """The chain starts at a number derived from flag_n.py, not a typed decimal."""
+    from flag_n import flag_constants
+    hi = M.ln_bound_hi(N, flag_constants(N)[0])
+    assert C.prior_flag_ok() and float(M.PRIOR_FLAG) - float(hi) < 1e-6

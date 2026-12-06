@@ -528,7 +528,9 @@ Then $T_j>4R^2$ in each of the following cases.
 - **(W) weight.** $X^{\mathrm{bot}}_k/\Sigma^{\mathrm{hi}}\ge\rho^*$.
 - **(L) light.** $\ln\prod v\ge\Lambda_0$, $\prod_{i\le d}t_i\ge K$, $\rho^*<\tfrac1{n-k+1}$, and
 $$\tfrac12\Bigl[k\ln\bar\psi\Bigl(\frac{\rho^*\Sigma^{\mathrm{lo}}}k\Bigr)-n\ln(2\Sigma^{\mathrm{lo}})+\mathrm{rest}_{n-1-k}\Bigr]-\tfrac n2\ln K<\Lambda_0.$$
-- **(S′)** $\ln\prod v\ge\Lambda_0$, $\prod_{i\le d}t_i\ge K$, $j\le n-k$, and the second alternative of Lemma E holds with $F=4R^2$, $\Delta=\Delta(k)$ and $\Lambda_0$.
+- **(S′)** $\ln\prod v\ge\Lambda_0$, $\prod_{i\le d}t_i\ge K$, $j\le n-k$, $\rho_0\,2^j<\tfrac1{n-k+1}$ for $\ln\rho_0=\frac{2\Delta(k)}{k-1}+j\ln\frac{4R^2}j$, and the second inequality of Lemma E holds with $F=4R^2$, $\Delta=\Delta(k)$ and $\Lambda_0$ (`joint_ok` checks all of these).
+
+A class at level $j$ has $k\le n-j\le n-1$ elements, so $X^{\mathrm{bot}}_k$ and $\mathrm{rest}_{n-1-k}$ are defined.
 
 *Proof.* Suppose $T_j\le4R^2$. By Lemma F, $d=\gcd(v_C)$ has $d^2<e^{2\Delta(k)/(k-1)}$. By Lemma D and (C4), $\rho_C\le d^2Q_j(4R^2/j)^j<\rho^*$.
 
@@ -567,7 +569,7 @@ $$\tfrac12\Bigl[k\ln\bar\psi\Bigl(\frac{\rho^*\Sigma^{\mathrm{lo}}}k\Bigr)-n\ln(
 
 **Theorem C″ (result).** Assume the inputs of §6.3 (without the relation-rank prior: the chain starts at the plain flag bound). Let $D'$ be one of the three divisors, known to divide $\prod v$ for every primitive counterexample, and $P$ a set of primes $p > 18$ each dividing $\prod v$ for every primitive counterexample. If $\sum_{p\in P}\ln p$ is at least the gate target of $D'$ in the table, then $\mathrm{LRC}(17)$ holds.
 
-Every one of the $22432$ leaves passed `verify_leaf` (`python3 cells.py d74_560`, about 9 minutes on 4 cores). The improvement over §6.4 is $11.41$ in every target.
+Every one of the $22432$ leaves passed `verify_leaf` (`python3 cells.py d74_560`, about 9 minutes on 4 cores). *Run record:* 2026-12-06, `python3 cells.py d74_560` from `computations/lonely-runner/bound/multistep/`; output: the three facts about $\ell$ `True`, each of the 26 steps `ok` with the cell counts of the table, and `closes: True;  gate target T - ln D < 539.402115`. The improvement over §6.4 is $11.41$ in every target.
 
 Observations.
 

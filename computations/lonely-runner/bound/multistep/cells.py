@@ -987,6 +987,13 @@ def save_cert(name, cert):
         json.dump(cert, f, separators=(",", ":"))
 
 
+def prior_flag_ok():
+    """M.PRIOR_FLAG is an upper bound for the plain flag bound
+    n ln(r_n / n) - (n/2) ln K_n, with K_n the exact constant of flag_n.py."""
+    from flag_n import flag_constants
+    return lt(M.ln_bound_hi(N, flag_constants(N)[0]), ivq(M.PRIOR_FLAG))
+
+
 def verify_cert(name, pool=None, sample=None, log=None):
     """Theorem C'' for the certificate `name`: the chain starts at the plain
     flag bound, each step's lower value is the next prior, the last lower
@@ -994,6 +1001,7 @@ def verify_cert(name, pool=None, sample=None, log=None):
     cert = load_cert(name)
     T, D = Fr(cert["T"]), int(cert["D"])
     assert set(M.factor_small(D)) <= {2, 3, 5, 7, 11, 13, 17}
+    assert prior_flag_ok()
     cur = M.PRIOR_FLAG
     ok = True
     for st in cert["steps"]:
