@@ -29,7 +29,7 @@ F17 = os.path.join(HERE, "..", "forced17")
 def bins(tmp_path_factory):
     d = tmp_path_factory.mktemp("bin")
     out = {}
-    for name, src in (("digits", HERE), ("ref_digits", HERE), ("cover", HERE), ("count81", HERE), ("csp", F17)):
+    for name, src in (("digits", HERE), ("ref_digits", HERE), ("cover", HERE), ("count81", HERE), ("pass2", HERE), ("csp", F17)):
         exe = str(d / name)
         subprocess.run(["gcc", "-O2", "-o", exe, os.path.join(src, name + ".c")], check=True)
         out[name] = exe
@@ -254,3 +254,58 @@ def test_count81_3_4(bins):
         assert f"with look={n}" in r.stdout
         counts, _, _, _ = digits(bins, args, DIG_PRINT=0, DIG_STAB=0, DIG_MAXLEVEL=4, **env)
         assert counts[4] == n
+
+
+# ---------- the independent second pass (pass2.c) ----------
+
+def pass2(bins, case, sub, nsub, **env):
+    e = dict(os.environ, **{k: str(v) for k, v in env.items()})
+    r = subprocess.run([bins["pass2"], case, str(sub), str(nsub), os.devnull], capture_output=True, text=True, env=e, check=True)
+    return r.stdout.splitlines()
+
+
+def test_pass2_merged_logs():
+    """The merged logs of the second pass are complete, reproduce the level-81 counts of
+    count81.c, lose no orbit in case C, and contain no feasible node."""
+    import gzip
+    for case, nsub, n81 in (("A", 6435, 109218510), ("B", 9009, 259506531), ("C", 735471, 515266974)):
+        rows = [ln.split() for ln in gzip.open(os.path.join(RES, f"pass2_{case}.done.txt.gz"), "rt")]
+        assert [int(t[0]) for t in rows] == list(range(nsub))
+        assert sum(int(t[1]) for t in rows) == n81
+        assert sum(int(t[3]) for t in rows) == 0
+        if case == "C":
+            assert sum(int(t[5]) for t in rows) == n81
+            assert 27 * sum(int(t[2]) for t in rows) == n81
+        else:
+            assert all(t[1] == t[2] for t in rows)
+
+
+def test_pass2_subtrees_recomputed(bins):
+    """A few subtrees of each case, recomputed with the committed source."""
+    import gzip
+    for case, nsub, subs in (("A", 6435, (45, 80)), ("B", 9009, (134, 493)), ("C", 735471, (13819, 13945))):
+        rows = {int(ln.split()[0]): ln.split() for ln in gzip.open(os.path.join(RES, f"pass2_{case}.done.txt.gz"), "rt")}
+        for sub in subs:
+            out = pass2(bins, case, sub, nsub)[-1]
+            m = re.search(r"level-81 nodes (\d+), kept (\d+), feasible (\d+), search nodes (\d+), orbit sum (\d+)", out)
+            got = [str(sub)] + list(m.groups())
+            assert got[:len(rows[sub])] == rows[sub]
+
+
+def test_pass2_search_positive_control(bins):
+    """Stage 3 of pass2.c asked for the times of denominator 243 only, against csp.c
+    (target 243) on every level-81 node of one subtree: the same feasible set, not empty."""
+    lines = [ln for ln in pass2(bins, "A", 45, 6435, PASS2_ONLY243=1, PASS2_PRINT=1) if ln.startswith("NODE")]
+    assert len(lines) == 1407
+    mine, inp = set(), []
+    for ln in lines:
+        head, res = ln.split(":")
+        res = res.split()
+        assert res[0] == "9"
+        node = "17 9 243 " + " ".join(f"{x} 81" for x in res[1:])
+        inp.append(node)
+        if head == "NODE 1":
+            mine.add(node)
+    r = subprocess.run([bins["csp"], "3", "3", "81", "243"], input="\n".join(inp) + "\n", capture_output=True, text=True, check=True)
+    theirs = {ln[5:].strip() for ln in r.stdout.splitlines() if ln.startswith("FEAS ")}
+    assert mine == theirs and len(mine) == 276
