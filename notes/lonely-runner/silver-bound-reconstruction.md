@@ -4,6 +4,8 @@
 
 > **Reviewed (2026-12-05).** Written by a research agent. An independent referee agent re-checked Lemmas D, S and S′ step by step (with an exact random-lattice test of Lemma D), the exhaustiveness of the scenario table (brute force over 4000 random linear matroids), Theorem G, Lemma W (Barthe's theorem cited, not re-proved), Lemma 3.4 and Proposition 6.1, and re-derived all ten steps of the main chain with its own code at 40 digits. No error was found. The coordinator restated Theorem C below, which first read as if valid for any $D$. **Second review (2026-12-05), Lemma F and §6.4:** the same referee checked Lemma F prime by prime (brute force shows the constant $\beta_p(k)$ is attained, so it cannot be improved), checked that it replaces the old waste inequality everywhere it is used, and re-derived all four chains of §6.4 with its own code (smallest Lemma E margin $0.0045$). No error. It also found that the floor $571.4216$ comes from bounding $\Psi$ on 2000 cells: finer grids give a lower floor in floating point, so "the floor" is a property of this code, not of the scenario table.
 
+*Update 2026-12-06 (not yet reviewed): §9 lowers every target by a further $11.41$ by evaluating the radii and the product bound cell by cell over the set of shapes.*
+
 Scope: the product bound for $\mathrm{LRC}(17)$ (18 runners). D. H. Silver's preprint (Zenodo 10.5281/zenodo.24641893, record 24662550, v1.0.1, unrefereed) claims $\ln\prod v<561.98$ through seven stages whose key results are not stated (`silver-audit-bound.md`). This note
 
 1. reconstructs, from his Lean statements, precise statements of the results that can be reconstructed, and proves them in our notation (§2–§5);
@@ -29,6 +31,7 @@ Labels follow `README.md`: **proved**, **computed (exact)**, **numerically cross
 | **Lemma F (refined waste inequality), new 2026-12-06, reviewed** | the forced divisor enters the bound for the gcd of a class: $(k-1)\ln d<B-T+\sum_{p\mid D}\beta_p(k)\ln p$, with at most $3\ln2+\ln3$ in place of $\ln D$ for $D=\operatorname{lcm}(2,\ldots,18)$ | **proved** (§5.4); brute-force checked |
 | **Theorem C′ with Lemma F** (§6.4), reviewed | every chain now reaches the floor: $T=571.41$. **Gate target $555.088781$** with $D=\operatorname{lcm}(2,\ldots,18)$; **$553.009339$** with $D_7=2^7\cdot3^2\cdot5\cdot7\cdot11\cdot13\cdot17$ (forced $2^7$, `forced-divisor17.md`); **$550.812115$** with $2^7\cdot3^4\cdot5\cdot7\cdot11\cdot13\cdot17$ (forced $3^4$, computed and reviewed, `forced-divisor17-odd.md`) | **proved** given the same inputs and the divisor named: $2^7$ and $3^4$ are on main (computed, no hypotheses); computed in exact and interval arithmetic |
 | floor of this code | with $\Psi$ bounded on a grid of 20000 cells (exact rationals), $\ln\prod v<571.404458$ is the best any chain can give ($T>571.40$). With 2000 cells it was $571.4216$. The true floor of the scenario table is at most this; how much lower is not known | computed (exact) |
+| **Shape cells (§9), new 2026-12-06, not yet reviewed** | the radii of the scenario table, the class exclusion and the product bound are evaluated cell by cell over a cover of all shapes. Closes at $T=560$: **gate target $543.678781$** with $\operatorname{lcm}(2,\ldots,18)$, **$541.599340$** with $D_7$, **$539.402115$** with $2^7\cdot3^4\cdot5\cdot7\cdot11\cdot13\cdot17$ | **proved** given the inputs of §6.3 (plain flag bound as prior) and the divisor named; $22432$ cells checked in exact and interval arithmetic; **not yet reviewed** |
 | Silver's claim, for comparison | $561.98$ with $D_2$: target $540.69$, conditional on his 91 gates | from his paper; not verified |
 | Theorems K, P, P1, Lemma PB | not stated anywhere in the archive | **not reconstructed** |
 | statements of Silver's found false | none | — |
@@ -406,6 +409,14 @@ Observations.
 - *A better pinned margin.* On a class the error is a pure time shift $\lambda v_C$ with $\lvert\lambda\rvert\le R/\sqrt{W_C}$, so what is needed is a lonely time of the class that survives a shift. For a class dominated by one fast runner the crude bound of (P) is sharp for this argument; a class-size-dependent improvement would need a robust form of $\mathrm{LRC}(k)$. Not pursued.
 - *Combining with the relation-rank cells* (`bound-rank5-deep.md`). Not attempted: the cells improve the top of the flag through a section lattice, and Theorem G would have to be re-proved on the section.
 
+- *The rank-one representative, split by the size of the coloop speeds (2026-12-06; not pursued).* The gain would have been a factor of at most $1.2$ in the radius. The shape cells of §9 give $1.15$ at the shapes that matter, with a proof, so the split was not attempted.
+- *Eliminating the gcd from Lemma D (failed).* For a class $C$ with $v_C=d\,m$, $W_C/d^2=\sum_Cm_c^2/q_c\ge k(k+1)(2k+1)/12$ because the $m_c$ are distinct positive integers, so Lemma D gives $\prod_{i\le j}t_i\ge k(k+1)(2k+1)/(12\,Q_jW)$ with no $d$ and no gate prime. But $W=v_{\max}^2\Sigma$ is of order $e^{80}$ and $(F/j)^j$ of order $e^{-60}$, so this excludes nothing in the range of interest. The waste inequality is what makes the $m_c$ large.
+- *Cells without Jensen (failed, floating point).* Covering by boxes on the order statistics $u_{(1)}\ge\dots\ge u_{(16)}$, with $q$ and $x$ bounded at the ends of each interval, closes $T=571$ only with about $60000$ cells and did not finish at $563$: the loss is of first order in the width of every interval. The block means of §9.1 lose nothing on flat profiles.
+- *Pinning only the fastest few runners (failed, floating point).* If the top $r$ runners are prescribed and the others only bounded by the $r$-th, the best bound is $591$, $585$, $580$, $575$, $566$, $558$ for $r=1,2,3,4,6,8$: worse than the floor until $r\ge6$. All sixteen runners must be accounted for.
+- *One step from the flag bound, exclusion (W) only (failed, floating point).* Without the chain and without the light branch (L), cells that contain slow runners never close ($X^{\mathrm{bot}}_k=0$), and the search did not finish with $50000$ cells at $T=560$. The chain of lower values and (L) are what handle slow runners.
+- *A caution on Jensen.* $\ln\varphi_n$ is concave in $x$ only for $u\le0.1367$. A tangent line at $u=0.13$ has slope $-44$ and lies far below $\ln\varphi_n$ for larger $u$, so tangents are not majorants; an early prototype used them and was too optimistic. §9.2 uses the concave hull, and the concave or convex zone only when all elements of a block lie in it.
+- *Not used:* a parallel class of $M(V_j)$ has rank one in every $M(V_{j'})$ with $j' < j$, so the size of the largest class does not increase with the level. The closure takes the worst scenario at each level independently.
+
 **What would lower the number further** (heuristic): a table split by the number of coloops; a second pinned class; Lemma R on the pinned class; the forced powers of $2$ and $3$.
 
 ## 8. Reproduction
@@ -416,7 +427,150 @@ From `computations/lonely-runner/bound/multistep/`:
 - `python3 search.py`: the greedy chain search that produced them (uses the same rigorous step).
 - `python3 -m pytest test_multistep.py`: 29 tests (the last six are for Lemma F and the chains of §6.4). Exact arithmetic of the predicates; the block minimum against the enumeration of `hyperplane.py`; the published targets $670.281725$ and $667.928566$ from the same code path; $\Phi_n$ and $\Psi$ against dense floating-point maxima; Lemma 4.1 by brute force; the numerical cross-checks of Theorem G, Lemmas W, R, D, S described above; the chains; negative controls (a target below the floor of the table does not close; no gates, no closure; an inflated radius is rejected by `check_stage_list`).
 
+- `python3 cells.py`: verifies the cell certificates of §9 (`cells_cert/`), every leaf (about 9 minutes on 4 cores for `d74_560`). `python3 cells_search.py NAME T d74 5`: the floating-point search that writes a certificate. `python3 -m pytest test_cells.py`: 18 tests (facts about $\ln\varphi_n$, Lemma C against brute force, covers, float against exact, a sample of the leaves of every step, negative controls); `CELLS_FULL=1` checks every leaf.
+
 Dependencies: `mpmath`, `numpy` (tests only), and `bound/flag_n.py`, `bound/hyperplane.py`.
+
+## 9. Shape cells: the radii and the product bound at the same shape (new 2026-12-06; not yet reviewed)
+
+> **Not yet reviewed.** Written by a research agent. The lemmas of this section are ours. The proofs are complete as written, the finite part is checked by `cells.py` in exact and interval arithmetic, but no second reader has gone through it.
+
+### 9.0 The idea
+
+The floor of §6.4 adds two worst cases that cannot occur together.
+
+- The radius of the binding scenario (§4.3: $j-1$ coloops, $E'$ of rank $2$ with $m=n-j+1$ elements) is $R=\frac{j}{n+1}\big/\sqrt{\Psi(m,2,2)}$, and $\Psi(m,2,2)\approx3.0\,m$ is a supremum over shapes. It is attained when the runners of $E'$ have $u\approx0.6$ and all the coloops have $u$ close to $1$.
+- The product bound uses $P(u)\le(r_n/n)^{2n}$, which is attained when sixteen runners have $u\approx0.07$.
+
+At the second shape, $\sum_{E'}q_i\approx1.14\,m$ and the weight share of $E'$ is small, so $(\sum_{E'}\sqrt{c_i})^2\le2.3\,m$ and every radius is larger by a factor of about $1.15$. At the first shape $\ln P$ is smaller than its maximum by more than $100$. A counterexample has one shape. In floating point, the supremum over all shapes of "product bound with the radii of that shape" is about $532.2$ (attained near four runners at $u=0.133$, three between $0.09$ and $0.11$, nine at $0.074$), against the floor $571.40$.
+
+To make this rigorous the set of shapes is covered by **cells**, and the staged closure of §6 is run in every cell with bounds that are valid in that cell. The class exclusion of §5 is also sharper in a cell, because the cell bounds the weight share of every set of $k$ runners from below.
+
+What limits the result is again the start of the cascade (§6.3), not the new floor: with a lower $T$ the quantity $\Delta=B-T+\ldots$ is larger at every stage, fewer classes can be excluded at the beginning, and the cells have to be finer for the cascade to start. The targets below are what a search of moderate size reached. They are not the limit of the method.
+
+### 9.1 Cells
+
+Let $v$ be a counterexample, $i_0$ its fastest runner ($u_{i_0}=1$, $x_{i_0}=\tfrac12$, $q_{i_0}=2$; it is unique because the speeds are distinct). Order the other $n-1$ runners by decreasing $x_i=u_i^2/q(u_i)$, which is the order of decreasing speed: $x_{(1)}\ge\dots\ge x_{(n-1)}$. This sequence is the **profile** of $v$.
+
+A **cell** is given by block sizes $s_1,\dots,s_G\ge1$ with $\sum s_g=n-1$ and rationals $0\le a_g\le b_g\le1$. Block $g$ consists of the ranks $s_1+\dots+s_{g-1}+1,\dots,s_1+\dots+s_g$, and $\mu_g$ is the mean of $x$ over block $g$. A profile lies in the cell if
+$$x(a_g)\le\mu_g\le x(b_g)\qquad\text{for all }g.$$
+Here $x(u)=u^2/q(u)$ is increasing on $[0,1]$, with $x(0)=0$ and $x(1)=\tfrac12$.
+
+Because the profile decreases, $\mu_1\ge\mu_2\ge\dots\ge\mu_G$, and every element of block $g$ is at most every element of block $g-1$ and at least every element of block $g+1$. Hence, with $b_0=1$ and $a_{G+1}=0$,
+$$x(a_{g+1})\le\mu_{g+1}\le x_i\le\mu_{g-1}\le x(b_{g-1})\qquad\text{for every rank }i\text{ in block }g.\tag{9.1}$$
+Write $\alpha_g=a_{g+1}$ and $\beta_g=b_{g-1}$ for these bounds on the elements. For the same reason one may assume $a_g\ge a_{g+1}$ and $b_g\le b_{g-1}$ (`tighten`); a cell with some $a_g>b_g$ after this is empty.
+
+**Lemma 9.1 (covers).** (i) The cell with one block, $a_1=0$, $b_1=1$, contains every profile. (ii) *Mean split.* For $a_g<\theta<b_g$, every profile of a cell lies in the cell with $a_g$ replaced by $\theta$ or in the cell with $b_g$ replaced by $\theta$. (iii) *Rank split.* If $s_g\ge2$, every profile of a cell lies in the cell in which block $g$ is replaced by two blocks, of sizes $\lfloor s_g/2\rfloor$ (the top ranks) and $s_g-\lfloor s_g/2\rfloor$, with intervals $[a_g,\beta_g]$ and $[\alpha_g,b_g]$.
+
+*Proof.* (i) $0\le\mu\le\tfrac12$. (ii) $\mu_g\ge x(\theta)$ or $\mu_g\le x(\theta)$. (iii) The mean $\mu'$ of the top ranks of the block is at least $\mu_g\ge x(a_g)$ and, by (9.1), at most $x(\beta_g)$; the mean $\mu''$ of the other ranks is at most $\mu_g\le x(b_g)$ and at least $x(\alpha_g)$. ∎
+
+A **cover tree** is a tree of such splits starting from the cell of (i). By the lemma its leaves cover all profiles. `leaves` replays a tree with these three operations only, so a tree that is stored in a file cannot produce a family that fails to cover.
+
+### 9.2 Facts about $\varphi_n$
+
+Write $\ell(u)=\ln\varphi_n(u)=2\ln u-n\ln q(u)$, regarded as a function of $x=x(u)\in(0,\tfrac12]$. By the proof of Lemma S, step 2,
+$$\frac{d\ell}{dx}=\Gamma(u)=\frac{q(u)\,D_n(u)}{u^2(1+u)},\qquad D_n(u)=(n-1)u^2-(n-2)u+1,$$
+and $\Gamma'(u)$ has the sign of the polynomial $N_n(u)=(qD_n)'(u)\,u(1+u)-q(u)D_n(u)(2+3u)$ of degree $5$. For $n=17$ (`check_shape_facts`, exact rational arithmetic except (F3), which is interval arithmetic):
+
+- **(F1)** $D_{17}(\tfrac{361}{5000})>0>D_{17}(\tfrac{181}{2500})$ and $\tfrac{181}{2500}<\tfrac{15}{32}$. So $\tfrac{361}{5000}<u^*<\tfrac{181}{2500}<u^{**}$: $\varphi_n$ increases on $(0,\tfrac{361}{5000}]$, and on $[\tfrac{181}{2500},1]$ it first decreases and then increases, so its maximum over a subinterval is at an end point.
+- **(F2)** $N_{17}<0$ on $(0,\tfrac{17}{125}]$ and $N_{17}>0$ on $[\tfrac{11}{80},1]$ (on each of $4000$ subintervals the positive and the negative monomials are bounded separately). So $\ell$ is a concave function of $x$ for $u\le0.136$ and a convex one for $u\ge0.1375$. (The inflection is at $u\approx0.1367$.)
+- **(F3)** $\ell(u)\le-7.429-8.7\,x(u)$ for all $0<u\le1$ (adaptive subdivision; on $[u_1,u_2]$ the left side is at most $2\ln u_2-n\ln q(u_1)$ and the right side at least its value at $u_2$). The line is within $0.002$ of the upper concave hull of $\ell$, which touches $\ell$ near $u=0.076$ and at $u=1$.
+
+Consequently $\hat\ell(x)=\min\bigl(\ln\bar\psi(x),\,-7.429-8.7x\bigr)$ is concave on $(0,\tfrac12]$ (a minimum of two concave functions; $\ln\bar\psi$ is concave by Lemma S, step 2) and $\ell\le\hat\ell$.
+
+### 9.3 Lemma C: bounds that hold in a cell
+
+Fix a cell and a counterexample $v$ with profile in it. Put $\Sigma=\sum_ix_i=\tfrac12+\sum_gs_g\mu_g$, so that
+$$\Sigma^{\mathrm{lo}}:=\tfrac12+\sum_gs_gx(a_g)\ \le\ \Sigma\ \le\ \tfrac12+\sum_gs_gx(b_g)=:\Sigma^{\mathrm{hi}}.$$
+Let $q_x(t)$ denote $q$ as a function of $x$, that is $q_x(x(u))=q(u)$; it is increasing and concave (proof of Lemma R).
+
+**Lemma C0 (part of a block).** Let $A$ be a set of $c$ ranks of block $g$, $1\le c<s_g$, and $t=\sum_{i\in A}x_i$. Then
+$$t^{\mathrm{lo}}:=\max\bigl(c\,x(\alpha_g),\ s_gx(a_g)-(s_g-c)x(\beta_g)\bigr)\ \le\ t\ \le\ \min\bigl(c\,x(\beta_g),\ s_gx(b_g)-(s_g-c)x(\alpha_g)\bigr)=:t^{\mathrm{hi}},$$
+$$\sum_{i\in A}q_i\le\min\bigl(c\,q_x(t/c),\ s_gq(b_g)-(s_g-c)q(\alpha_g)\bigr),\qquad\prod_{i\in A}q_i\le q_x(t/c)^c.$$
+For $A$ the whole block: $t=s_g\mu_g\in[s_gx(a_g),s_gx(b_g)]$, $\sum_Aq_i\le s_gq(b_g)$ and $\prod_Aq_i\le q(b_g)^{s_g}$.
+
+*Proof.* The bounds on $t$ are (9.1) applied to the elements of $A$, and $t=s_g\mu_g-\sum_{i\notin A}x_i$ with (9.1) applied to the other elements. By Jensen, $\sum_Aq_i\le c\,q_x(t/c)$. Also $\sum_Aq_i=\sum_{\text{block}}q_i-\sum_{i\notin A}q_i\le s_gq_x(\mu_g)-(s_g-c)q(\alpha_g)$. The product is at most the $c$-th power of the mean. ∎
+
+**Lemma C.** In a cell:
+
+- **(C1)** $\ln P(u)\le\sum_gs_gJ_g-n\ln(2\Sigma^{\mathrm{lo}})$, where $J_g$ is the smallest of the following numbers that are available. (a) $\max\{\ell(u):\alpha_g\le u\le\beta_g\}$, or for a block of one runner $\max\{\ell(u):a_g\le u\le b_g\}$. (b) $\max\{\hat\ell(x):x(a_g)\le x\le x(b_g)\}\le\min\bigl(\ln\bar\psi(x(b_g)),\,-7.429-8.7\,x(a_g)\bigr)$. (c) If $\beta_g\le\tfrac{17}{125}$: $\max\{\ell(u):a_g\le u\le b_g\}$. (d) If $\alpha_g\ge\tfrac{11}{80}$ and $\alpha_g<\beta_g$: the larger of the values at $x(a_g)$ and $x(b_g)$ of the chord of $\ell$ between $x(\alpha_g)$ and $x(\beta_g)$.
+- **(C2)** For every $F\subseteq[n]$ with $k$ elements, every $\rho\ge1$ and $m>0$: $\bigl(\sum_Fq_i\bigr)\min(m,\rho-w_F)\le\Psi_{\mathrm{cell}}(k,\rho,m)$, the number defined in the proof.
+- **(C3)** Every set of $k\le n-1$ runners has $\sum x_i\ge X^{\mathrm{bot}}_k$, hence weight share at least $X^{\mathrm{bot}}_k/\Sigma^{\mathrm{hi}}$. Here $X^{\mathrm{bot}}_k$ is the sum of $s_gx(a_g)$ over the lowest blocks that fit into $k$ ranks, plus $t^{\mathrm{lo}}$ of Lemma C0 for the remaining $c$ ranks of the next block (or $0$ if that is negative).
+- **(C4)** The product of the $j$ largest $q_i$ is at most $Q^{\mathrm{top}}_j:=2\prod q(b_g)^{s_g}\cdot q_x(t^{\mathrm{hi}}/c)^c$, the product over the highest blocks that fit into $j-1$ ranks, and $t^{\mathrm{hi}}$ for the remaining $c$ ranks of the next block.
+- **(C5)** For every set $A$ of $m$ of the $n-1$ ranks, $\sum_{i\in A}\ell(x_i)\le\mathrm{rest}_m$, the sum of the $m$ largest of the numbers $E_i$, where $E_i$ is the bound (a) of the block of rank $i$.
+
+*Proof.* (C1) By (5.1), $P(u)=(2\Sigma)^{-n}\prod_{i\ne i_0}\varphi_n(u_i)$, so $\ln P=-n\ln(2\Sigma)+\sum_g\sum_{i\in g}\ell(x_i)$, and $\Sigma\ge\Sigma^{\mathrm{lo}}$. For one block: (a) is (9.1). (b) is Jensen for the concave majorant $\hat\ell$ of §9.2: $\tfrac1{s_g}\sum\ell(x_i)\le\hat\ell(\mu_g)$; $\ln\bar\psi$ is non-decreasing and the line decreases. (c) If $\beta_g\le\tfrac{17}{125}$, all elements lie where $\ell$ is concave (F2), so $\tfrac1{s_g}\sum\ell(x_i)\le\ell(\mu_g)$. (d) If $\alpha_g\ge\tfrac{11}{80}$, all elements lie where $\ell$ is convex, so $\ell(x_i)$ is at most the chord at $x_i$; the chord is linear, so the mean is at most the chord at $\mu_g$, which is at most its larger end value on $[x(a_g),x(b_g)]$. The maxima of $\ell$ over intervals are evaluated by (F1).
+
+(C2) Let $F$ contain $e\in\{0,1\}$ times the fastest runner and $c_g$ ranks of block $g$, with sums $t_g$ of $x$. Then $\sum_Fq_i=2e+\sum_g\sum_{F\cap g}q_i$ and $w_F=(\tfrac e2+\sum_gt_g)/\Sigma$. For each block with $0<c_g<s_g$ the interval $[t^{\mathrm{lo}},t^{\mathrm{hi}}]$ of Lemma C0 is cut into finitely many pieces $[p_i,p_{i+1}]$; on the piece that contains $t_g$, $\sum_{F\cap g}q_i\le\min\bigl(c_gq_x(p_{i+1}/c_g),\ s_gq(b_g)-(s_g-c_g)q(\alpha_g)\bigr)$ and $t_g\ge p_i$. For a whole block the pair is $(s_gq(b_g),\ s_gx(a_g))$. So there is a choice of one option $(Q_g,X_g)$ per block, with total count $k-e$, such that $\sum_Fq_i\le2e+\sum Q_g$ and $w_F\ge(\tfrac e2+\sum X_g)/\Sigma^{\mathrm{hi}}$. Since $0\le\rho-w_F$, the left side of (C2) is at most $(2e+\sum Q_g)\min\bigl(m,\rho-(\tfrac e2+\sum X_g)/\Sigma^{\mathrm{hi}}\bigr)$. $\Psi_{\mathrm{cell}}(k,\rho,m)$ is the maximum of this expression over all choices of options with total count $k-e$, $e\in\{0,1\}$; it is computed by dynamic programming over the blocks, keeping for each count the pairs $(\sum Q,\sum X)$ that are not dominated (larger $Q$ and smaller $X$ give a larger value).
+
+(C3) A set of $k$ runners has $\sum x_i$ at least the sum over the $k$ lowest ranks (the fastest runner has the largest $x$). Apply Lemma C0 block by block.
+
+(C4) The largest $q$ is $2$, the next ones are those of the top ranks. Apply Lemma C0.
+
+(C5) is (9.1), rank by rank. ∎
+
+*Remarks.* For a cell of one block, (C2) is Lemma R with the weight $w_F$ computed from $\Sigma^{\mathrm{hi}}$ instead of the worst case $x_i=\tfrac12$ off $F$. For a cell with $a_g=b_g$ for all $g$ and equal means, all the bounds are attained by the profile with all $x_i$ equal. So nothing is lost on flat profiles, and the profiles that matter are nearly flat.
+
+*Arithmetic.* The $a_g,b_g$ are rationals, $q$ and $x$ are exact rationals. $q_x(t)$ is bounded by $q(u')$ for a rational $u'$ with $x(u')\ge t$, checked exactly (`u_of_x_hi`). Before the dynamic programme the $Q$ are rounded up and the $X$ down to multiples of $2^{-64}$. $\Psi_{\mathrm{cell}}$ is then an exact rational, and the code uses $\min(\Psi_{\mathrm{cell}},\Psi)$ with the $\Psi$ of Lemma R. *Numerical cross-check* (`test_lemma_C_numeric`): for random profiles in random cells, (C1), (C3), (C4), (C5) hold, and (C2) holds against the maximum over all subsets $F$ of sizes $1,2,3,17$ and two random sizes, by brute force.
+
+### 9.4 The scenario table and the exclusion in a cell
+
+**Theorem 4.2 in a cell.** Theorem 4.2 holds for a counterexample with profile in a given cell when every $\Psi(k,\rho,m)$ in the definition of "passes" and in the conditions on $\Psi(1,1,1)$ is replaced by $\min(\Psi,\Psi_{\mathrm{cell}})(k,\rho,m)$.
+
+*Proof.* In the proof of Theorem 4.2, $\Psi$ enters only as an upper bound for $(\sum_{i\in F'}\sqrt{c_i})^2$ over a set $F'$ with $k$ elements, rank at most $\rho$ and $\sum_{F'}h_i\le m$, and (for $k=1$) as an upper bound for $c_i$. By Cauchy–Schwarz and (h2), (h3), as in the proof of Lemma R, $(\sum_{F'}\sqrt{q_ih_i})^2\le(\sum_{F'}q_i)\min(m,\rho-w_{F'})$, which is at most $\Psi_{\mathrm{cell}}(k,\rho,m)$ by (C2). For one coordinate, $c_i=q_ih_i\le q_i\min(1,1-w_i)$. ∎
+
+In the binding scenario this gives $R=\frac j{n+1}\big/\sqrt{\Psi_{\mathrm{cell}}(n-j+1,2,2)}$ (`test_cell_radii_improve_on_the_table`).
+
+**Lemma E′ (exclusion in a cell).** Let $v$ be a counterexample with profile in a given cell, with $DN_L\mid\prod v$ as in Lemma F, $\ln(DN_L)\ge T$, and $\ln\prod v<B$. Let $C$ be a parallel class of $M(V_j)$ with $k\ge2$ elements, $R>0$, and
+$$\ln\rho^*=\frac{2\Delta(k)}{k-1}+\ln Q^{\mathrm{top}}_j+j\ln\frac{4R^2}j,\qquad\Delta(k)=B-T+\sum_{p\mid D}\beta_p(k)\ln p.$$
+Then $T_j>4R^2$ in each of the following cases.
+
+- **(W) weight.** $X^{\mathrm{bot}}_k/\Sigma^{\mathrm{hi}}\ge\rho^*$.
+- **(L) light.** $\ln\prod v\ge\Lambda_0$, $\prod_{i\le d}t_i\ge K$, $\rho^*<\tfrac1{n-k+1}$, and
+$$\tfrac12\Bigl[k\ln\bar\psi\Bigl(\frac{\rho^*\Sigma^{\mathrm{lo}}}k\Bigr)-n\ln(2\Sigma^{\mathrm{lo}})+\mathrm{rest}_{n-1-k}\Bigr]-\tfrac n2\ln K<\Lambda_0.$$
+- **(S′)** $\ln\prod v\ge\Lambda_0$, $\prod_{i\le d}t_i\ge K$, $j\le n-k$, and the second alternative of Lemma E holds with $F=4R^2$, $\Delta=\Delta(k)$ and $\Lambda_0$.
+
+*Proof.* Suppose $T_j\le4R^2$. By Lemma F, $d=\gcd(v_C)$ has $d^2<e^{2\Delta(k)/(k-1)}$. By Lemma D and (C4), $\rho_C\le d^2Q_j(4R^2/j)^j<\rho^*$.
+
+(W) By (C3), $\rho_C\ge X^{\mathrm{bot}}_k/\Sigma^{\mathrm{hi}}\ge\rho^*$, a contradiction.
+
+(L) As in the proof of Lemma S, $\rho_C<\tfrac1{n-k+1}$ shows that the fastest runner is not in $C$, and (5.1) gives $\ln P=-n\ln(2\Sigma)+\sum_C\ell(x_c)+\sum_{i\notin C\cup\{i_0\}}\ell(x_i)$. The last sum is at most $\mathrm{rest}_{n-1-k}$ by (C5). By steps 2 and 3 of that proof, $\sum_C\ell(x_c)\le k\ln\bar\psi(\rho_C\Sigma/k)\le k\ln\bar\psi(\rho^*\Sigma/k)$. By step 4, $f(\Sigma)=-n\ln\Sigma+k\ln\bar\psi(\rho^*\Sigma/k)$ is decreasing, and $\Sigma\ge\Sigma^{\mathrm{lo}}$. So $\ln P$ is at most the bracket, and (2.1) gives $\ln\prod v<\Lambda_0$, a contradiction.
+
+(S′) is Lemma E; it uses nothing about the cell. ∎
+
+*Remarks.* For the cell of one block with $[a,b]=[0,1]$: $Q^{\mathrm{top}}_j=2^j$, $\Sigma^{\mathrm{lo}}=\tfrac12$, $\mathrm{rest}_m=m\ln\Phi_n$, and (L) is the first alternative of Lemma E. (W) is new: it needs no lower value $\Lambda_0$, and in a cell in which no runner is very slow it excludes classes that Lemma E cannot. $\ln\bar\psi(x)$ is bounded by $\ell(u')$ for a rational $u'\le\tfrac{361}{5000}$ with $x(u')\ge x$ (F1), and by $\ln\Phi_n$ otherwise (`ln_psibar_hi`).
+
+### 9.5 The closure over a cover
+
+**Proposition 9.2 (one step).** Let $\Lambda_1>\Lambda_0\ge T$. Suppose every counterexample $v$ with $DN_L\mid\prod v$ and $\ln(DN_L)\ge T$ has $\ln\prod v<\Lambda_1$. Suppose a finite family of cells contains every profile, and in each cell the following procedure ends with a number $B^{\mathrm{fin}}<\Lambda_0$. Then every such $v$ has $\ln\prod v<\Lambda_0$.
+
+*Procedure in a cell.* As in Proposition 6.1, with these changes. $B^{(\sigma)}=\min\bigl(\Lambda_1,\ \tfrac12L-\tfrac n2\ln K^{(\sigma)}\bigr)$, where $L$ is the smaller of the bound (C1) and $2n\ln\tfrac{r_n}n$. A scenario is covered by Theorem 4.2 in the cell. A class is excluded by Lemma E′ with $B=B^{(\sigma)}$, $K=K^{(\sigma)}$ and the given $\Lambda_0$.
+
+*Proof.* Let $v$ be such a counterexample with $\ln\prod v\ge\Lambda_0$, and take a cell that contains its profile. The induction of Proposition 6.1 goes through: at each stage $T_j>4(R^{(\sigma)}_j)^2$ for all $j$, $\prod t_i\ge K^{(\sigma)}$, and $\ln\prod v<B^{(\sigma)}$ by (2.1) and (C1). At the end $\ln\prod v<B^{\mathrm{fin}}<\Lambda_0$, a contradiction. ∎
+
+**Theorem C″.** Let $686.602945=\Lambda^{(0)}>\Lambda^{(1)}>\dots>\Lambda^{(m)}=T$ and suppose Proposition 9.2 applies to each pair $(\Lambda^{(i-1)},\Lambda^{(i)})$ with a cover of its own. Then no primitive counterexample has $\prod v$ divisible by $DN_L$ with $N_L$ squarefree, prime to $D$, and $\ln(DN_L)\ge T$.
+
+*Proof.* $\ln\prod v<\Lambda^{(0)}$ is the plain flag bound. Step $i$ gives $\ln\prod v<\Lambda^{(i)}$, and the last step contradicts $\ln\prod v\ge\ln(DN_L)\ge T$. ∎
+
+**How it is checked.** A certificate (`cells_cert/NAME.json.gz`) holds $T$, $D$, the chain, and one cover tree per step. `cells.verify_cert` checks that the chain starts at the plain flag bound, that consecutive steps fit and that the last lower value is $T$; replays each tree (Lemma 9.1); and for every leaf builds the bounds of Lemma C (`RCell`) and runs `check_stages`, which justifies every radius from the previous stage with the exact predicates of Theorem 4.2 and the interval predicates of Lemma E′, exactly as `multistep.check_stage_list` does. The radii that are tried come from a floating-point copy of the procedure (`fev`); a radius that the rigorous predicates do not confirm is lowered or dropped, so the floating-point code is not part of the proof. The trees are found by `cells_search.py` (depth-first, floating point).
+
+### 9.6 Result (computed, exact and interval arithmetic; not yet reviewed)
+
+**One verification serves the three divisors.** $\beta_p(k)$ of Lemma F is non-decreasing in the exponent $e_p$ (checked for $e_p\le7$ and $k\le17$ in `test_beta_is_monotone_in_the_exponent`), so for a divisor $D'$ of $D$ the number $\Delta(k)$ of $D'$ is at most that of $D$ at the same $B$ and $T$. Every condition of Lemma E′ is monotone in $\Delta(k)$: $\ln\rho^*$ increases with it, and $\bar\psi$ is non-decreasing. So a certificate checked with the $\Delta$ of $D=2^7\cdot3^4\cdot5\cdot7\cdot11\cdot13\cdot17$ proves Theorem C″ for the same $T$ and for each of $\operatorname{lcm}(2,\ldots,18)$, $D_7$ and $D$ in the hypothesis "$D'N_L\mid\prod v$, $\ln(D'N_L)\ge T$".
+
+| certificate | $T$ | chain of lower values | cells | gate target $T-\ln D'$ |
+| --- | --- | --- | --- | --- |
+| `d74_560` | $560$ | $681,\ 676,\ \ldots,\ 566,\ 561,\ 560$ (steps of $5$ from $681$ to $561$) | $22432$ in $26$ steps; the largest covers have $5257$ ($636\to631$), $3844$, $3176$ and $2608$ cells; the first seven steps need one cell | $<543.678781$ with $\operatorname{lcm}(2,\ldots,18)$; $<541.599340$ with $D_7$ (forced $2^7$); $<539.402115$ with $2^7\cdot3^4\cdot5\cdot7\cdot11\cdot13\cdot17$ |
+
+**Theorem C″ (result).** Assume the inputs of §6.3 (without the relation-rank prior: the chain starts at the plain flag bound). Let $D'$ be one of the three divisors, known to divide $\prod v$ for every primitive counterexample, and $P$ a set of primes $p > 18$ each dividing $\prod v$ for every primitive counterexample. If $\sum_{p\in P}\ln p$ is at least the gate target of $D'$ in the table, then $\mathrm{LRC}(17)$ holds.
+
+Every one of the $22432$ leaves passed `verify_leaf` (`python3 cells.py d74_560`, about 9 minutes on 4 cores). The improvement over §6.4 is $11.41$ in every target.
+
+Observations.
+
+- *What limits $T$.* Not the new floor. In floating point, for a single shape (a cell reduced to a point, exclusion (W) only, no chain) the closure succeeds for $T$ above a critical value between $532$ and $544.3$ for every shape tried (two-block shapes on a grid of 15 values of $u$, and the shapes near the optimum of §9.0); the largest values, about $544$, occur for one fast runner at $u\approx0.2$–$0.3$ and fifteen at $u\approx0.02$–$0.07$. So with fine enough cells the method should reach about $T=545$. The cost is the number of cells at the start of the cascade (priors $645$ to $600$), where $\Delta$ is large.
+- *The search is not optimised.* Splits bisect the widest interval in a fixed metric. A search that splits at the thresholds of Lemma E′ would need fewer cells.
+- *Silver's number.* The target $539.40$ is below the $540.69$ that corresponds to his claimed $561.98$ (§0). The two are not comparable in detail: his divisor is $D_2$, and his is a claim without published proof.
 
 ## Sources
 
