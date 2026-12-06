@@ -218,6 +218,8 @@ So the generic SAT route does not reach the closing level within the budget. Thi
 
 $53$ and $71$ were not attempted, since their closing levels need larger moduli ($53\cdot2^7 = 6784$, $71\cdot2^6 = 4544$).
 
+**Update (2026-12-06).** The three gates are now closed by our own lifting tree, with our own parent rule; its node counts equal Silver's at every level. See `small-gates17.md`. The paragraphs of this section are kept as written.
+
 **Cost estimate.** Reproducing Silver's node counts exactly needs his canonical-parent rule, which is specified only in his C++. A Python re-implementation would handle about $3\cdot10^7$ nodes at 31 at a few $\mu\mathrm{s}$ each, i.e. hours rather than minutes, so it was not attempted under the 2-hour cap.
 
 ## 4. Reproduction
