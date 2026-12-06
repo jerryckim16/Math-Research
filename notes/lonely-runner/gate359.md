@@ -8,6 +8,9 @@ Scope: the fourth full closure of an 18-runner gate, after $p=251$, $269$, $277$
 
 Labels follow `README.md`. The result is a **certificate-checked computation**, given the dependencies listed in §1.
 
+
+**Coordinator review (2026-12-06).** Totals re-summed independently from `shards.jsonl` (all 512 shards ok; bases equal the binomial formula, $11{,}140{,}078$), and shard 400 regenerated in a new work directory with every record field identical except wall time. This is agreement between two runs of the same code, not an independent recount.
+
 ## 0. Result
 
 Run 2026-12-05 23:41 to 2026-12-06 04:06 UTC (4.4 h wall on 4 cores, with one stop at the 2 h background limit and one container restart; 3.35 h summed shard wall time per core). **Every base closes.**
