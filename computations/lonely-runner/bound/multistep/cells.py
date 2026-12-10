@@ -268,6 +268,13 @@ def piece_points(tl, th):
     return sorted(set(pts))
 
 
+def piece_points_lin(tl, th, n):
+    """Cut [tl, th] into n pieces of equal length (exact rationals)."""
+    if th <= tl * Fr(51, 50) or th <= 0:
+        return [tl, th]
+    return [tl + (th - tl) * i / n for i in range(n + 1)]
+
+
 def u_of_x_hi(xv):
     """Rational u in [0, 1] with x(u) >= xv (0 <= xv <= 1/2)."""
     if xv >= Fr(1, 2):
@@ -305,6 +312,48 @@ def front_dp(items):
     return fr
 
 
+EX_SHIFT = 53                   # fine mode: X is rounded down to multiples of 2^-11
+Q_SHIFT = 24                    # fine mode: Q is rounded up to multiples of 2^-40
+_NEGBIG = -(1 << 62)
+
+
+def dense_dp(items, nb):
+    """Fine mode.  items: per block a list of options (count, Q, X), Q and X
+    non-negative integers in units of 1/SC.  Q is rounded up to a multiple of
+    2^-40 and X down to a multiple of 2^-11 (option by option, so every sum
+    is rounded the same way).  Returns {count: (Q, X) front} in units of
+    1/SC, as front_dp does: every choice of one option per block with that
+    total count has sum of Q <= Q' and sum of X >= X' for a point (Q', X')
+    of the front.  The sums are exact 64-bit integers: each Q is below 2^46 and there are at
+    most 16 blocks.
+    nb: a number of X-buckets that no sum can reach."""
+    import numpy as np
+    cur = {0: np.full(nb, _NEGBIG, dtype=np.int64)}
+    cur[0][0] = 0
+    for opts in items:
+        io = [(c, -((-Q) >> Q_SHIFT), X >> EX_SHIFT) for c, Q, X in opts]
+        assert all(0 <= dq < (1 << 46) and 0 <= db < nb for c, dq, db in io)
+        new = {}
+        for k, a in cur.items():
+            for c, dq, db in io:
+                t = new.get(k + c)
+                if t is None:
+                    t = new[k + c] = np.full(nb, _NEGBIG, dtype=np.int64)
+                if db == 0:
+                    np.maximum(t, a + dq, out=t)
+                else:
+                    np.maximum(t[db:], a[:nb - db] + dq, out=t[db:])
+        cur = new
+    out = {}
+    for k, a in cur.items():
+        m = np.maximum.accumulate(a)
+        idx = np.flatnonzero(a[1:] > m[:-1]) + 1
+        pts = [(int(a[0]) << Q_SHIFT, 0)] if a[0] >= 0 else []
+        pts += [(int(a[i]) << Q_SHIFT, int(i) << EX_SHIFT) for i in idx if a[i] >= 0]
+        out[k] = pts
+    return out
+
+
 _PSI_OLD = {}
 
 
@@ -335,9 +384,13 @@ HALF_GLOBAL = (N * iv.log(ivq(M.R_N[N]) / N)).b      # (1/2) ln P(u) <= n ln(r_n
 
 
 class RCell:
-    """Rigorous bounds in a cell (Lemma C of the note)."""
+    """Rigorous bounds in a cell (Lemma C of the note).  fine = 0: the
+    dynamic programme of section 9.3.  fine = n > 0 (section 10.3): every
+    range of partial sums is cut into n equal pieces, the mean interval of a
+    whole block is cut in the same way, and the fronts are thinned by
+    front_dp_q."""
 
-    def __init__(self, cell):
+    def __init__(self, cell, fine=0):
         self.cell = cell
         G = len(cell)
         gr = []
@@ -377,15 +430,22 @@ class RCell:
                 if tl > th:
                     continue                     # no such choice of c elements
                 cap = s * qf(b) - (s - c) * qf(al)
-                pts = piece_points(tl, th)
+                pts = piece_points_lin(tl, th, fine) if fine else piece_points(tl, th)
                 info[c] = (tl, th)
                 for i in range(len(pts) - 1):
                     Q = min(c * qf(u_of_x_hi(pts[i + 1] / c)), cap)
                     opts.append((c, _up(Q), _dn(pts[i])))
-            opts.append((s, _up(s * qf(b)), _dn(s * xa)))
+            if fine:                             # the whole block, by pieces of s * mean
+                pts = piece_points_lin(s * xa, s * xb, fine)
+                for i in range(len(pts) - 1):
+                    Q = min(s * qf(u_of_x_hi(pts[i + 1] / s)), s * qf(b))
+                    opts.append((s, _up(Q), _dn(pts[i])))
+            else:
+                opts.append((s, _up(s * qf(b)), _dn(s * xa)))
             items.append(opts)
             part.append(info)
-        self.front = front_dp(items)
+        self.front = (dense_dp(items, ((self.Shi_int >> EX_SHIFT) + 2)) if fine
+                      else front_dp(items))
         acc, cnt = Fr(0), 0
         for (s, a, b, al, bu), (xa, xb, xal, xbu), info in zip(gr[::-1], xs[::-1], part[::-1]):
             for p in range(1, s):
@@ -413,6 +473,7 @@ class RCell:
         self._psi = {}
         self._cov = {}
         self._f2 = {}
+        self._fnp = {}
 
     # ---- Lemma R in the cell
     def Psi(self, k, rho, m):
@@ -420,12 +481,35 @@ class RCell:
         if key not in self._psi:
             # Q min(m, rho - X / Shi), with numerators over the denominator Shi_int * SC
             S, best = self.Shi_int, 0
-            for Q, X in self.front.get(k, ()):
+            for Q, X in self._near_max(k, 0, 0, rho, m):
                 best = max(best, Q * min(m * S, rho * S - X))
-            for Q, X in self.front.get(k - 1, ()):
+            for Q, X in self._near_max(k - 1, 2 * SC, SC // 2, rho, m):
                 best = max(best, (Q + 2 * SC) * min(m * S, rho * S - X - SC // 2))
             self._psi[key] = min(Fr(best, S * SC), psi_old(k, rho, m))
         return self._psi[key]
+
+    def _near_max(self, k, dQ, dX, rho, m):
+        """The points (Q, X) of the front of count k at which
+        (Q + dQ) min(m S, rho S - X - dX) can be maximal.  For a short front:
+        all of them.  For a long one the values are first computed in
+        double precision; a point is dropped only if its floating value is
+        below the largest one by more than 2^-30 of (Q_max + dQ) rho S, which
+        exceeds the rounding error of the two values by a wide margin (every
+        input except S is exactly representable, S has relative error
+        2^-53, and there are three operations).  The exact maximum over the
+        points that are kept is then the exact maximum over the front."""
+        pts = self.front.get(k, ())
+        if len(pts) <= 24:
+            return pts
+        if k not in self._fnp:
+            import numpy as np
+            self._fnp[k] = (np.array([float(Q) for Q, X in pts]), np.array([float(X) for Q, X in pts]))
+        import numpy as np
+        Qa, Xa = self._fnp[k]
+        Sf = float(self.Shi_int)
+        v = (Qa + float(dQ)) * np.minimum(m * Sf, rho * Sf - Xa - float(dX))
+        tol = (float(Qa.max()) + float(dQ)) * rho * Sf * 2.0 ** -30
+        return [pts[i] for i in np.flatnonzero(v >= v.max() - tol)]
 
     def _flat2(self, k, m, rhs, rho):
         """Largest R^2 allowed by 2 g k + 2 R sqrt(Psi) <= rhs (None: no R)."""
@@ -466,7 +550,7 @@ class RCell:
         return 2 * iv.mpf(Dk) / (k - 1) + iv.mpf(self.lnQ[j]) + j * iv.log(ivq(4 * R * R / j))
 
     def weight_ok(self, j, k, R, Dk):
-        return self.lnXb[k] != NEG and self.lnXb[k] >= self.ln_rho_star(j, k, R, Dk).b
+        return self.lnXb[k] != NEG and self.lnXb[k] > self.ln_rho_star(j, k, R, Dk).b
 
     def light_ok(self, j, k, R, Dk, ln_K_lo, lower):
         lr = self.ln_rho_star(j, k, R, Dk)
@@ -530,6 +614,52 @@ def K_A():
     if "K" not in _KA:
         _KA["K"] = _K_of({j: M.R_A(N, j) for j in range(1, N - 1)})
     return _KA["K"]
+
+
+# ------------------------------------------------------------ shift lemma
+def shift_mu(m, n=N):
+    """Largest integer delta >= 1 with ceil(2 g delta) / delta >= 1/m,
+    g = 1/(n+1); needs 2 g m < 1.  The inequality forces
+    delta < m (n+1) / (n+1-2m), so the search is finite."""
+    assert 1 <= m and 2 * m < n + 1
+    best, top = 1, (m * (n + 1)) // (n + 1 - 2 * m) + 1
+    for dl in range(1, top + 1):
+        if dl <= m * (-((-2 * dl) // (n + 1))):
+            best = dl
+    return best
+
+
+def shift_D(n=N):
+    """{k: D(k)} for n - k < (n+1)/2.  Lemma SH of the note (section 10):
+    an integer d that divides k of the speeds of a primitive counterexample
+    to LRC(n) satisfies d <= D(k), given LRC(k'), k <= k' <= n-1.
+    D(n) = 1 and D(k) = D(k+1) * shift_mu(n - k)."""
+    out, cur, k = {}, 1, n - 1
+    while 2 * (n - k) < n + 1:
+        cur *= shift_mu(n - k, n)
+        out[k] = cur
+        k -= 1
+    return out
+
+
+class WasteShift:
+    """Lemma F of the note together with Lemma SH: (k-1) ln d <= Delta'(k),
+    Delta'(k) = min(Delta(k), (k-1) ln D(k)).  The inequality is not strict
+    (Lemma SH gives d <= D(k)), which is why weight_ok is strict."""
+
+    def __init__(self, T, D):
+        self.base = M.Waste.refined(T, D)
+        self.cap = {k: ((k - 1) * iv.log(dk)).b for k, dk in shift_D(N).items()}
+
+    def delta(self, B, n):
+        d = self.base.delta(B, n)
+        return {k: (min(v, self.cap[k]) if k in self.cap else v) for k, v in d.items()}
+
+
+def cap_f():
+    """ln D(k) as floats, for fev."""
+    D = shift_D(N)
+    return {k: (math.log(D[k]) if k in D else 1e300) for k in range(2, N + 1)}
 
 
 def check_stages(rc, waste, prior, lower, stages):
@@ -674,10 +804,24 @@ def bonus_f(D):
             for k in range(2, N + 1)}
 
 
-def fev(cell, T, bon, prior, lower, want_stages=False):
+def _pts_f(tl, th, fine):
+    if fine:
+        if th <= tl * 1.02 or th <= 0:
+            return [tl, th]
+        return [tl + (th - tl) * i / fine for i in range(fine + 1)]
+    if th <= tl * 1.02 or th < 1e-9:
+        return [tl, th]
+    if tl > 0 and th / tl < 50:
+        return [tl] + [tl * (th / tl) ** (i / NT) for i in range(1, NT)] + [th]
+    return [tl] + [p for p in (th * 0.25 ** (NT - 1 - i) for i in range(NT - 1))
+                   if tl < p < th] + [th]
+
+
+def fev(cell, T, bon, prior, lower, want_stages=False, dcap=None, fine=0):
     """Floating-point version of the staged closure in a cell.  Returns the
     final bound, and the list of radius vectors (integers, in units of
-    1/GRID, rounded down by 2 units) if want_stages."""
+    1/GRID, rounded down by 2 units) if want_stages.  dcap: ln D(k) of the
+    shift lemma (cap_f()), or None for the waste inequality alone."""
     cell = tuple((s, float(a), float(b)) for s, a, b in cell)
     gr = []
     for i, (s, a, b) in enumerate(cell):
@@ -708,19 +852,28 @@ def fev(cell, T, bon, prior, lower, want_stages=False):
                 continue
             info[c] = (tl, th)
             cap = s * _q(b) - (s - c) * _q(al)
-            if th <= tl * 1.02 or th < 1e-9:
-                pts = [tl, th]
-            elif tl > 0 and th / tl < 50:
-                pts = [tl] + [tl * (th / tl) ** (i / NT) for i in range(1, NT)] + [th]
-            else:
-                pts = [tl] + [p for p in (th * 0.25 ** (NT - 1 - i) for i in range(NT - 1))
-                              if tl < p < th] + [th]
+            pts = _pts_f(tl, th, fine)
             for i in range(len(pts) - 1):
                 opts.append((c, min(c * _qx(pts[i + 1] / c), cap), pts[i]))
-        opts.append((s, s * _q(b), s * xa))
+        if fine:
+            pts = _pts_f(s * xa, s * xb, fine)
+            qb = s * _q(b)
+            for i in range(len(pts) - 1):
+                opts.append((s, min(s * _qx(pts[i + 1] / s), qb), pts[i]))
+        else:
+            opts.append((s, s * _q(b), s * xa))
         items.append(opts)
         part.append(info)
-    fr = front_dp(items)
+    frn = None
+    if fine:
+        import numpy as np
+        fi = dense_dp([[(c, int(Q * SC) + 1, int(X * SC)) for c, Q, X in opts] for opts in items],
+                      int(Shi * 2048) + 3)
+        fr = None
+        frn = {k: (np.array([Q / SC for Q, X in lst]), np.array([X / SC for Q, X in lst]))
+               for k, lst in fi.items() if lst}
+    else:
+        fr = front_dp(items)
     Xbot = [0.0] * (NF + 1)
     acc, cnt = 0.0, 0
     for (s, a, b, al, bu), info in zip(gr[::-1], part[::-1]):
@@ -743,6 +896,16 @@ def fev(cell, T, bon, prior, lower, want_stages=False):
     def Psi(k, rho, m):
         key = (k, rho, m)
         v = psi.get(key)
+        if v is None and frn is not None:
+            v = 0.0
+            if k in frn:
+                Qa, Xa = frn[k]
+                v = float((Qa * np.minimum(m, rho - Xa / Shi)).max())
+            if k - 1 in frn:
+                Qa, Xa = frn[k - 1]
+                v = max(v, float(((Qa + 2) * np.minimum(m, rho - (Xa + 0.5) / Shi)).max()))
+            v = min(v, _psi_old_f(k, rho, m))
+            psi[key] = v
         if v is None:
             v = 0.0
             for Q, X in fr.get(k, ()):
@@ -822,7 +985,10 @@ def fev(cell, T, bon, prior, lower, want_stages=False):
                             xv = _phi_inv(y)
                             L0 = min(math.log(2 * k1 * xv) if xv > 0 else -1e300, cap)
                         L = max(L, L0)
-                    L -= 2 * (B - T + bon[k1]) / (k1 - 1)
+                    dl = (B - T + bon[k1]) / (k1 - 1)
+                    if dcap is not None and dcap[k1] < dl:
+                        dl = dcap[k1]
+                    L -= 2 * dl
                     if L > -1e200:
                         e = 0.5 * math.sqrt(j * math.exp(L / j)) if L / j < 50 else 1.0
                         if e > v:
@@ -889,18 +1055,20 @@ class Limit(Exception):
     pass
 
 
-def search(T, D, prior, lower, limit=20000, margin=0.02, cell=ROOT, count=None):
+def search(T, D, prior, lower, limit=20000, margin=0.02, cell=ROOT, count=None, shift=False,
+           fine=0):
     """Depth-first search for a cover of `cell` by cells in which the
     floating-point closure ends below lower - margin.  Returns the tree:
     ["L"] | ["m", i, "num/den", tree_hi, tree_lo] | ["r", i, tree]."""
     bon = bonus_f(D)
+    cap = cap_f() if shift else None
     count = count if count is not None else [0]
 
     def rec(c):
         count[0] += 1
         if count[0] > limit:
             raise Limit()
-        if fev(c, T, bon, prior, lower) < lower - margin:
+        if fev(c, T, bon, prior, lower, dcap=cap, fine=fine) < lower - margin:
             return ["L"]
         sp = choose_split(c)
         if sp is None:
@@ -945,24 +1113,27 @@ _WASTE = {}
 
 def verify_leaf(args):
     """Rigorous check of one leaf: True iff the proved bound is < lower."""
-    cell, T, D, prior, lower = args
-    rc = RCell(cell)
-    if (T, D) not in _WASTE:
-        _WASTE[(T, D)] = M.Waste.refined(T, D)
-    waste = _WASTE[(T, D)]
+    cell, T, D, prior, lower = args[:5]
+    shift = len(args) > 5 and args[5]
+    fine = args[6] if len(args) > 6 else 0
+    rc = RCell(cell, fine)
+    if (T, D, shift) not in _WASTE:
+        _WASTE[(T, D, shift)] = WasteShift(T, D) if shift else M.Waste.refined(T, D)
+    waste = _WASTE[(T, D, shift)]
     B = min(iv.mpf(ivq(prior).b).b, rc.bound(K_A()))
     if lt(B, ivq(lower)):
         return True
-    _, stages = fev(cell, float(T), bonus_f(D), float(prior), float(lower), want_stages=True)
+    _, stages = fev(cell, float(T), bonus_f(D), float(prior), float(lower), want_stages=True,
+                    dcap=cap_f() if shift else None, fine=fine)
     return lt(check_stages(rc, waste, prior, lower, stages), ivq(lower))
 
 
-def verify_step(tree, T, D, prior, lower, pool=None, sample=None):
+def verify_step(tree, T, D, prior, lower, pool=None, sample=None, shift=False, fine=0):
     """All leaves of the tree pass.  Returns (ok, number of leaves, failures)."""
     cells = leaves(tree)
     if sample is not None:
         cells = cells[::max(1, len(cells) // sample)]
-    args = [(c, T, D, prior, lower) for c in cells]
+    args = [(c, T, D, prior, lower, shift, fine) for c in cells]
     res = pool.map(verify_leaf, args, chunksize=8) if pool else list(map(verify_leaf, args))
     bad = [c for c, r in zip(cells, res) if not r]
     return not bad, len(cells), bad
@@ -1007,7 +1178,9 @@ def verify_cert(name, pool=None, sample=None, log=None):
     for st in cert["steps"]:
         prior, lower = Fr(st["prior"]), Fr(st["lower"])
         assert prior == cur and T <= lower < prior
-        good, nl, bad = verify_step(st["tree"], T, D, prior, lower, pool, sample)
+        good, nl, bad = verify_step(st["tree"], T, D, prior, lower, pool, sample,
+                                    shift=bool(cert.get("shift", False)),
+                                    fine=int(cert.get("pieces", 0)))
         if log:
             log(prior, lower, nl, good)
         ok = ok and good
