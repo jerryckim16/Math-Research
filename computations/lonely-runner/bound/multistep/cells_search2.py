@@ -41,6 +41,7 @@ THETAS = (0.0, 0.25, 0.5, 0.75, 1.0)
 FINE = 12                       # pieces in the dynamic programme (cells.RCell, fine mode)
 LAYERS = C.LAYER_COUNTS          # numbers of layers of Sigma tried on a leaf
 TOP = 3                         # candidates re-ranked with the full closure
+PROGRESS = 2000                 # print a line to stderr every so many nodes (0: never)
 HOPE = 4.0                      # pfloor above the target by more than this: do not call fev
 
 
@@ -122,33 +123,42 @@ def candidates(cell):
 
 
 def search(T, D, prior, lower, limit=20000, margin=0.02, cell=C.ROOT, count=None, slack=0.5,
-           top=TOP):
+           top=TOP, progress=None):
     """Cover tree in the format of cells.leaves."""
     bon, cap = C.bonus_f(D), C.cap_f()
     count = count if count is not None else [0]
     L = lower - margin
     seen = {}
+    nleaf = [0]
 
     def look(c):
-        """(closes, bound without layers, floor) of a cell, cached."""
+        """(bound without layers, floor) of a cell, cached."""
         if c not in seen:
             if len(seen) > 4000:
                 seen.clear()
             info = {}
-            ok = C.fev_layers(c, T, bon, prior, L, dcap=cap, fine=FINE, counts=LAYERS,
-                              info=info) is not None
-            seen[c] = (ok, info["B"], info["floor"])
+            B = C.fev(c, T, bon, prior, L, dcap=cap, fine=FINE, info=info)
+            seen[c] = (B, info.get("floor", B))
         return seen[c]
+
+    def closes(c, B):
+        if B < L:
+            return True
+        return C.fev_layers(c, T, bon, prior, L, dcap=cap, fine=FINE, counts=LAYERS,
+                            give_up=5.0, info={"B": B}) is not None
 
     def rec(c):
         count[0] += 1
         if count[0] > limit:
             raise C.Limit()
+        if progress and count[0] % progress == 0:
+            print(f"    [{lower:g}] nodes {count[0]}, leaves {nleaf[0]}", file=sys.stderr, flush=True)
         pf = pfloor(c)
         floor = pf
         if pf < L + HOPE:                      # otherwise not even layers can close it
-            ok, B, floor = look(c)
-            if ok:
+            B, floor = look(c)
+            if closes(c, B):
+                nleaf[0] += 1
                 return ["L"]
             if floor < L - slack:              # the floor is not the obstacle
                 sp = C.choose_split(c)
@@ -174,8 +184,8 @@ def search(T, D, prior, lower, limit=20000, margin=0.02, cell=C.ROOT, count=None
                 val = 0.0
                 for x in ch:
                     if x is not None:
-                        okx, Bx, fx = look(x)
-                        val += 0.0 if okx else max(0.02, max(Bx, fx) - L)
+                        Bx, fx = look(x)
+                        val += 0.0 if Bx < L else max(0.02, max(Bx, fx) - L)
                 if cur is None or val < cur:
                     cur, best = val, (sc, desc, ch)
                 if val == 0.0:
@@ -206,7 +216,8 @@ def _one(args):
     t = time.time()
     cnt = [0]
     try:
-        tree = search(float(T), D, float(prior), float(lower), limit=limit, count=cnt)
+        tree = search(float(T), D, float(prior), float(lower), limit=limit, count=cnt,
+                      progress=PROGRESS)
     except C.Limit:
         return (prior, lower, None, cnt[0], time.time() - t)
     if f:

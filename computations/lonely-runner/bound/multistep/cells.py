@@ -1160,13 +1160,18 @@ def fev_layers(cell, T, bon, prior, lower, dcap=None, fine=0, counts=LAYER_COUNT
     floor."""
     memo = {}
     info = {} if info is None else info
-    B = fev(cell, T, bon, prior, lower, dcap=dcap, fine=fine, memo=memo, info=info)
-    info["B"] = B
-    info.setdefault("floor", B)            # the closure ended before the floor was needed
+    if "B" in info:                        # already computed by the caller
+        B = info["B"]
+    else:
+        B = fev(cell, T, bon, prior, lower, dcap=dcap, fine=fine, memo=memo, info=info)
+        info["B"] = B
+        info.setdefault("floor", B)        # the closure ended before the floor was needed
     if B < lower:
         return 1
     if B > lower + give_up:
         return None
+    if B > lower + 1.5:                    # few layers will not do
+        counts = counts[-1:]
     gr = [(s, float(a), float(b)) for s, a, b in cell]
     Shi = 0.5 + sum(s * _x(b) for s, a, b in gr)
     Slo = 0.5 + sum(s * _x(a) for s, a, b in gr)

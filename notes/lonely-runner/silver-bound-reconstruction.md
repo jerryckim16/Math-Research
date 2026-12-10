@@ -416,6 +416,13 @@ Observations.
 - *One step from the flag bound, exclusion (W) only (failed, floating point).* Without the chain and without the light branch (L), cells that contain slow runners never close ($X^{\mathrm{bot}}_k=0$), and the search did not finish with $50000$ cells at $T=560$. The chain of lower values and (L) are what handle slow runners.
 - *A caution on Jensen.* $\ln\varphi_n$ is concave in $x$ only for $u\le0.1367$. A tangent line at $u=0.13$ has slope $-44$ and lies far below $\ln\varphi_n$ for larger $u$, so tangents are not majorants; an early prototype used them and was too optimistic. §9.2 uses the concave hull, and the concave or convex zone only when all elements of a block lie in it.
 - *Shape cells at $T=552$ (computed, floating-point search only; did not close, stopped 2026-12-06).* `cells_search.py d74_552 552 d74 5 80000 4`, the search of §9 with at most $80000$ nodes per step and steps halved on failure, ran for about nine hours on four cores. It closed $45$ steps with $759119$ cells in total ($22432$ suffice for the whole chain at $T=560$), but the steps between $633.5$ and $616$ still failed at step length $0.625$ and the steps between $553.5$ and $552$ failed at length $0.5$; the step from $554$ to $553.5$ alone took $36976$ cells. No certificate was produced and nothing was verified, so no bound below $560$ is claimed. The cost grows quickly below $560$ with this cell family; reaching the heuristic limit near $545$ would need a better cover (a different split rule or a finer shape description), not more time.
+- *Shorter steps or more cells for the start of the cascade (2026-12-10; floating point; negative).* The profile of §10.0 shows why the search at $T=552$ did not close between $633.5$ and $616$: for single shapes the closure of §9 succeeds only for $T$ above about $545.3$ at the prior $625$, whatever the step length ($625\to620$ and $625\to624$ give the same critical $T$), and a cell that is a factor $1.8$ wide in every coordinate already loses $3.8$ of the margin $6.7$. More nodes would not have helped. What helped is a bound for the gcd of a large class that does not depend on $\Delta$ (Lemma SH, §10.1).
+- *Sharper coverage of the giant scenario at levels 13 and 14 (2026-12-10; hand computation at one shape; no gain; not implemented).* After levels 1 and 2, the levels that hold the first stage back are $13$ and $14$, where the scenario of $j$ coloops and one class of $4$ or $3$ speeds only has Allikvere's radius. For a parallel class $C$ one has the exact bound $c_c\le q_c\,(w_c/w_C)(1-w_C)$ for $c\in C$ (every vector of $V_j$ is proportional to $v_C$ on $C$, so $(\Pi_V)_{cc}\le w_c/w_C$; then (h2)). With margins $\tfrac1{k+1}$ from $\mathrm{LRC}(k)$ this gives $R\le R_A/\sqrt{\max_cc_c}$, which is better than $R_A$ only if no runner dominates the class. With margins from Lemma W on the rank-one flat $C$ (any $\delta_c$ with $\sum2\delta_c\le1$) one gets $R\le(1-2gk)\big/\bigl(2\sum_C\sqrt{c_c}\bigr)$, which is better than $R_A$ only if one runner dominates strongly. For a class of four in which one runner has $q=1.41$ and a share of about $0.75$ of the class weight, the two give $0.140$ and $0.143$, against $R_A=0.1444$; for a class of three and share $0.72$, both give about $0.194=R_A$. A lonely time for the class with one large and $k-1$ small margins would be needed, and neither $\mathrm{LRC}(k)$ nor the union bound provides it. With Lemma SH the cascade starts without these levels, so this was dropped.
+- *Using more of the flag at the start of the cascade (2026-12-10; no gain).* (i) Replacing the arithmetic-geometric mean in Lemma D by the maximum of $\prod_{i\le j}t_i$ under the thresholds already proved for $T_i$, $i<j$: the equal split $t_i=T_j/j$ satisfies them (the thresholds grow faster than linearly in $i$), so the maximum is the same. (ii) The size of the largest class does not increase with the level (§7, "Not used"): at the shapes that fail, the scenario that binds at level $j$ already has a class size that decreases with $j$ ($16,14,11,9,7,6,6,5,5,5,4,4,4,3$ for $j=1,\dots,14$), so taking the worst case over monotone sequences gives nothing.
+- *The complement form of the weight share (2026-12-10; implemented, floating point; no gain; removed).* $w_F=1-X_{F^c}/\Sigma\ge1-X^{\mathrm{hi}}_{F^c}/\Sigma^{\mathrm{lo}}$, a second dynamic programme over the complement. On $26$ leaves of the cover for $552$ the cell bound did not change by more than $1.7$, and in most not at all: the worst set $F$ drops one fast runner of a block whose elements are only bounded by $x\le\tfrac12$, so the complement is heavy. The pieces of §10.3 and the layers of §10.5 are what removes the inconsistency.
+- *Thinning the fronts by merging in $Q$ (2026-12-10; floating point; too lossy).* Rounding $X$ down to a grid of $0.002$ and merging points whose $Q$ differ by at most $0.02$ after every block cost $2.7$ in the cell bound, as much as the finer pieces gained: one unit of $\ln\Psi$ at all levels is worth about $55$ in the bound. §10.3 rounds $X$ to $2^{-11}$, does not merge in $Q$, and keeps the fronts in arrays.
+- *A joint bound for the product and the radii (2026-12-10; not found).* In a wide cell the product bound is largest at the slow end of the block intervals and the radii are smallest at the fast end, and the cell bound adds the two. A linear majorant of $-\ln K$ in the $\ln F_j$ would allow a joint bound runner by runner, but $\ln K$ is a minimum of concave functions of $(\ln F_j)$, so tangent planes are majorants of $\ln K$, the wrong direction; and the uniform scaling $K(cF)=c^{16}K(F)$ needs the largest ratio over the levels, which loses more than it gains at the levels with few runners. **No proof found.** Even after §10.3 and §10.5, a cell bound of $541$ can sit above shapes whose floor is $531$.
+- *Choosing the split by trying every candidate with the full closure (2026-12-10; not done).* `fev` costs $20$ to $50$ ms and a node has $20$ to $40$ candidates. The search of §10.4 ranks the candidates with a cheap estimate of the floor, which is $6$ to $17$ below the true cell bound on the leaves examined; a faster evaluator would allow a better choice.
 - *Not used:* a parallel class of $M(V_j)$ has rank one in every $M(V_{j'})$ with $j' < j$, so the size of the largest class does not increase with the level. The closure takes the worst scenario at each level independently.
 
 **What would lower the number further** (heuristic): a table split by the number of coloops; a second pinned class; Lemma R on the pinned class; the forced powers of $2$ and $3$.
@@ -577,6 +584,116 @@ Observations.
 - *What limits $T$.* Not the new floor. In floating point, for a single shape (a cell reduced to a point, exclusion (W) only, no chain) the closure succeeds for $T$ above a critical value between $532$ and $544.3$ for every shape tried (two-block shapes on a grid of 15 values of $u$, and the shapes near the optimum of §9.0); the largest values, about $544$, occur for one fast runner at $u\approx0.2$–$0.3$ and fifteen at $u\approx0.02$–$0.07$. So with fine enough cells the method should reach about $T=545$. The cost is the number of cells at the start of the cascade (priors $645$ to $600$), where $\Delta$ is large.
 - *The search is not optimised.* Splits bisect the widest interval in a fixed metric. A search that splits at the thresholds of Lemma E′ would need fewer cells.
 - *Silver's number.* The target $539.40$ is below the $540.69$ that corresponds to his claimed $561.98$ (§0). The two are not comparable in detail: his divisor is $D_2$, and his is a claim without published proof.
+
+## 10. The shift lemma in the exclusion: large classes have a small common factor (new 2026-12-10; not reviewed)
+
+> **Not yet reviewed.** Written by a research agent. Lemma SH is a restatement of Lemma S of `gates.md` (itself the weighted form of Allikvere's few-exception shift, his Lemma 3.12); its use in the exclusion of §9.4 is new here. The finite part is checked by `cells.py` in exact and interval arithmetic. No second reader has gone through this section.
+
+### 10.0 Why §9 stops at 560: a profile of the failing cells
+
+Before changing anything, the search of §9 was profiled at $T=552$ (floating point; `cells.fev` with counters, the first 5000 to 6000 nodes of the depth-first search of each step). For a cell, call its **floor** the bound it gives when every class is excluded (the column $k_1=1$ of the scenario table in the cell).
+
+| step | failing nodes | floor $\ge$ lower | what binds in the cells that fail |
+| --- | --- | --- | --- |
+| $640\to635$ | $3209$ | $0$ | the floor is $547$ to $553$, but the bound stays at the prior: no radius improves enough. Scenarios $(j,k_1)$ at which the radius is stuck: $(1,16)$, $(2,14)$, $(3,11)$, $(4,9$–$10)$, $(5,7)$, …, $(13,4)$, $(14,3)$ |
+| $625\to620$ | $3263$ | $0$ | the same; floor $547$ to $548$ |
+| $600\to595$ | $3197$ | $0$ | the same at levels $1$–$4$ and $12$–$14$ |
+| $553\to552$ | $3232$ | $3224$ | the floor itself: cells with several runners at $u\in[0.3,1]$, where the cell bound is far above the bound of any single shape in it |
+
+So there are two different obstacles.
+
+**(a) The start of the cascade** (priors $640$ to $600$). For a single shape (a cell reduced to a point) and one step, let the *critical $T$* be the smallest $T$ at which the floating-point closure succeeds. A hill climb over shapes gives a critical $T$ of about $545.3$ for the step $625\to620$ (worst shape found: one runner at $u\approx0.23$, the others between $0.016$ and $0.11$), $540.5$ at $640\to635$ and $531$ at $600\to595$. The critical $T$ is the same for the step $625\to624$, so shorter steps do not help. At the worst shape, widening every runner to an interval $[ue^{-w},ue^{w}]$ raises the critical $T$ by $0.3$, $1.0$, $1.8$, $3.8$ for $w=0.02$, $0.1$, $0.2$, $0.3$. At $T=552$ the margin is $6.7$, so a cell may be about a factor $1.8$ wide in each of sixteen coordinates. That is a cover of very many cells: this is the blow-up.
+
+At that shape with $T=545$, the first stage of the closure gives the bound $624.86$ against the prior $625$, so the cascade does not start. The block minimum of Lemma M depends there on four levels only: raising $R_j$ by $10\%$ lowers the bound by $1.4$, $1.7$, $10.6$, $2.4$ for $j=1,2,13,14$ and by nothing for the other levels. Raising $R_1$ or $R_2$ to the floor value is worth $7.5$ and $7.9$. At levels $1$ and $2$ the radius is held down by classes of $14$, $15$ and $16$ speeds: such a class is excluded by weight only if its gcd $d$ is small, and the waste inequality gives only $\ln d<\Delta/(k-1)\approx6$ when $\Delta\approx87$.
+
+**(b) The floor** (the last steps). Single shapes have floor at most $532.3$ (local maxima $532.28$, $529.35$, $527.43$, with zero, one and two extra runners at $u=1$; hill climbs from eight starts). A shape with four runners at $u=0.75$ has floor $521$, but a cell that lets four runners range over $[0.58,1]$ has floor $552$: the product bound is evaluated at the slow end of each block and the radii at the fast end, and the two errors add. The split rule of §9 (bisect the widest interval in a fixed metric) does not see this.
+
+### 10.1 Lemma SH
+
+Recall $g=\tfrac1{n+1}$.
+
+**Lemma SH (shift; Lemma S of `gates.md` for integer speeds).** Let $v\in\mathbb Z^n_{>0}$, let $C\subseteq[n]$ have $k$ elements, $1\le k\le n-1$, and let $d\ge1$ divide $v_c$ for every $c\in C$. Assume $\mathrm{LRC}(k)$. For $i\notin C$ put $e_i=\gcd(v_i,d)$ and $d_i=d/e_i$. If
+$$\sum_{i\notin C}\frac{\lceil 2g\,d_i\rceil}{d_i}<1,$$
+then $v$ has a lonely time: some real $\tau$ has $\lVert\tau v_k\rVert\ge g$ for all $k$.
+
+*Proof.* The $v_c$, $c\in C$, are positive integers; by $\mathrm{LRC}(k)$ (repeated speeds are allowed: for $k'$ distinct values use $\mathrm{LRC}(k')$, $k'\le k$) there is $t_0$ with $\lVert t_0v_c\rVert\ge\tfrac1{k+1}\ge g$ for $c\in C$. For $a\in\{0,\dots,d-1\}$ put $\tau_a=t_0+a/d$. Since $d\mid v_c$, $\tau_av_c\equiv t_0v_c\pmod 1$, so the runners of $C$ are at distance at least $g$ at every $\tau_a$.
+
+Fix $i\notin C$ and write $v_i=e_ir_i$ with $\gcd(r_i,d_i)=1$. Then $\tau_av_i=t_0v_i+ar_i/d_i$, and as $a$ runs through $0,\dots,d-1$ the residue $ar_i\bmod d_i$ takes each value exactly $e_i$ times. The points $t_0v_i+l/d_i$, $l\in\mathbb Z/d_i$, are equally spaced on the circle with gap $1/d_i$. An open arc of length $2g<1$ contains at most $\lceil2gd_i\rceil$ of them: if it contains $N$ points, they span $(N-1)/d_i<2g$, so $N<2gd_i+1$. So at most $e_i\lceil2gd_i\rceil$ values of $a$ have $\lVert\tau_av_i\rVert<g$. The number of $a$ that are bad for some $i\notin C$ is at most $\sum_{i\notin C}e_i\lceil2gd_i\rceil=d\sum_{i\notin C}\lceil2gd_i\rceil/d_i<d$. Some $a$ is good for every $i$, and $\tau_a$ is a lonely time. ∎
+
+For $m\ge1$ with $2gm<1$ let
+$$\mu(m)=\max\Bigl\{\delta\in\mathbb Z_{\ge1}:\ \frac{\lceil2g\delta\rceil}{\delta}\ge\frac1m\Bigr\}.$$
+The set is finite: $\lceil2g\delta\rceil<2g\delta+1$, so $\delta\le m\lceil2g\delta\rceil$ forces $\delta<m/(1-2gm)$. It contains $1$.
+
+**Corollary 10.1.** Let $v$ be a primitive counterexample to $\mathrm{LRC}(n)$ and assume $\mathrm{LRC}(k')$ for all $k'\le n-1$. Define $D(n)=1$ and $D(k)=D(k+1)\,\mu(n-k)$ for $k<n$ with $2g(n-k)<1$. If an integer $d\ge1$ divides $k$ of the speeds, then $d\le D(k)$.
+
+*Proof.* By downward induction on $k$. For $k=n$, $d$ divides every speed and $v$ is primitive, so $d=1$. Let $k<n$ and let $d$ divide $v_c$ for $c\in C$, $\lvert C\rvert=k$. Since $v$ has no lonely time, Lemma SH gives $\sum_{i\notin C}\lceil2gd_i\rceil/d_i\ge1$. The sum has $n-k$ terms, so some $i\notin C$ has $\lceil2gd_i\rceil/d_i\ge\tfrac1{n-k}$, that is $d_i\le\mu(n-k)$. The integer $e_i=\gcd(v_i,d)$ divides the $k+1$ speeds of $C\cup\{i\}$, so $e_i\le D(k+1)$. Hence $d=d_ie_i\le\mu(n-k)D(k+1)$. ∎
+
+**Values for $n=17$** ($g=\tfrac1{18}$, so the condition is $\delta\le m\lceil\delta/9\rceil$; `shift_mu`, `shift_D`, computed exactly and compared with a search over $\delta<5000$ in `test_mu_against_definition`):
+
+| $m=n-k$ | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| $\mu(m)$ | 1 | 2 | 3 | 4 | 10 | 12 | 28 | 64 |
+| $k$ | 16 | 15 | 14 | 13 | 12 | 11 | 10 | 9 |
+| $D(k)$ | 1 | 2 | 6 | 24 | 240 | 2880 | 80640 | 5160960 |
+| $\ln D(k)$ | 0 | 0.69 | 1.79 | 3.18 | 5.48 | 7.97 | 11.30 | 15.46 |
+
+For $k\le8$ there is no bound of this kind ($\lceil2g\delta\rceil/\delta\ge\tfrac19$ for every $\delta$).
+
+*Remarks.* The bound uses no gate prime and does not depend on $\Delta$. A class of $16$ speeds of a primitive counterexample has gcd $1$; a class of $15$ has gcd at most $2$. §7 mentions a cruder form of the recursion ($1,2,8,56,\dots$) and sets it aside as too weak to replace the gates. Here it is not a replacement: it is used together with the waste inequality, and only for the large classes, where the waste inequality is weak at the start of the cascade. The recursion bounds one term of the sum; using the whole sum and the gcds of several $e_i$ should give smaller $D(k)$ for $k\le14$. That was not worked out, because it is not what limits $T$ any more.
+
+*Checks.* `test_counting_step_by_brute_force` (the count of bad $a$, 4000 random cases); `test_shift_construction_end_to_end` (for $n=7$, 150 random speed vectors that satisfy the hypothesis: the time $\tau_a$ of the proof is found); `test_D_bounds_every_admissible_d_for_small_n`.
+
+### 10.2 The exclusion with the capped gcd
+
+**Lemma E″.** In Lemma E′ (§9.4), assume in addition that $v$ is primitive and that $\mathrm{LRC}(k')$ holds for $k'\le n-1$. Then the three cases (W), (L), (S′) remain valid with $\Delta(k)$ replaced by
+$$\Delta'(k)=\min\bigl(\Delta(k),\ (k-1)\ln D(k)\bigr)\qquad(\Delta'(k)=\Delta(k)\text{ for }k\le8),$$
+provided the inequality in (W) is strict: $X^{\mathrm{bot}}_k/\Sigma^{\mathrm{hi}}>\rho^*$.
+
+*Proof.* The proof of Lemma E′ uses Lemma F only through $d^2<e^{2\Delta(k)/(k-1)}$ for $d=\gcd(v_C)$. By Corollary 10.1, also $d^2\le D(k)^2$. So $d^2\le e^{2\Delta'(k)/(k-1)}$, and Lemma D with (C4) gives $\rho_C\le\rho^*$ (no longer strict), where $\rho^*$ is formed with $\Delta'(k)$. In (W), $\rho_C\ge X^{\mathrm{bot}}_k/\Sigma^{\mathrm{hi}}>\rho^*$ is a contradiction. In (L), the hypothesis $\rho^*<\tfrac1{n-k+1}$ is strict, so $\rho_C<\tfrac1{n-k+1}$ as before; the rest uses only $\rho_C\le\rho^*$ and the monotonicity of $\bar\psi$, and ends with the strict inequality $\ln\prod v<\Lambda_0$. In (S′), Lemma S′ is stated for $\rho_C\le\rho_0Q_j$. ∎
+
+**Proposition 9.2 and Theorem C″ with Lemma E″.** Both hold verbatim with Lemma E″ in place of Lemma E′, for primitive counterexamples; the hypothesis $\mathrm{LRC}(m)$, $m\le16$, is already among the inputs of §6.3. The remark of §9.6 that one verification serves the three divisors also stands: $\Delta'(k)$ is non-decreasing in $\Delta(k)$, and the cap does not depend on the divisor.
+
+In the code: `WasteShift` returns $\Delta'(k)$ as an upper interval end point; `RCell.weight_ok` uses a strict comparison (for every certificate, including `d74_560`); a certificate declares the use of Lemma E″ by `"shift": true`, and `verify_cert` then checks every leaf with `WasteShift`. Certificates without the flag are checked as before.
+
+**What it does to obstacle (a).** In floating point, with the cap, the worst single shapes found close every step of a chain with critical $T$ at most $523$ (step $570\to565$; $509$ at $580\to575$, $517$ at $600\to595$, below $500$ for priors $620$ and above), and they close the single step from the plain flag bound $686.60$ to $540$ with critical $T\approx523$. So the start of the cascade is no longer what limits $T$: the limit of the method is now the floor, about $532.3$. The chain of lower values is still needed, but only for cells with very slow runners, where the exclusion (L) needs a lower value close to the prior.
+
+### 10.3 Obstacle (b): a finer dynamic programme for (C2)
+
+The profile of §10.0 (b) was continued on the leaves of a cover found for the target $552$. Inside twelve leaves with cell bound $548$ to $551.5$, a hill climb over single shapes found no shape with floor above $531$: the cell bounds are $20$ to $26$ above the shapes they contain (floating point). Of this, about $19$ comes from the radii and $2$ to $5$ from the product bound. Example: the cell with blocks of sizes $4,4,4,2,1,1$ and intervals $[0.187,0.289]$, $[0.1,0.289]$, $[0.0272,0.108]$, $[0.0272,0.108]$, $[0.0255,0.108]$, $[0,0.00825]$ has bound $551.23$; the best shape found in it has floor $530.5$. For the eight runners of the first two blocks, (C2) of §9.3 gives $\Psi_{\mathrm{cell}}(8,2,2)=22.29$, while every shape tried has at most $18.8$. The reason is in the options of the dynamic programme: a whole block contributes the pair $(s_gq(b_g),\,s_gx(a_g))$, its largest possible $\sum q$ together with its smallest possible weight. No profile has both. For part of a block the programme already cuts the range of the partial sum into pieces; for a whole block it did not.
+
+**Lemma C, (C2) in fine form.** Let $n_p\ge1$. (C2) holds with $\Psi_{\mathrm{cell}}$ replaced by the number $\Psi^{\mathrm{fine}}_{\mathrm{cell}}(k,\rho,m)$ defined as in the proof of (C2), with these options.
+
+- *Part of a block* ($0<c<s_g$): the interval $[t^{\mathrm{lo}},t^{\mathrm{hi}}]$ of Lemma C0 is cut into $n_p$ pieces of equal length $[p_i,p_{i+1}]$ (one piece if $t^{\mathrm{hi}}\le1.02\,t^{\mathrm{lo}}$), with the pairs $\bigl(\min(c\,q_x(p_{i+1}/c),\ s_gq(b_g)-(s_g-c)q(\alpha_g)),\ p_i\bigr)$, as before.
+- *A whole block:* the interval $[s_gx(a_g),\,s_gx(b_g)]$ of $t=s_g\mu_g$ is cut in the same way, with the pairs $\bigl(\min(s_g\,q_x(p_{i+1}/s_g),\ s_gq(b_g)),\ p_i\bigr)$.
+- *Rounding:* in every pair the first entry is rounded up to a multiple of $2^{-40}$ and the second down to a multiple of $2^{-11}$.
+
+*Proof.* Only the whole block is new. The sum $t$ of $x$ over the block lies in one of the pieces, so $t\ge p_i$. By Jensen for the concave increasing function $q_x$ (the same step as in Lemma C0, which does not use $c<s_g$), $\sum_{i\in g}q_i\le s_gq_x(t/s_g)\le s_gq_x(p_{i+1}/s_g)$, and $\sum_{i\in g}q_i\le s_gq(b_g)$ as before. So for every set $F$ there is again one option $(Q_g,X_g)$ per block with $\sum_Fq_i\le2e+\sum Q_g$ and $w_F\ge(\tfrac e2+\sum X_g)/\Sigma^{\mathrm{hi}}$, and the left side of (C2) is at most $(2e+\sum Q_g)\min\bigl(m,\rho-(\tfrac e2+\sum X_g)/\Sigma^{\mathrm{hi}}\bigr)$. Rounding $Q_g$ up and $X_g$ down keeps both inequalities. The maximum of that expression over all choices of options is $\Psi^{\mathrm{fine}}_{\mathrm{cell}}$. ∎
+
+Nothing else in Lemma C, Theorem 4.2 in a cell, Lemma E′/E″ or Proposition 9.2 changes: they use (C2) only as an upper bound.
+
+*In the code* (`RCell(cell, fine)` with `fine` $=n_p$; a certificate declares it by `"pieces": 12`). After the rounding every partial sum of $X$ is a multiple of $2^{-11}$, so for each count the programme keeps one number per value of $X$: the largest sum of $Q$ (`dense_dp`; exact 64-bit integers, each $Q$ below $2^{46}$ in units of $2^{-40}$, at most 16 blocks). The front for a count can have several hundred points. The maximum over the front is taken exactly, after a floating-point pass that discards only points whose value is below the largest by more than $2^{-30}$ of its size (`_near_max`; the bound on the rounding error is in its docstring, and `test_near_max_filter_is_exact` compares with the plain maximum). `numpy` is now needed by the verifier in this mode.
+
+*Effect.* In the example cell, $\Psi(8,2,2)$ drops from $22.29$ to $19.62$ and the cell bound from $551.23$ to $541.00$ ($n_p=12$). On $57$ leaves of the cover for $552$, the mean gain is about $8$ (floating point). *Checks:* `test_fine_lemma_C2_numeric` ((C2) against brute force over all subsets, fine mode), `test_dense_dp_dominates_the_exact_front`, `test_fine_mode_is_tighter_here_and_float_agrees`.
+
+### 10.4 The search
+
+`cells_search2.py` (floating point; nothing it produces is trusted). The depth-first search of §9 is kept, with a different choice of the split. For a cell, `pfloor` is a cheap lower estimate of its floor: the binding scenario of §4.3 only, and only the sets "the $k$ fastest" with and without the fastest runner. Candidates are the mean split of every block at the midpoint of the metric of §9, and for every block of at least two runners the rank split followed by the mean split of either half. The candidate with the smallest sum, over its children, of the excess of `pfloor` over the target is taken. The full floating-point closure `fev` is called only when `pfloor` is below the target, and when `pfloor` is more than $1$ below the target but `fev` fails (the floor is not the obstacle: cells with very slow runners), the old rule is used.
+
+On the step $565\to560$ at $T=552$, with the programme of §9.3: $2202$ cells with the rule of §9, $428$ with this one.
+
+### 10.5 Layers of the total weight
+
+After §10.3 the largest remaining inconsistency in a wide cell is between the two bounds for $\Sigma=\sum_ix_i$: the product bound (C1) and the exclusion (L) use $\Sigma\ge\Sigma^{\mathrm{lo}}$, while every weight share, in (C2) and (C3), is divided by $\Sigma^{\mathrm{hi}}$. In the example cell of §10.3, $\Sigma^{\mathrm{lo}}=0.643$ and $\Sigma^{\mathrm{hi}}=1.015$.
+
+**Lemma 10.2 (layers).** Let a cell and numbers $\Sigma^{\mathrm{lo}}=\sigma_0<\sigma_1<\dots<\sigma_L=\Sigma^{\mathrm{hi}}$ be given. In Proposition 9.2 the requirement for the cell may be replaced by: for every $i=1,\dots,L$, the procedure ends with $B^{\mathrm{fin}}<\Lambda_0$ when $\Sigma^{\mathrm{lo}}$ and $\Sigma^{\mathrm{hi}}$ are replaced by $\sigma_{i-1}$ and $\sigma_i$ in Lemma C, in Theorem 4.2 in the cell and in Lemma E′/E″.
+
+*Proof.* Let $v$ be a counterexample with profile in the cell. Then $\Sigma^{\mathrm{lo}}\le\Sigma\le\Sigma^{\mathrm{hi}}$, so $\sigma_{i-1}\le\Sigma\le\sigma_i$ for some $i$. The proofs of Lemma C and Lemma E′ use the two numbers $\Sigma^{\mathrm{lo}},\Sigma^{\mathrm{hi}}$ only through $\Sigma^{\mathrm{lo}}\le\Sigma$ (in (C1): $-n\ln(2\Sigma)\le-n\ln(2\Sigma^{\mathrm{lo}})$; in (L): $f$ is decreasing and $\Sigma\ge\Sigma^{\mathrm{lo}}$) and $\Sigma\le\Sigma^{\mathrm{hi}}$ (in (C2): $w_F\ge(\tfrac e2+\sum X_g)/\Sigma^{\mathrm{hi}}$; in (C3) and (W): the weight share of a set is at least $X^{\mathrm{bot}}_k/\Sigma^{\mathrm{hi}}$). The options of the dynamic programme, $X^{\mathrm{bot}}_k$, $Q^{\mathrm{top}}_j$ and $\mathrm{rest}_m$ do not involve them. So all these statements hold for $v$ with $\sigma_{i-1},\sigma_i$, and the induction of Proposition 9.2 runs in layer $i$. ∎
+
+*In the code.* `RCell.layer(lo, hi)` is the cell with the two bounds replaced (the dynamic programme is shared). `verify_leaf` first tries the cell as it is; if that fails and the certificate has `"layers": 8`, it tries $2$, $4$ and $8$ layers with end points in geometric progression (`layer_edges`; the first and last are exactly $\Sigma^{\mathrm{lo}}$, $\Sigma^{\mathrm{hi}}$, and the code asserts that the sequence increases), and accepts the leaf if for one of these numbers every layer closes. The cover tree does not record the layers.
+
+*Effect (floating point).* On $52$ leaves of the cover for $552$, four layers lower the bound by $2.5$ on average and eight by about $3$. *Checks:* `test_layer_bounds_hold_for_profiles_in_the_layer` ((C1), (C2) by brute force and (C3) in the layer that contains $\Sigma$), `test_a_leaf_that_needs_layers`.
+
+@@RESULT@@
 
 ## Sources
 
