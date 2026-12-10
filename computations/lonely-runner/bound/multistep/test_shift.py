@@ -380,3 +380,21 @@ def test_guided_search_gives_a_cover_that_verifies():
     for _ in range(200):
         us = TC.random_profile(rng)
         assert any(TC.contains(c, us) for c in L)
+
+
+def test_tree_with_a_bad_block_index_is_rejected():
+    """A negative block index used to be accepted by the slicing in
+    split_mean and dropped a cell silently (found by the code referee)."""
+    bad = ["r", 0, ["m", 0, "1/2", ["m", 1, "1/4", ["L"], ["m", -1, "1/8", None, None]], ["L"]]]
+    with pytest.raises(AssertionError):
+        C.leaves(bad)
+    good = ["r", 0, ["m", 0, "1/2", ["m", 1, "1/4", ["L"], ["m", 1, "1/8", ["L"], ["L"]]], ["L"]]]
+    assert len(C.leaves(good)) == 4
+    for t in (["r", 5, ["L"]], ["r", "0", ["L"]], ["m", 0, "1/2", ["L"]], ["r", True, ["L"]]):
+        with pytest.raises(AssertionError):
+            C.leaves(t)
+
+
+def test_fine_and_layers_must_not_be_negative():
+    with pytest.raises(AssertionError):
+        C.RCell(C.ROOT, -1)

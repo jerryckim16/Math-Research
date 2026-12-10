@@ -401,7 +401,9 @@ class RCell:
     dense_dp."""
 
     def __init__(self, cell, fine=0):
+        assert type(fine) is int and fine >= 0
         self.cell = cell
+        self.fine = fine
         G = len(cell)
         gr = []
         for i, (s, a, b) in enumerate(cell):
@@ -524,12 +526,14 @@ class RCell:
         all of them.  For a long one the values are first computed in
         double precision; a point is dropped only if its floating value is
         below the largest one by more than 2^-30 of (Q_max + dQ) rho S, which
-        exceeds the rounding error of the two values by a wide margin (every
-        input except S is exactly representable, S has relative error
-        2^-53, and there are three operations).  The exact maximum over the
-        points that are kept is then the exact maximum over the front."""
+        exceeds the rounding error of the two values by a wide margin.  The
+        filter is used in fine mode only: there Q is a multiple of 2^24 below
+        2^70 and X a multiple of 2^53 below 2^68 (units of 1/SC), so every
+        input except S is exactly representable, S has relative error 2^-53,
+        and there are three operations.  The exact maximum over the points
+        that are kept is then the exact maximum over the front."""
         pts = self.front.get(k, ())
-        if len(pts) <= 24:
+        if not self.fine or len(pts) <= 24:
             return pts
         if k not in self._fnp:
             import numpy as np
@@ -1130,16 +1134,23 @@ def search(T, D, prior, lower, limit=20000, margin=0.02, cell=ROOT, count=None, 
 
 def leaves(tree, cell=ROOT):
     """The cells at the leaves of a cover tree.  The tree is replayed with
-    split_mean and split_rank, so the leaves cover `cell` by construction."""
+    split_mean and split_rank, so the leaves cover `cell` by construction.
+    Block indices must be integers in range: a negative index would be
+    accepted by Python's slicing and build a wrong cell."""
     out, stack = [], [(tree, cell)]
     while stack:
         t, c = stack.pop()
         if t[0] == "L":
+            assert len(t) == 1
             out.append(c)
         elif t[0] == "r":
+            assert len(t) == 3 and type(t[1]) is int and 0 <= t[1] < len(c), "bad block index"
             stack.append((t[2], split_rank(c, t[1])))
         elif t[0] == "m":
+            assert len(t) == 5 and type(t[1]) is int and 0 <= t[1] < len(c), "bad block index"
             hi, lo = split_mean(c, t[1], Fr(t[2]))
+            # a_g < th < b_g, so one of the two children contains a profile
+            assert hi is not None or lo is not None, "both children empty"
             for child, sub in ((hi, t[3]), (lo, t[4])):
                 assert (child is None) == (sub is None), "tree does not match the split"
                 if child is not None:
@@ -1271,7 +1282,8 @@ def verify_cert(name, pool=None, sample=None, log=None):
     value is T, and every leaf of every cover passes.  Returns True/False."""
     cert = load_cert(name)
     T, D = Fr(cert["T"]), int(cert["D"])
-    assert set(M.factor_small(D)) <= {2, 3, 5, 7, 11, 13, 17}
+    assert D in (M.LCM18, M.D7, M.D74)
+    assert int(cert.get("pieces", 0)) >= 0 and int(cert.get("layers", 0)) >= 0
     assert prior_flag_ok()
     cur = M.PRIOR_FLAG
     ok = True
