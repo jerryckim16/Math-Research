@@ -319,3 +319,64 @@ def test_a_leaf_that_needs_layers():
     assert C.fev_layers(cell, float(T), bon, 565.0, float(lower), dcap=cap, fine=12) in (2, 4, 8)
     assert not C.verify_leaf((cell, T, D, Fr(565), lower, True, 12, 0))
     assert C.verify_leaf((cell, T, D, Fr(565), lower, True, 12, 8))
+
+
+# ---------------------------------------------------------------- certificates
+import os
+
+import pytest
+
+SHIFT_CERTS = [("d74_shift_552", 552, 10736, 0, 0), ("d74_shift_545", 545, 1187, 12, 8),
+               ("d74_shift_540", 540, 5828, 12, 8)]
+
+
+@pytest.mark.parametrize("name,T,cells,pieces,layers", SHIFT_CERTS)
+def test_gate_targets_of_the_shift_certificates(name, T, cells, pieces, layers):
+    if not os.path.exists(C.cert_path(name)):
+        pytest.skip("certificate missing")
+    cert = C.load_cert(name)
+    assert Fr(cert["T"]) == T and int(cert["D"]) == M.D74 and cert.get("shift") is True
+    assert int(cert.get("pieces", 0)) == pieces and int(cert.get("layers", 0)) == layers
+    assert sum(len(C.leaves(s["tree"])) for s in cert["steps"]) == cells
+    t = M.ivq(Fr(T))
+    for D, ref in [(M.D74, Fr(539402115, 10 ** 6)), (M.D7, Fr(541599340, 10 ** 6)),
+                   (M.LCM18, Fr(543678781, 10 ** 6))]:
+        hi = (t - iv.log(D)).b
+        want = float(ref) - (560 - T)                 # the targets of section 9.6, shifted
+        assert hi < want < hi + 2e-6
+
+
+def test_shift_certificates_need_the_shift():
+    """Negative controls: the first step of a shift certificate does not
+    verify without Lemma SH, a leaf of the last step does not verify for a
+    target 30 lower, and the root cell does not close the last step."""
+    name = "d74_shift_545"
+    if not os.path.exists(C.cert_path(name)):
+        pytest.skip("certificate missing")
+    cert = C.load_cert(name)
+    T, D = Fr(cert["T"]), int(cert["D"])
+    st = cert["steps"][0]
+    prior, lower = Fr(st["prior"]), Fr(st["lower"])
+    L = C.leaves(st["tree"])
+    assert all(C.verify_leaf((c, T, D, prior, lower, True, 12, 8)) for c in L)
+    assert not all(C.verify_leaf((c, T, D, prior, lower, False, 12, 8)) for c in L)
+    st = cert["steps"][-1]
+    prior, lower = Fr(st["prior"]), Fr(st["lower"])
+    L = C.leaves(st["tree"])
+    assert not all(C.verify_leaf((c, T - 30, D, prior, T - 30, True, 12, 8)) for c in L[:5])
+    assert not C.verify_leaf((C.ROOT, T, D, prior, lower, True, 12, 8))
+
+
+def test_guided_search_gives_a_cover_that_verifies():
+    """cells_search2 on one cheap step: the leaves pass the rigorous check
+    and every random profile lies in one of them."""
+    import cells_search2 as S2
+    T, D = Fr(545), M.D74
+    tree = S2.search(float(T), D, 600.0, 595.0, limit=5000)
+    L = C.leaves(tree)
+    assert 2 <= len(L) <= 200
+    assert all(C.verify_leaf((c, T, D, Fr(600), Fr(595), True, S2.FINE, max(S2.LAYERS))) for c in L)
+    rng = random.Random(4)
+    for _ in range(200):
+        us = TC.random_profile(rng)
+        assert any(TC.contains(c, us) for c in L)

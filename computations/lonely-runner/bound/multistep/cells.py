@@ -25,6 +25,16 @@ allows ("weight"), or if the cell bound for ln prod v with such a light class
 is below the lower value of the step ("light"), or by Lemma E of
 multistep.py.
 
+Section 10 of the note (certificates with "shift", "pieces", "layers"):
+  * shift: the gcd d of a class of k >= 9 speeds is at most D(k) (Lemma SH,
+    shift_D), so Delta(k) is replaced by min(Delta(k), (k-1) ln D(k))
+    (WasteShift); the weight test is strict;
+  * pieces = n: in the dynamic programme behind Psi_cell the mean interval
+    of a whole block is cut into n pieces as well, and the fronts are kept
+    in integer arrays (RCell(cell, n), dense_dp);
+  * layers: a leaf may be checked on a subdivision of [Sigma_lo, Sigma_hi]
+    (RCell.layer, verify_leaf).
+
 Arithmetic.  Cell boundaries are rationals.  q and x are exact rationals,
 rounded outward to multiples of 2^-64 before they are added up.  Thresholds
 for radii are exact rationals.  Logarithms are intervals (mpmath.iv); every

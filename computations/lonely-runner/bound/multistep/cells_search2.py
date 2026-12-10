@@ -1,26 +1,29 @@
 """Guided search for the covers behind a cell certificate (cells.py), for
-certificates that use the shift lemma (section 10 of
-notes/lonely-runner/silver-bound-reconstruction.md).
+certificates that use section 10 of
+notes/lonely-runner/silver-bound-reconstruction.md (the shift lemma, the
+fine dynamic programme, layers of Sigma).
 
-    python3 cells_search2.py NAME T D_NAME LOWER_1 LOWER_2 ... [--limit N] [--procs P]
+    python3 cells_search2.py NAME T D_NAME LOWER_1 LOWER_2 ... [--limit N] [--procs P] [--cache DIR]
 
 writes cells_cert/NAME.json.gz with the chain  flag bound > LOWER_1 > ... > T
-(T is appended if it is not the last value), "shift": true and "pieces": 12.
+(T is appended if it is not the last value), "shift": true, "pieces": 12 and
+"layers": 8.  The steps are searched independently; with --cache the tree of
+every finished step is kept in DIR.
 
 Everything here is floating point and nothing is trusted: `python3 cells.py
 NAME` re-checks every leaf with exact and interval arithmetic.
 
-What is different from cells_search.py.  With the shift lemma the cascade of
-section 6 starts easily, and what is left is the *floor* of a cell: the
-bound it gives when every class is excluded.  The floor is loose in a wide
-cell because the product bound and the radii are worst at opposite ends of
-the block intervals.  `pfloor` is a cheap lower estimate of the floor (the
-binding scenario of section 4.3 only, the fastest sets only).  A split is
-chosen among the mean splits of all blocks and the rank splits followed by a
-mean split, by the smallest sum over the children of the excess of `pfloor`
-over the target; cells.fev (the full floating-point closure) is only called
-when `pfloor` is below the target.  When the floor is not the obstacle the
-old rule cells.choose_split is used.
+What is different from cells_search.py (section 10.4 of the note).  With the
+shift lemma the cascade of section 6 starts easily, and what is left is the
+*floor* of a cell: the bound it gives when every class is excluded.
+`pfloor` is a cheap lower estimate of the floor (the binding scenario of
+section 4.3 only, the fastest sets only).  The candidates for a split are
+the mean splits of all blocks and the rank splits followed by a mean split.
+They are ranked by the sum over the children of the excess of `pfloor` over
+the target, and the best few are ranked again by the bound of the full
+floating-point closure cells.fev in the children.  When the floor is not
+the obstacle the old rule cells.choose_split is used.  Near the floor the
+chain should end with short steps (section 10.6).
 """
 import gzip
 import json
@@ -42,6 +45,7 @@ FINE = 12                       # pieces in the dynamic programme (cells.RCell, 
 LAYERS = C.LAYER_COUNTS          # numbers of layers of Sigma tried on a leaf
 TOP = 3                         # candidates re-ranked with the full closure
 PROGRESS = 2000                 # print a line to stderr every so many nodes (0: never)
+MIN_WIDTH = 0.01                # a mean interval narrower than this (metric _tau) is not split
 HOPE = 4.0                      # pfloor above the target by more than this: do not call fev
 
 
@@ -107,7 +111,7 @@ def candidates(cell):
     """Split candidates: lists of (tree builder, children)."""
     out = []
     for i, (s, a, b) in enumerate(cell):
-        if b > a:
+        if b > a and C._tau(float(b)) - C._tau(float(a)) > MIN_WIDTH:
             th = _mid(a, b)
             hi, lo = C.split_mean(cell, i, th)
             out.append((("m", i, th), [hi, lo]))
@@ -115,37 +119,99 @@ def candidates(cell):
             rc = C.split_rank(cell, i)
             for i2 in (i, i + 1):
                 s2, a2, b2 = rc[i2]
-                if b2 > a2:
+                if b2 > a2 and C._tau(float(b2)) - C._tau(float(a2)) > MIN_WIDTH:
                     th = _mid(a2, b2)
                     hi, lo = C.split_mean(rc, i2, th)
                     out.append((("rm", i, i2, th), [hi, lo]))
     return out
 
 
+class Searcher:
+    """The split decisions of the search for one step (floating point)."""
+
+    def __init__(self, T, D, prior, lower, margin=0.02, slack=0.5, top=TOP):
+        self.T, self.prior, self.lower = T, prior, lower
+        self.bon, self.cap = C.bonus_f(D), C.cap_f()
+        self.L = lower - margin
+        self.slack, self.top = slack, top
+        self.seen = {}
+
+    def look(self, c):
+        """(bound without layers, floor) of a cell, cached."""
+        if c not in self.seen:
+            if len(self.seen) > 4000:
+                self.seen.clear()
+            info = {}
+            B = C.fev(c, self.T, self.bon, self.prior, self.L, dcap=self.cap, fine=FINE, info=info)
+            self.seen[c] = (B, info.get("floor", B))
+        return self.seen[c]
+
+    def closes(self, c, B):
+        if B < self.L:
+            return True
+        return C.fev_layers(c, self.T, self.bon, self.prior, self.L, dcap=self.cap, fine=FINE,
+                            counts=LAYERS, give_up=5.0, info={"B": B}) is not None
+
+    def expand(self, c):
+        """None if the cell is accepted as a leaf; otherwise (wrap, children):
+        the tree of the cell is wrap(list of the trees of the children), and a
+        child that is None (an empty cell) has the tree None."""
+        L = self.L
+        pf = pfloor(c)
+        if pf < L + HOPE:                      # otherwise not even layers can close it
+            B, floor = self.look(c)
+            if self.closes(c, B):
+                return None
+            if floor < L - self.slack:         # the floor is not the obstacle
+                sp = C.choose_split(c)
+                if sp is None:
+                    raise C.Limit()
+                if sp[0] == "r":
+                    return (lambda t, i=sp[1]: ["r", i, t[0]]), [C.split_rank(c, sp[1])]
+                hi, lo = C.split_mean(c, sp[1], sp[2])
+                return (lambda t, i=sp[1], th=str(sp[2]): ["m", i, th, t[0], t[1]]), [hi, lo]
+        ranked = []
+        for desc, ch in candidates(c):
+            vals = [pfloor(x) for x in ch if x is not None]
+            ranked.append(((sum(max(0.0, v - L) for v in vals), sum(vals)), desc, ch))
+        if not ranked:                         # only rank splits are left
+            sp = C.choose_split(c)
+            if sp is None or sp[0] != "r":
+                raise C.Limit()
+            return (lambda t, i=sp[1]: ["r", i, t[0]]), [C.split_rank(c, sp[1])]
+        ranked.sort(key=lambda t: t[0])
+        best = ranked[0]
+        if self.top > 1 and pf < L + HOPE:
+            # re-rank a few by the bounds of the full closure: the best by the
+            # estimate and the best split of each kind
+            short = ranked[:self.top - 1]
+            for kind in ("rm", "m"):
+                short += [t for t in ranked if t[1][0] == kind and t not in short][:1]
+            cur = None
+            for sc, desc, ch in short:
+                val = 0.0
+                for x in ch:
+                    if x is not None:
+                        Bx, fx = self.look(x)
+                        val += 0.0 if Bx < L else max(0.02, max(Bx, fx) - L)
+                if cur is None or val < cur:
+                    cur, best = val, (sc, desc, ch)
+                if val == 0.0:
+                    break
+        _, desc, ch = best
+        if desc[0] == "r":
+            return (lambda t, d=desc: ["r", d[1], t[0]]), ch
+        if desc[0] == "m":
+            return (lambda t, d=desc: ["m", d[-2], str(d[-1]), t[0], t[1]]), ch
+        return (lambda t, d=desc: ["r", d[1], ["m", d[-2], str(d[-1]), t[0], t[1]]]), ch
+
+
 def search(T, D, prior, lower, limit=20000, margin=0.02, cell=C.ROOT, count=None, slack=0.5,
            top=TOP, progress=None):
     """Cover tree in the format of cells.leaves."""
-    bon, cap = C.bonus_f(D), C.cap_f()
+    S = Searcher(T, D, prior, lower, margin, slack, top)
     count = count if count is not None else [0]
-    L = lower - margin
-    seen = {}
     nleaf = [0]
-
-    def look(c):
-        """(bound without layers, floor) of a cell, cached."""
-        if c not in seen:
-            if len(seen) > 4000:
-                seen.clear()
-            info = {}
-            B = C.fev(c, T, bon, prior, L, dcap=cap, fine=FINE, info=info)
-            seen[c] = (B, info.get("floor", B))
-        return seen[c]
-
-    def closes(c, B):
-        if B < L:
-            return True
-        return C.fev_layers(c, T, bon, prior, L, dcap=cap, fine=FINE, counts=LAYERS,
-                            give_up=5.0, info={"B": B}) is not None
 
     def rec(c):
         count[0] += 1
@@ -153,47 +219,12 @@ def search(T, D, prior, lower, limit=20000, margin=0.02, cell=C.ROOT, count=None
             raise C.Limit()
         if progress and count[0] % progress == 0:
             print(f"    [{lower:g}] nodes {count[0]}, leaves {nleaf[0]}", file=sys.stderr, flush=True)
-        pf = pfloor(c)
-        floor = pf
-        if pf < L + HOPE:                      # otherwise not even layers can close it
-            B, floor = look(c)
-            if closes(c, B):
-                nleaf[0] += 1
-                return ["L"]
-            if floor < L - slack:              # the floor is not the obstacle
-                sp = C.choose_split(c)
-                if sp is None:
-                    raise C.Limit()
-                if sp[0] == "r":
-                    return ["r", sp[1], rec(C.split_rank(c, sp[1]))]
-                hi, lo = C.split_mean(c, sp[1], sp[2])
-                return ["m", sp[1], str(sp[2]), None if hi is None else rec(hi),
-                        None if lo is None else rec(lo)]
-        ranked = []
-        for desc, ch in candidates(c):
-            vals = [pfloor(x) for x in ch if x is not None]
-            ranked.append(((sum(max(0.0, v - L) for v in vals), sum(vals)), desc, ch))
-        if not ranked:
-            raise C.Limit()
-        ranked.sort(key=lambda t: t[0])
-        best = ranked[0]
-        if top > 1 and pf < L + HOPE:
-            # re-rank the best few by the bounds of the full closure
-            cur = None
-            for sc, desc, ch in ranked[:top]:
-                val = 0.0
-                for x in ch:
-                    if x is not None:
-                        Bx, fx = look(x)
-                        val += 0.0 if Bx < L else max(0.02, max(Bx, fx) - L)
-                if cur is None or val < cur:
-                    cur, best = val, (sc, desc, ch)
-                if val == 0.0:
-                    break
-        _, desc, (hi, lo) = best
-        node = ["m", desc[-2], str(desc[-1]), None if hi is None else rec(hi),
-                None if lo is None else rec(lo)]
-        return node if desc[0] == "m" else ["r", desc[1], node]
+        ex = S.expand(c)
+        if ex is None:
+            nleaf[0] += 1
+            return ["L"]
+        wrap, ch = ex
+        return wrap([None if x is None else rec(x) for x in ch])
 
     old = sys.getrecursionlimit()
     sys.setrecursionlimit(100000)
@@ -201,6 +232,29 @@ def search(T, D, prior, lower, limit=20000, margin=0.02, cell=C.ROOT, count=None
         return rec(cell)
     finally:
         sys.setrecursionlimit(old)
+
+
+def estimate(T, D, prior, lower, probes=20, seed=0, max_depth=400):
+    """Knuth's estimate of the number of leaves of the search tree: follow a
+    random child at every split and multiply the branching numbers.
+    Returns (mean, standard error).  Heuristic."""
+    import random
+    rnd = random.Random(seed)
+    S = Searcher(T, D, prior, lower)
+    vals = []
+    for _ in range(probes):
+        c, w = C.ROOT, 1.0
+        for _ in range(max_depth):
+            ex = S.expand(c)
+            if ex is None:
+                break
+            ch = [x for x in ex[1] if x is not None]
+            w *= len(ch)
+            c = rnd.choice(ch)
+        vals.append(w)
+    m = sum(vals) / len(vals)
+    sd = (sum((v - m) ** 2 for v in vals) / max(1, len(vals) - 1)) ** 0.5
+    return m, sd / len(vals) ** 0.5
 
 
 # ------------------------------------------------------------------ driver
