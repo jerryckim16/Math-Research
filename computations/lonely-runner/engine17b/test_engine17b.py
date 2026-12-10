@@ -7,13 +7,17 @@ What is checked (all exact comparisons):
      from the definition of the extended cascade (every lift, every grid time,
      gcd clause, Lemma S), for every base of every cover family at small (k, p);
   2. closefam = expand | xcascq x2 | xcascq 3,3,2,2 on full small gates: the
-     multiset of bases open at level 2, the bases closing at level 3, the bases
-     passed on, and all counts;
-  3. the same on covers leaving 2, 3 and 4 free slots (capped generator runs);
-  4. the family search = closefam's explicit mode (every base on its own);
+     multiset of bases open at level 2, the closing level of each (3, 9 or
+     passed on), and all counts;
+  3. the same on real (17, 251) covers with 15 and 16 classes, and on 40 covers
+     of (11, 97) with two free slots;
+  4. the family search = closefam's explicit mode (every base on its own), on
+     covers with up to 4 free slots and on artificial partly open families
+     with 1, 2, 3 free slots;
   5. the sample written by closefam is expand's sample, with the right verdicts;
   6. negative controls: two deliberately wrong builds of closefam are detected
-     by comparison 2/3; malformed input and non-covers give exit status 1;
+     (by comparisons 3 and 4); malformed input and non-covers give exit
+     status 1;
   7. the gate pipeline run_gate_e17b.sh gives the totals of
      engine17/run_gate_e17.sh on a small gate, and reports a non-closing prime
      as failed;
@@ -169,40 +173,70 @@ def test_closefam_equals_bruteforce_from_the_definition(bins, k, p):
 
 # ---- 2, 3. against expand | xcascq ----------------------------------------
 @pytest.mark.parametrize("k,p,kmax", [(7, 43, None), (7, 61, None), (8, 67, None), (8, 101, None), (9, 83, None),
-                                      (10, 89, None), (12, 73, 10), (14, 89, 12)])
+                                      (10, 89, None), (11, 97, 9)])
 def test_closefam_equals_expand_xcascq(bins, k, p, kmax):
+    """Full small gates; (11, 97) with at most 9 classes: 40 covers with two free slots (families open as a whole)."""
     cov = covers(bins, k, p, {"E17_KMAX": str(kmax)} if kmax else None)
     old = old_chain(bins, k, p, cov)
     assert same(old, new_chain(bins, k, p, cov))
     assert len(old[1]) > 0                       # the comparison is not vacuous
 
 
-def test_free_slot_counts_covered(bins):
-    """The capped runs really contain covers with 2, 3 and 4 free slots, and families that are open as a whole."""
-    cov = covers(bins, 12, 73, {"E17_KMAX": "10"})
-    assert {12 - len(l.split()) for l in cov.splitlines()} == {2, 3, 4}
-    h = 36
-    whole = 0
-    for l in cov.splitlines():
-        r = 12 - len(l.split())
-        cnt, dump, _ = new_chain(bins, 12, 73, l + "\n")
-        whole += len(dump) == math.comb(h + r - 1, r)
-    assert whole > 0
+def mixed_covers_251(bins, n16=150):
+    """Real covers at (17, 251): one with 15 classes (its family is open at level 2 as a whole) and n16 with 16
+    classes (families partly open: one free slot)."""
+    c15 = covers(bins, 17, 251, {"E17_KMAX": "15", "E17_NSHARDS": "64", "E17_SHARD": "3", "E17_SHARD_DEPTH": "5"}).splitlines()
+    c16 = [l for l in covers(bins, 17, 251, {"E17_KMAX": "16", "E17_NSHARDS": "40960", "E17_SHARD": "7", "E17_SHARD_DEPTH": "5"}).splitlines()
+           if len(l.split()) == 16]
+    assert len(c15) >= 1 and len(c16) >= n16
+    return "\n".join(c15[:1] + c16[:n16]) + "\n"
+
+
+def test_closefam_equals_expand_xcascq_k17_families(bins):
+    cov = mixed_covers_251(bins)
+    old = old_chain(bins, 17, 251, cov)
+    new = new_chain(bins, 17, 251, cov)
+    assert same(old, new)
+    nb, lv = old
+    assert 7875 < len(lv) < nb - 10000           # the 15-class family is open as a whole, the others mostly closed
 
 
 # ---- 4. explicit mode -------------------------------------------------------
 @pytest.mark.parametrize("k,p,kmax", [(8, 67, None), (9, 83, None), (12, 73, 10)])
 def test_family_search_equals_explicit_mode(bins, k, p, kmax):
+    """(12, 73) with at most 10 classes: covers with 2, 3 and 4 free slots."""
     cov = covers(bins, k, p, {"E17_KMAX": str(kmax)} if kmax else None)
-    a = new_chain(bins, k, p, cov)
-    b = new_chain(bins, k, p, cov, {"CF_EXPLICIT": "1"})
-    assert a == b
+    if kmax:
+        assert {k - len(l.split()) for l in cov.splitlines()} == {2, 3, 4}
+    a = new_chain(bins, k, p, cov, {"CF_EXPLICIT": "2"})          # the family search for every cover
+    b = new_chain(bins, k, p, cov, {"CF_EXPLICIT": "1"})          # every base on its own
+    c = new_chain(bins, k, p, cov)                                # default: family search up to two free slots
+    assert a == b == c
+
+
+def test_family_search_on_partly_open_families(bins):
+    """Rule (F3) below the top call, with 1, 2 and 3 free slots, on families that are neither closed nor open as a whole.
+    Real families with two or more free slots were always open as a whole, so the inputs here are artificial:
+    17-class covers of (17, 251) with their last 1, 2 or 3 classes removed (CF_TEST_NOCOVERCHECK: these are not
+    covers, so this compares the two searches on the constraint problem only)."""
+    full = covers(bins, 17, 251, {"E17_NSHARDS": "40960", "E17_SHARD": "7", "E17_SHARD_DEPTH": "5"}).splitlines()
+    full = [l for l in full if len(l.split()) == 17]
+    env = {"CF_TEST_NOCOVERCHECK": "1", "CF_L9": "0"}
+    for drop, n in ((1, 300), (2, 40), (3, 3)):
+        cov = "\n".join(" ".join(l.split()[:17 - drop]) for l in full[:n]) + "\n"
+        a = new_chain(bins, 17, 251, cov, dict(env, CF_EXPLICIT="2"))
+        b = new_chain(bins, 17, 251, cov, dict(env, CF_EXPLICIT="1"))
+        assert a == b, drop
+        total = n * math.comb(125 + drop - 1, drop)
+        assert a[0]["bases"] == total and 0 < len(a[1]) < total, drop      # partly open
+        # the wrong build (odd half-classes forgotten in (F3)) differs
+        assert new_chain(bins, 17, 251, cov, dict(env, CF_EXPLICIT="2"), exe="closefam_b2") != a, drop
 
 
 # ---- 5. the sample ------------------------------------------------------------
-@pytest.mark.parametrize("k,p,kmax,every", [(9, 83, None, 7), (10, 89, None, 100), (12, 73, 10, 13)])
+@pytest.mark.parametrize("k,p,kmax,every", [(9, 83, None, 7), (10, 89, None, 100), (12, 73, 10, 13), (17, 251, None, 37)])
 def test_sample_is_expands_sample_with_verdicts(bins, k, p, kmax, every):
-    cov = covers(bins, k, p, {"E17_KMAX": str(kmax)} if kmax else None)
+    cov = mixed_covers_251(bins, 60) if k == 17 else covers(bins, k, p, {"E17_KMAX": str(kmax)} if kmax else None)
     s1, s2 = os.path.join(bins["dir"], "s1.txt"), os.path.join(bins["dir"], "s2.txt")
     run([bins["expand"], k, p], cov, {"EX_SAMPLE": s1, "EX_EVERY": str(every)})
     cnt, dump, _ = new_chain(bins, k, p, cov, {"CF_SAMPLE": s2, "CF_EVERY": str(every)})
@@ -211,16 +245,16 @@ def test_sample_is_expands_sample_with_verdicts(bins, k, p, kmax, every):
     assert [x[1] for x in b] == a and len(a) == cnt["sampled"] == cnt["bases"] // every
     verdict = dict(dump)                         # base -> 3 or 0 for the bases open at level 2 (same verdict for repeats)
     assert all(int(v) == verdict.get(base, 2) for v, base in b)
-    assert {v for v, _ in b} >= {"2", "3"}
+    assert {v for v, _ in b} >= ({"3"} if kmax else {"2", "3"})
 
 
 # ---- 6. negative controls --------------------------------------------------
 def test_negative_controls(bins):
-    cov = covers(bins, 12, 73, {"E17_KMAX": "10"})
-    old = old_chain(bins, 12, 73, cov)
-    assert same(old, new_chain(bins, 12, 73, cov))
-    assert not same(old, new_chain(bins, 12, 73, cov, exe="closefam_b1"))     # condition (2) dropped
-    assert not same(old, new_chain(bins, 12, 73, cov, exe="closefam_b2"))     # wrong counting bound
+    cov = mixed_covers_251(bins, 100)
+    old = old_chain(bins, 17, 251, cov)
+    assert same(old, new_chain(bins, 17, 251, cov))
+    assert not same(old, new_chain(bins, 17, 251, cov, exe="closefam_b1"))     # condition (2) dropped
+    assert not same(old, new_chain(bins, 17, 251, cov, exe="closefam_b2"))     # odd half-classes forgotten in (F3)
     cov8 = covers(bins, 8, 67)
     old8 = old_chain(bins, 8, 67, cov8)
     assert not same(old8, new_chain(bins, 8, 67, cov8, exe="closefam_b1"))
@@ -259,19 +293,25 @@ def _tot(recs):
 
 
 def test_gate_pipeline_equals_engine17_pipeline(tmp_path):
-    """(8, 67) and (9, 83): run_gate_e17b.sh (generator a and b, two shardings) gives the totals of
-    engine17/run_gate_e17.sh: covers by size, bases, closing-level histogram; every shard passes."""
+    """(8, 67): run_gate_e17b.sh (generator a and b, two shardings) gives the totals of
+    engine17/run_gate_e17.sh: covers by size, bases, closing-level histogram; every shard passes.
+    (9, 83) does not close (the tight base stays open): both pipelines fail the same shard, and the
+    shards that finish have the same records."""
     new = os.path.join(HERE, "run_gate_e17b.sh")
-    for k, p in [(8, 67), (9, 83)]:
-        old, fo, xo = _gate(os.path.join(LR, "engine17", "run_gate_e17.sh"), tmp_path / f"old{p}", k, p, 4, 2)
-        a, fa, xa = _gate(new, tmp_path / f"a{p}", k, p, 4, 2)
-        b, fb, xb = _gate(new, tmp_path / f"b{p}", k, p, 3, 3, {"GEN": "b", "E17ENV": "E17B_HDEPTH=4"})
-        assert not xo and not xa and not xb and len(fa) == 4 and len(fb) == 3
-        assert all(r["ok"] for r in old + a + b)
-        assert _tot(a) == _tot(old) and _tot(b) == _tot(old) and _tot(old)[2] > 0
-        assert sum(r["recheck"]["per_base"] for r in a) > 0
+    old, fo, xo = _gate(os.path.join(LR, "engine17", "run_gate_e17.sh"), tmp_path / "old67", 8, 67, 4, 2)
+    a, fa, xa = _gate(new, tmp_path / "a67", 8, 67, 4, 2)
+    b, fb, xb = _gate(new, tmp_path / "b67", 8, 67, 3, 3, {"GEN": "b", "E17ENV": "E17B_HDEPTH=4"})
+    assert not xo and not xa and not xb and len(fa) == 4 and len(fb) == 3
+    assert all(r["ok"] for r in old + a + b)
+    assert _tot(a) == _tot(old) and _tot(b) == _tot(old) and _tot(old)[2] > 0
+    assert sum(r["recheck"]["per_base"] for r in a) > 0
     # per shard as well: same generator, same sharding
     assert [(r["bases"], r["closed_hist"]) for r in a] == [(r["bases"], r["closed_hist"]) for r in old]
+    old, fo, xo = _gate(os.path.join(LR, "engine17", "run_gate_e17.sh"), tmp_path / "old83", 9, 83, 4, 2)
+    a, fa, xa = _gate(new, tmp_path / "a83", 9, 83, 4, 2)
+    assert xo == xa == "0 verify_failed\n" and sorted(fo) == sorted(fa) == ["1", "2", "3"]
+    key = lambda recs: sorted((r["shard"], r["bases"], sorted(r["closed_hist"].items())) for r in recs if r["ok"])
+    assert key(a) == key(old) and len(key(a)) == 3
 
 
 def test_gate_pipeline_negative_control(tmp_path):
@@ -335,11 +375,11 @@ SETTINGS = [{}, {"E17B_SIB": "2", "E17B_ANNEAL": "0"}, {"E17B_SIB": "1"}, {"E17B
 def test_experimental_generator_same_covers_per_shard(bins, k, p):
     for sh in range(3):
         shard = {"E17_NSHARDS": "3", "E17_SHARD": str(sh), "E17_SHARD_DEPTH": "2"}
-        ref = sorted(covers(bins, k, p, shard).splitlines())
+        ref = sorted(norm(l) for l in covers(bins, k, p, shard).splitlines())       # a cover = a set of classes
         assert ref
         for st in SETTINGS:
             got = covers(bins, k, p, dict(shard, E17B_HDEPTH="3", **st), gen="genb")
-            assert sorted(got.splitlines()) == ref, (sh, st)
+            assert sorted(norm(l) for l in got.splitlines()) == ref, (sh, st)       # (the classes may be selected in another order)
     # switches off: byte-identical output, in the same order
     assert covers(bins, k, p, {"E17B_SIB": "0", "E17B_ANNEAL": "0"}, gen="genb") == covers(bins, k, p)
 

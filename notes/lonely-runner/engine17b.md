@@ -117,7 +117,7 @@ Let $V$ be the union of $S_L[x_i][v_i]$ over the assigned coordinates, $O$ the t
 
 The time $t=0$ needs no special rule: it lies in $S_L[x][0]$ for every $x$ and in no other set, so it is the clause "some $e_i=0$".
 
-`solve()` first checks whether some time lies in no $S_L[x_i][v]$ at all (case (S1) at the start); at $p=251$ this alone closes most covers.
+`solve()` first checks whether some time lies in no $S_L[x_i][v]$ at all (case (S1) at the start). For a level-one base this never happens at the start (§3.1, remark); it does after a few forced values.
 
 ### 2.4 Level 9 along the chain $1\to3\to9$ (proved; only for $k\ge17$)
 
@@ -146,34 +146,29 @@ Let $C$ be a set of $c\le k$ distinct classes covering every time at level one, 
 
 A *half-class* is a pair $(y,e)$, $y\in\{1,\dots,h\}$, $e\in\mathbb Z_2$; it *hits* $S_2[y][e]$. By Lemma A, the base $C\uplus X$ is open at level 2 iff there are parities $\varepsilon: C\to\mathbb Z_2$ and a multiset $Y$ of $r$ half-classes whose classes form $X$, such that every time of $\{0,\dots,h\}$ is hit by some $(x,\varepsilon(x))$, $x\in C$, or by a member of $Y$, and at least $\nu(2)$ of the $k$ parities are $1$. Call $(\varepsilon,Y)$ a *solution*, and let $O_2(C)$ be the set of extras multisets $X$ of the solutions.
 
-Let $\mathrm{maxhalf}=\max_{y,e}\lvert S_2[y][e]\rvert$, and order the half-classes by $q(y,e)=2y+e$.
+Order the half-classes by $q(y,e)=2y+e$.
+
+**Remark (every time can be hit).** If $x$ covers $t\ne0$ at level one then $(k+1)\lvert\rho_x(t)\rvert<p<2p$, so $t\in S_2[x][e]$ for one of the two parities $e$; and $0\in S_2[x][0]$. So for a level-one cover $C$ every time can be hit by some class of $C$ with a suitable parity. The difficulty at level 2 is never a time out of reach; it is that the parities asked for by different times conflict. (The same holds at level 3.)
 
 ### 3.2 The search
 
 `famrec(Y0, minq)` in `closefam.c` takes a multiset $Y_0$ of at most $r$ half-classes and a bound $\texttt{minq}$, with $\sigma=r-\lvert Y_0\rvert$ slots left:
 
-- **(F1)** $\sigma=0$: call the solver with the classes of $C$ free and $Y_0$ assigned, bonus 0. If yes, record the classes of $Y_0$.
-- Otherwise let $N$ be the set of times hit by no member of $Y_0$ and by no $(x,e)$ with $x\in C$, $e\in\mathbb Z_2$.
-- **(F2)** $\lvert N\rvert>\sigma\cdot\mathrm{maxhalf}$: return. $N\ne\emptyset$: choose $t\in N$ (the one with the fewest half-classes hitting it) and call `famrec(Y0 + z, minq)` for every half-class $z$ hitting $t$.
-- **(F3)** $N=\emptyset$: call the solver with $C$ free, $Y_0$ assigned, bonus $\sigma$. If yes, record **every** multiset of $r$ classes that contains the classes of $Y_0$ (if $Y_0=\emptyset$: mark the whole family open). If no, call `famrec(Y0 + z, q(z))` for every half-class $z$ with $q(z)\ge\texttt{minq}$.
+- call the solver with the classes of $C$ free, the members of $Y_0$ assigned, and bonus $\sigma$;
+- **(F1)** if it says yes: record **every** multiset of $r$ classes that contains the classes of $Y_0$ (for $\sigma=0$: the classes of $Y_0$; for $Y_0=\emptyset$, $\sigma>0$: mark the whole family open);
+- **(F3)** if it says no and $\sigma>0$: call `famrec(Y0 + z, q(z))` for every half-class $z$ with $q(z)\ge\texttt{minq}$.
 
 The top call is `famrec(∅, 2)` (every half-class has $q\ge2$). Recorded multisets go into a hash set of sorted $r$-tuples, so repeats do no harm.
 
 **Lemma C.** After `famrec(∅, 2)` the recorded set is exactly $O_2(C)$.
 
-*Proof.* *Only members of $O_2(C)$ are recorded.* In (F1) the solver's answer is a solution $(\varepsilon,Y_0)$. In (F3) the solver gives parities for $C$ such that $C$ and $Y_0$ hit every time and at least $\nu(2)-\sigma$ parities are $1$. Add any $\sigma$ further classes, each with parity $1$: every time is still hit and at least $\nu(2)$ parities are $1$. So every multiset containing the classes of $Y_0$ is in $O_2(C)$.
+*Proof.* *Only members of $O_2(C)$ are recorded.* The solver gives parities for $C$ such that $C$ and $Y_0$ hit every time and at least $\nu(2)-\sigma$ parities are $1$. Add any $\sigma$ further classes, each with parity $1$: every time is still hit and at least $\nu(2)$ parities are $1$. So every multiset containing the classes of $Y_0$ is in $O_2(C)$.
 
-*Every member is recorded.* Claim: if $(\varepsilon,Y)$ is a solution, $Y\supseteq Y_0$ as multisets, and every member of $Y\setminus Y_0$ has $q\ge\texttt{minq}$, then `famrec(Y0, minq)` records the classes of $Y$ (or marks the family open). Induction on $\sigma$.
+*Every member is recorded.* Claim: if $(\varepsilon,Y)$ is a solution, $Y\supseteq Y_0$ as multisets, and every member of $Y\setminus Y_0$ has $q\ge\texttt{minq}$, then `famrec(Y0, minq)` records the classes of $Y$ (or marks the family open). Induction on $\sigma$. If the solver says yes, everything containing the classes of $Y_0$ is recorded, in particular the classes of $Y$. If it says no then $\sigma>0$ (for $\sigma=0$, $Y=Y_0$ and $\varepsilon$ is a solution of the solver's problem), so $Y\setminus Y_0$ is non-empty; let $z$ be a member with the least $q$. Then $q(z)\ge\texttt{minq}$, so the loop visits $z$; $Y\supseteq Y_0+z$, and the members of $Y\setminus(Y_0+z)$ have $q\ge q(z)$, the bound passed down. $\square$
 
-(F1) $Y=Y_0$ and $\varepsilon$ is a solution of the solver's problem.
+**What the program does with it.** For covers with at most two free slots `closefam` runs this search (one free slot: one solver call, then at most $2h$ more). For three or more free slots (rare: none at $p\ge251$, 1305 of $1.27\cdot10^9$ covers at $p=173$) it tests every base of the family on its own, because (F3) may then branch over $(2h)^2$ pairs or more; `CF_EXPLICIT=2` forces the search for every cover, and the two are compared in the tests. In every real family with two or more free slots that we ran, $C$ alone was already satisfiable at level 2, so the whole family was open at the top call; families with one free slot are partly open.
 
-(F2) Every $t\in N$ is hit by a member of $Y\setminus Y_0$ (nothing else can), and each member hits at most $\mathrm{maxhalf}$ times, so $\lvert N\rvert\le\sigma\cdot\mathrm{maxhalf}$: the return is not taken. The chosen $t$ is hit by some $z\in Y\setminus Y_0$, which the loop visits; $Y\supseteq Y_0+z$ and the members of $Y\setminus(Y_0+z)$ still have $q\ge\texttt{minq}$.
-
-(F3) If the solver says yes, everything containing the classes of $Y_0$ is recorded, in particular the classes of $Y$. If no: $Y\setminus Y_0$ is non-empty ($\sigma>0$); let $z$ be a member with the least $q$. Then $q(z)\ge\texttt{minq}$, so the loop visits $z$, and the members of $Y\setminus(Y_0+z)$ have $q\ge q(z)$, the bound passed down. $\square$
-
-**What the program does with it.** For covers with at most two free slots `closefam` runs this search. For three or more free slots (rare: none at $p\ge251$, 1305 of $1.27\cdot10^9$ covers at $p=173$) it tests every base of the family on its own, because rule (F3) may then branch over $(2h)^2$ pairs or more; `CF_EXPLICIT=2` forces the search for every cover, and the two are compared in the tests. In every real family with two or more free slots that we ran, $C$ alone was already satisfiable at level 2, so the whole family was open (rule (F3) at the top call); families with one free slot are partly open.
-
-**Why the order in (F3) and not in (F2).** Without the bound, (F3) would reach the same multiset in up to $r!$ orders. In (F2) the member is dictated by a time, so no order can be imposed there; the bound is passed through unchanged, and the induction only needs that it never exceeds the least $q$ among the members not yet chosen.
+**The order.** Without the bound $\texttt{minq}$, (F3) would reach the same multiset in up to $r!$ orders. The induction only needs that the bound never exceeds the least $q$ among the members not yet chosen.
 
 ### 3.3 What the program prints and counts
 
@@ -210,9 +205,9 @@ This is a consequence of statements proved in `engine17.md` (itself a draft); it
 2. `closefam` against `expand | xcascq x2 | xcascq 3,3,2,2` on all covers of $(7,43)$, $(7,61)$, $(8,67)$, $(8,101)$, $(9,83)$, $(10,89)$, and on the 40 covers with two free slots of $(11,97)$: the same multiset of bases open at level 2, the same closing level for each of them, the same bases passed on, the same counts.
 3. The same on real covers of $(17,251)$: one with 15 classes (7875 bases) and 150 with 16 classes (125 bases each, families partly open).
 4. The family search (`CF_EXPLICIT=2`: for every cover) against the explicit mode (`CF_EXPLICIT=1`: every base on its own) and the default, on $(8,67)$, $(9,83)$ and the covers of $(12,73)$ with at most 10 classes (2, 3 and 4 free slots).
-5. **Partly open families with 2 and 3 free slots.** Every real family with two or more free slots that we met was open at level 2 as a whole (rule (F3) at the top), so rules (F2) and (F3) below the top are exercised on artificial inputs: 17-class covers of $(17,251)$ with their last 1, 2, 3 classes removed (not covers; a test switch skips that check, and the comparison is then about the constraint problem only). Family search and explicit mode agree; the families are partly open.
+5. **Partly open families with 2 and 3 free slots.** Every real family with two or more free slots that we met was open at level 2 as a whole, so rule (F3) below the top call is exercised on artificial inputs: 17-class covers of $(17,251)$ with their last 1, 2, 3 classes removed (not covers; a test switch skips that check, and the comparison is then about the constraint problem only). Family search and explicit mode agree; the families are partly open.
 6. The sample file is `expand`'s sample, in order, with the right verdicts.
-7. Negative controls. Two wrong builds (`-DCF_BREAK=1`: condition 2 dropped; `-DCF_BREAK=2`: the odd half-classes forgotten in (F2)) are detected by comparisons 3 and 5. A dropped cover changes the counts. Five kinds of bad input give exit status 1.
+7. Negative controls. Two wrong builds (`-DCF_BREAK=1`: condition 2 dropped; `-DCF_BREAK=2`: the odd half-classes forgotten in (F3)) are detected by comparisons 3 and 5. A dropped cover changes the counts. Five kinds of bad input give exit status 1.
 8. The pipeline `run_gate_e17b.sh` against `engine17/run_gate_e17.sh` at $(8,67)$ and $(9,83)$, with both generators and two shardings: same covers by size, bases, closing-level histogram; $(7,43)$ is reported as failed.
 9. One sample shard of $(17,251)$ (shard 7 of 40960): comparison 2.
 10. Level 9 ($k=17$): `closefam` on the $3{,}900$ sampled bases of `midp17` at $p=97,107,127,137,157,173,199,251$ (random base orbits with the stored result of `xcasc`'s chain $3,3,2,2$): every verdict 3 or 9 is `xcasc`'s closing level, every base passed on is one that `xcasc` closed at 18 or 36. A cap of one level-3 leaf makes `closefam` pass bases on, never close them. (`sample_times.py` repeats this at all 46 primes with a stored sample, $20{,}900$ bases: no disagreement where `xcasc` finished; `results/cf_sample_times.txt`.)

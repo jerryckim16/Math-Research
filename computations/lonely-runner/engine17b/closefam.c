@@ -83,7 +83,7 @@ static uint64_t *S[4];                 /* S[L][(x*L + e)*MAXW ..] */
 static uint64_t *A[4];                 /* A[L][x*MAXW ..] = union over e of S[L][x][e] */
 static uint64_t UNIV[4][MAXW];
 static uint64_t A1[MAXP / 2 + 2][MAXW];/* level one: times 1..h covered by class x */
-static int nemin[4], maxhalf2;
+static int nemin[4];
 static ull nsolve[4];
 
 static inline const uint64_t *Sx(int L, int x, int e) { return S[L] + ((size_t)x * L + e) * MAXW; }
@@ -111,12 +111,6 @@ static void build(void) {
         int c0 = (2 * L + k) / (k + 1), n = 2;               /* ceil(2L/(k+1)) */
         while (n * c0 < L) n++;
         nemin[L] = n;
-    }
-    maxhalf2 = 0;
-    for (int x = 1; x <= h; x++) for (int e = 0; e < 2; e++) {
-        int c = 0; const uint64_t *s = Sx(2, x, e);
-        for (int w = 0; w < WL[2]; w++) c += __builtin_popcountll(s[w]);
-        if (c > maxhalf2) maxhalf2 = c;
     }
     for (int x = 1; x <= h; x++) for (int t = 1; t <= h; t++) {
         long r = ((long)t * x) % p, d = r < p - r ? r : p - r;
@@ -357,55 +351,32 @@ static void fam_insert_rec(uint16_t *t, int n, int start) {
     for (int a = start; a <= h; a++) { t[n] = (uint16_t)a; fam_insert_rec(t, n + 1, a); }
 }
 
-/* ---- level 2 for a whole family (note section 4) --------------------------
+/* ---- level 2 for a whole family (note section 3) --------------------------
  * Y = (yc[j], yv[j]), j < ny: extras already chosen, with their parities;
  * slots = r - ny extras still free.  Records every extras multiset containing
- * Y for which the base is open at level 2.
+ * the classes of Y for which the base is open at level 2.
  *  (F1) slots = 0: one call of solve().
- *  (F2) some time can be hit neither by a class of C (either parity) nor by Y:
- *       it must be hit by a further extra; branch over the half-classes hitting
- *       one such time (the one with fewest).  More such times than slots *
- *       maxhalf2: nothing to record.
- *  (F3) otherwise: if C + Y is satisfiable with `slots` free coordinates, every
- *       multiset containing Y is recorded; if not, branch over all half-classes
- *       (y, e) with 2y + e >= minq, the last half-class chosen by an (F3) step. */
+ *  (F3) slots > 0: if C + Y is satisfiable with `slots` free coordinates, every
+ *       multiset containing the classes of Y is recorded; if not, branch over
+ *       all half-classes (y, e) with 2y + e >= minq, the half-class chosen last.
+ * (There is no rule "a time that only a further extra can hit": C is a level-one
+ * cover, and a class covering t at level one can hit t at level 2 with one of its
+ * two parities, so there is no such time.) */
 static void famrec(int ny, int *yc, int *yv, int minq) {
     if (allopen) return;
     int slots = r_ - ny;
-    if (slots == 0) {
-        if (solve(2, nC, C, ny, yc, yv, 0)) { uint16_t t[MAXK]; for (int j = 0; j < ny; j++) t[j] = (uint16_t)yc[j]; fam_insert_rec(t, ny, 1); }
+    if (solve(2, nC, C, ny, yc, yv, slots)) {
+        if (ny == 0 && slots > 0) { allopen = 1; return; }
+        uint16_t t[MAXK]; for (int j = 0; j < ny; j++) t[j] = (uint16_t)yc[j];
+        fam_insert_rec(t, ny, 1);
         return;
     }
-    const int W = WL[2];
-    uint64_t need[MAXW]; int nneed = 0;
-    for (int w = 0; w < W; w++) {
-        uint64_t x = 0;
-        for (int i = 0; i < nC; i++) x |= Ax(2, C[i])[w];
-        for (int j = 0; j < ny; j++) x |= Sx(2, yc[j], yv[j])[w];
-        need[w] = UNIV[2][w] & ~x; nneed += __builtin_popcountll(need[w]);
-    }
-    if (nneed > slots * maxhalf2) return;
-    if (nneed == 0) {
-        if (solve(2, nC, C, ny, yc, yv, slots)) {
-            if (ny == 0) { allopen = 1; return; }
-            uint16_t t[MAXK]; for (int j = 0; j < ny; j++) t[j] = (uint16_t)yc[j];
-            fam_insert_rec(t, ny, 1);
-            return;
-        }
-        for (int q = minq; q < 2 * h + 2; q++) { yc[ny] = q >> 1; yv[ny] = q & 1; famrec(ny + 1, yc, yv, q); if (allopen) return; }   /* in non-decreasing order of 2y+e: see the note */
-        return;
-    }
-    /* the needed time with the fewest hitting half-classes; t = 0 is hit by (y, 0) for every y */
-    int bt = -1, bn = 1 << 30;
-    for (int w = 0; w < W; w++) { uint64_t x = need[w]; while (x) { int t = w * 64 + __builtin_ctzll(x); x &= x - 1;
-        int c = 0; if (t == 0) c = h; else for (int y = 1; y <= h; y++) c += (int)(Ax(2, y)[t >> 6] >> (t & 63) & 1);
-        if (c < bn) { bn = c; bt = t; } } }
-    for (int y = 1; y <= h; y++) for (int e = 0; e < 2; e++) {
-#if CF_BREAK == 2          /* negative control for the tests: the odd half-classes are forgotten here; loses open bases */
-        if (e) continue;
+    if (slots == 0) return;
+    for (int q = minq; q < 2 * h + 2; q++) {
+#if CF_BREAK == 2          /* negative control for the tests: the odd half-classes are forgotten; loses open bases */
+        if (q & 1) continue;
 #endif
-        if (!(Sx(2, y, e)[bt >> 6] >> (bt & 63) & 1)) continue;
-        yc[ny] = y; yv[ny] = e; famrec(ny + 1, yc, yv, minq); if (allopen) return;
+        yc[ny] = q >> 1; yv[ny] = q & 1; famrec(ny + 1, yc, yv, q); if (allopen) return;
     }
 }
 
