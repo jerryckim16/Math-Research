@@ -254,3 +254,68 @@ def test_fine_mode_is_tighter_here_and_float_agrees():
     assert abs(float(B) - Bf) < 0.01
     Bf0 = C.fev(cell, float(T), C.bonus_f(D), 565.0, 540.0, dcap=C.cap_f())
     assert Bf < Bf0 - 2, (Bf, Bf0)
+
+
+# ------------------------------------------------------- layers of Sigma (10.5)
+def test_layer_edges_cover():
+    rng = random.Random(2)
+    for _ in range(200):
+        lo = Fr(rng.randint(500, 3000), 1000)
+        hi = lo + Fr(rng.randint(1, 5000), 1000)
+        for nl in C.LAYER_COUNTS:
+            ed = C.layer_edges(lo, hi, nl)
+            assert ed[0] == lo and ed[-1] == hi and len(ed) <= nl + 1
+            assert all(x < y for x, y in zip(ed, ed[1:]))
+
+
+def test_layer_bounds_hold_for_profiles_in_the_layer():
+    """Lemma C in the layer that contains Sigma: (C1), (C2) by brute force,
+    (C3); and the layer is at least as good as the cell."""
+    rng = random.Random(31)
+    done = 0
+    while done < 8:
+        us = TC.random_profile(rng)
+        cell = TC.cell_around(us, rng)
+        if cell is None or not TC.contains(cell, us):
+            continue
+        rc = C.RCell(cell, 12)
+        if rc.Shi <= rc.Slo * Fr(11, 10):
+            continue
+        done += 1
+        xs = [0.5] + [TC._x(u) for u in us]
+        qs = [2.0] + [TC._q(u) for u in us]
+        S = sum(xs)
+        ed = C.layer_edges(rc.Slo, rc.Shi, 4)
+        i = max(j for j in range(len(ed) - 1) if float(ed[j]) <= S * (1 + 1e-12))
+        lay = rc.layer(ed[i], ed[i + 1])
+        assert float(lay.Slo) <= S * (1 + 1e-9) and S <= float(lay.Shi) * (1 + 1e-9)
+        halfP = 0.5 * (sum(TC._ell(u) for u in us) - N * math.log(2 * S))
+        assert halfP <= float(lay.half) + 1e-9 and lay.half <= rc.half
+        for k in [2, 3, rng.randint(4, 8), rng.randint(9, 16)]:
+            worst2, worst1 = 0.0, 0.0
+            for F in itertools.combinations(range(N), k):
+                Q = sum(qs[j] for j in F)
+                w = sum(xs[j] for j in F) / S
+                worst2 = max(worst2, Q * min(2, 2 - w))
+                worst1 = max(worst1, Q * min(1, 1 - w))
+            assert worst2 <= float(lay.Psi(k, 2, 2)) * (1 + 1e-9)
+            assert worst1 <= float(lay.Psi(k, 1, 1)) * (1 + 1e-9)
+            assert lay.Psi(k, 2, 2) <= rc.Psi(k, 2, 2) and lay.Psi(k, 1, 1) <= rc.Psi(k, 1, 1)
+        asc = sorted(xs)
+        for k in range(1, C.NF + 1):
+            if lay.lnXb[k] != C.NEG:
+                assert float(lay.lnXb[k]) <= math.log(sum(asc[:k]) / S) + 1e-9
+    assert rc.layer(rc.Shi + 1, rc.Shi + 2) is None
+
+
+def test_a_leaf_that_needs_layers():
+    """A cell that the rigorous check accepts with layers and not without."""
+    T, D = Fr(545), M.D74
+    cell = ((4, Fr(187, 1000), Fr(289, 1000)), (4, Fr(1, 10), Fr(289, 1000)),
+            (4, Fr(27, 1000), Fr(108, 1000)), (4, Fr(1, 100), Fr(108, 1000)))
+    bon, cap = C.bonus_f(D), C.cap_f()
+    B1 = C.fev(cell, float(T), bon, 565.0, 540.0, dcap=cap, fine=12)
+    lower = Fr(int(B1 * 100) - 100, 100)                  # one below the bound of the cell
+    assert C.fev_layers(cell, float(T), bon, 565.0, float(lower), dcap=cap, fine=12) in (2, 4, 8)
+    assert not C.verify_leaf((cell, T, D, Fr(565), lower, True, 12, 0))
+    assert C.verify_leaf((cell, T, D, Fr(565), lower, True, 12, 8))

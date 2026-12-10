@@ -39,6 +39,9 @@ DIVISORS = {"lcm": M.LCM18, "d7": M.D7, "d74": M.D74}
 _g = 1.0 / (N + 1)
 THETAS = (0.0, 0.25, 0.5, 0.75, 1.0)
 FINE = 12                       # pieces in the dynamic programme (cells.RCell, fine mode)
+LAYERS = C.LAYER_COUNTS          # numbers of layers of Sigma tried on a leaf
+TOP = 3                         # candidates re-ranked with the full closure
+HOPE = 4.0                      # pfloor above the target by more than this: do not call fev
 
 
 def _mid(a, b):
@@ -118,37 +121,65 @@ def candidates(cell):
     return out
 
 
-def search(T, D, prior, lower, limit=20000, margin=0.02, cell=C.ROOT, count=None, slack=1.0):
+def search(T, D, prior, lower, limit=20000, margin=0.02, cell=C.ROOT, count=None, slack=0.5,
+           top=TOP):
     """Cover tree in the format of cells.leaves."""
     bon, cap = C.bonus_f(D), C.cap_f()
     count = count if count is not None else [0]
     L = lower - margin
+    seen = {}
+
+    def look(c):
+        """(closes, bound without layers, floor) of a cell, cached."""
+        if c not in seen:
+            if len(seen) > 4000:
+                seen.clear()
+            info = {}
+            ok = C.fev_layers(c, T, bon, prior, L, dcap=cap, fine=FINE, counts=LAYERS,
+                              info=info) is not None
+            seen[c] = (ok, info["B"], info["floor"])
+        return seen[c]
 
     def rec(c):
         count[0] += 1
         if count[0] > limit:
             raise C.Limit()
         pf = pfloor(c)
-        if pf < L:
-            if C.fev(c, T, bon, prior, lower, dcap=cap, fine=FINE) < L:
+        floor = pf
+        if pf < L + HOPE:                      # otherwise not even layers can close it
+            ok, B, floor = look(c)
+            if ok:
                 return ["L"]
-        if pf < L - slack:                     # the floor is not the obstacle
-            sp = C.choose_split(c)
-            if sp is None:
-                raise C.Limit()
-            if sp[0] == "r":
-                return ["r", sp[1], rec(C.split_rank(c, sp[1]))]
-            hi, lo = C.split_mean(c, sp[1], sp[2])
-            return ["m", sp[1], str(sp[2]), None if hi is None else rec(hi),
-                    None if lo is None else rec(lo)]
-        best = None
+            if floor < L - slack:              # the floor is not the obstacle
+                sp = C.choose_split(c)
+                if sp is None:
+                    raise C.Limit()
+                if sp[0] == "r":
+                    return ["r", sp[1], rec(C.split_rank(c, sp[1]))]
+                hi, lo = C.split_mean(c, sp[1], sp[2])
+                return ["m", sp[1], str(sp[2]), None if hi is None else rec(hi),
+                        None if lo is None else rec(lo)]
+        ranked = []
         for desc, ch in candidates(c):
             vals = [pfloor(x) for x in ch if x is not None]
-            sc = (sum(max(0.0, v - L) for v in vals), sum(vals))
-            if best is None or sc < best[0]:
-                best = (sc, desc, ch)
-        if best is None:
+            ranked.append(((sum(max(0.0, v - L) for v in vals), sum(vals)), desc, ch))
+        if not ranked:
             raise C.Limit()
+        ranked.sort(key=lambda t: t[0])
+        best = ranked[0]
+        if top > 1 and pf < L + HOPE:
+            # re-rank the best few by the bounds of the full closure
+            cur = None
+            for sc, desc, ch in ranked[:top]:
+                val = 0.0
+                for x in ch:
+                    if x is not None:
+                        okx, Bx, fx = look(x)
+                        val += 0.0 if okx else max(0.02, max(Bx, fx) - L)
+                if cur is None or val < cur:
+                    cur, best = val, (sc, desc, ch)
+                if val == 0.0:
+                    break
         _, desc, (hi, lo) = best
         node = ["m", desc[-2], str(desc[-1]), None if hi is None else rec(hi),
                 None if lo is None else rec(lo)]
@@ -210,7 +241,8 @@ def run(name, T, D, lowers, limit=200000, procs=4, cache=None):
         lower, tree = done[cur]
         steps.append({"prior": str(cur), "lower": str(lower), "tree": tree})
         cur = lower
-    C.save_cert(name, {"T": str(T), "D": str(D), "shift": True, "pieces": FINE, "steps": steps})
+    C.save_cert(name, {"T": str(T), "D": str(D), "shift": True, "pieces": FINE,
+                       "layers": max(LAYERS) if LAYERS else 0, "steps": steps})
     print("saved", C.cert_path(name), "cells:", sum(len(C.leaves(s["tree"])) for s in steps))
     return True
 
