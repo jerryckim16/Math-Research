@@ -618,9 +618,9 @@ At that shape with $T=545$, the first stage of the closure gives the bound $624.
 
 Recall $g=\tfrac1{n+1}$.
 
-**Lemma SH (shift; Lemma S of `gates.md` for integer speeds).** Let $v\in\mathbb Z^n_{>0}$, let $C\subseteq[n]$ have $k$ elements, $1\le k\le n-1$, and let $d\ge1$ divide $v_c$ for every $c\in C$. Assume $\mathrm{LRC}(k)$. For $i\notin C$ put $e_i=\gcd(v_i,d)$ and $d_i=d/e_i$. If
+**Lemma SH (shift; Lemma S of `gates.md` for integer speeds).** Let $v\in\mathbb Z^n_{>0}$, let $C\subseteq[n]$ have $k$ elements, $1\le k\le n-1$, and let $d\ge1$ divide $v_c$ for every $c\in C$. Assume $\mathrm{LRC}(k')$ for all $k'\le k$. For $i\notin C$ put $e_i=\gcd(v_i,d)$ and $d_i=d/e_i$. If
 $$\sum_{i\notin C}\frac{\lceil 2g\,d_i\rceil}{d_i}<1,$$
-then $v$ has a lonely time: some real $\tau$ has $\lVert\tau v_k\rVert\ge g$ for all $k$.
+then $v$ has a lonely time: some real $\tau$ has $\lVert\tau v_i\rVert\ge g$ for all $i\in[n]$.
 
 *Proof.* The $v_c$, $c\in C$, are positive integers; by $\mathrm{LRC}(k)$ (repeated speeds are allowed: for $k'$ distinct values use $\mathrm{LRC}(k')$, $k'\le k$) there is $t_0$ with $\lVert t_0v_c\rVert\ge\tfrac1{k+1}\ge g$ for $c\in C$. For $a\in\{0,\dots,d-1\}$ put $\tau_a=t_0+a/d$. Since $d\mid v_c$, $\tau_av_c\equiv t_0v_c\pmod 1$, so the runners of $C$ are at distance at least $g$ at every $\tau_a$.
 
@@ -630,7 +630,7 @@ For $m\ge1$ with $2gm<1$ let
 $$\mu(m)=\max\Bigl\{\delta\in\mathbb Z_{\ge1}:\ \frac{\lceil2g\delta\rceil}{\delta}\ge\frac1m\Bigr\}.$$
 The set is finite: $\lceil2g\delta\rceil<2g\delta+1$, so $\delta\le m\lceil2g\delta\rceil$ forces $\delta<m/(1-2gm)$. It contains $1$.
 
-**Corollary 10.1.** Let $v$ be a primitive counterexample to $\mathrm{LRC}(n)$ and assume $\mathrm{LRC}(k')$ for all $k'\le n-1$. Define $D(n)=1$ and $D(k)=D(k+1)\,\mu(n-k)$ for $k<n$ with $2g(n-k)<1$. If an integer $d\ge1$ divides $k$ of the speeds, then $d\le D(k)$.
+**Corollary 10.1.** Let $v$ be a primitive counterexample to $\mathrm{LRC}(n)$ and assume $\mathrm{LRC}(k')$ for all $k'\le n-1$. Define $D(n)=1$ and $D(k)=D(k+1)\,\mu(n-k)$ for $k<n$ with $2g(n-k)<1$. If an integer $d\ge1$ divides at least $k$ of the speeds, then $d\le D(k)$.
 
 *Proof.* By downward induction on $k$. For $k=n$, $d$ divides every speed and $v$ is primitive, so $d=1$. Let $k<n$ and let $d$ divide $v_c$ for $c\in C$, $\lvert C\rvert=k$. Since $v$ has no lonely time, Lemma SH gives $\sum_{i\notin C}\lceil2gd_i\rceil/d_i\ge1$. The sum has $n-k$ terms, so some $i\notin C$ has $\lceil2gd_i\rceil/d_i\ge\tfrac1{n-k}$, that is $d_i\le\mu(n-k)$. The integer $e_i=\gcd(v_i,d)$ divides the $k+1$ speeds of $C\cup\{i\}$, so $e_i\le D(k+1)$. Hence $d=d_ie_i\le\mu(n-k)D(k+1)$. ∎
 
@@ -655,9 +655,11 @@ For $k\le8$ there is no bound of this kind ($\lceil2g\delta\rceil/\delta\ge\tfra
 $$\Delta'(k)=\min\bigl(\Delta(k),\ (k-1)\ln D(k)\bigr)\qquad(\Delta'(k)=\Delta(k)\text{ for }k\le8),$$
 provided the inequality in (W) is strict: $X^{\mathrm{bot}}_k/\Sigma^{\mathrm{hi}}>\rho^*$.
 
-*Proof.* The proof of Lemma E′ uses Lemma F only through $d^2<e^{2\Delta(k)/(k-1)}$ for $d=\gcd(v_C)$. By Corollary 10.1, also $d^2\le D(k)^2$. So $d^2\le e^{2\Delta'(k)/(k-1)}$, and Lemma D with (C4) gives $\rho_C\le\rho^*$ (no longer strict), where $\rho^*$ is formed with $\Delta'(k)$. In (W), $\rho_C\ge X^{\mathrm{bot}}_k/\Sigma^{\mathrm{hi}}>\rho^*$ is a contradiction. In (L), the hypothesis $\rho^*<\tfrac1{n-k+1}$ is strict, so $\rho_C<\tfrac1{n-k+1}$ as before; the rest uses only $\rho_C\le\rho^*$ and the monotonicity of $\bar\psi$, and ends with the strict inequality $\ln\prod v<\Lambda_0$. In (S′), Lemma S′ is stated for $\rho_C\le\rho_0Q_j$. ∎
+*Proof.* The proof of Lemma E′ uses Lemma F only through $d^2<e^{2\Delta(k)/(k-1)}$ for $d=\gcd(v_C)$. Here $C$ has exactly $k$ elements, so $d=\gcd(v_C)$ divides $k$ speeds and Corollary 10.1 applies. By Corollary 10.1, also $d^2\le D(k)^2$. So $d^2\le e^{2\Delta'(k)/(k-1)}$, and Lemma D with (C4) gives $\rho_C\le\rho^*$ (no longer strict), where $\rho^*$ is formed with $\Delta'(k)$. In (W), $\rho_C\ge X^{\mathrm{bot}}_k/\Sigma^{\mathrm{hi}}>\rho^*$ is a contradiction. In (L), the hypothesis $\rho^*<\tfrac1{n-k+1}$ is strict, so $\rho_C<\tfrac1{n-k+1}$ as before; the rest uses only $\rho_C\le\rho^*$ and the monotonicity of $\bar\psi$, and ends with the strict inequality $\ln\prod v<\Lambda_0$. In (S′), Lemma S′ is stated for $\rho_C\le\rho_0Q_j$. ∎
 
 **Proposition 9.2 and Theorem C″ with Lemma E″.** Both hold verbatim with Lemma E″ in place of Lemma E′, for primitive counterexamples; the hypothesis $\mathrm{LRC}(m)$, $m\le16$, is already among the inputs of §6.3. The remark of §9.6 that one verification serves the three divisors also stands: $\Delta'(k)$ is non-decreasing in $\Delta(k)$, and the cap does not depend on the divisor.
+
+**Dependence on the lower cases.** Lemma E″ uses $\mathrm{LRC}(k')$ for $9\le k'\le16$ in an essential way (through $D(k)$); in §9, $\mathrm{LRC}(16)$ was used only for the distinctness of the speeds. The targets of §10 therefore depend on the unrefereed $\mathrm{LRC}(15)$ and $\mathrm{LRC}(16)$ more heavily than those of §9.
 
 In the code: `WasteShift` returns $\Delta'(k)$ as an upper interval end point; `RCell.weight_ok` uses a strict comparison (for every certificate, including `d74_560`); a certificate declares the use of Lemma E″ by `"shift": true`, and `verify_cert` then checks every leaf with `WasteShift`. Certificates without the flag are checked as before.
 
@@ -669,7 +671,7 @@ The profile of §10.0 (b) was continued on the leaves of a cover found for the t
 
 **Lemma C, (C2) in fine form.** Let $n_p\ge1$. (C2) holds with $\Psi_{\mathrm{cell}}$ replaced by the number $\Psi^{\mathrm{fine}}_{\mathrm{cell}}(k,\rho,m)$ defined as in the proof of (C2), with these options.
 
-- *Part of a block* ($0<c<s_g$): the interval $[t^{\mathrm{lo}},t^{\mathrm{hi}}]$ of Lemma C0 is cut into $n_p$ pieces of equal length $[p_i,p_{i+1}]$ (one piece if $t^{\mathrm{hi}}\le1.02\,t^{\mathrm{lo}}$), with the pairs $\bigl(\min(c\,q_x(p_{i+1}/c),\ s_gq(b_g)-(s_g-c)q(\alpha_g)),\ p_i\bigr)$, as before.
+- *Part of a block* ($0<c<s_g$): the interval $[t^{\mathrm{lo}},t^{\mathrm{hi}}]$ of Lemma C0 is cut into $n_p$ pieces of equal length $[p_i,p_{i+1}]$ (one piece if $t^{\mathrm{hi}}\le1.02\,t^{\mathrm{lo}}$ or $t^{\mathrm{hi}}\le0$), with the pairs $\bigl(\min(c\,q_x(p_{i+1}/c),\ s_gq(b_g)-(s_g-c)q(\alpha_g)),\ p_i\bigr)$, as before.
 - *A whole block:* the interval $[s_gx(a_g),\,s_gx(b_g)]$ of $t=s_g\mu_g$ is cut in the same way, with the pairs $\bigl(\min(s_g\,q_x(p_{i+1}/s_g),\ s_gq(b_g)),\ p_i\bigr)$.
 - *Rounding:* in every pair the first entry is rounded up to a multiple of $2^{-40}$ and the second down to a multiple of $2^{-11}$.
 
@@ -698,7 +700,7 @@ After §10.3 the largest remaining inconsistency in a wide cell is between the t
 
 **Lemma 10.2 (layers).** Let a cell and numbers $\Sigma^{\mathrm{lo}}=\sigma_0<\sigma_1<\dots<\sigma_L=\Sigma^{\mathrm{hi}}$ be given. In Proposition 9.2 the requirement for the cell may be replaced by: for every $i=1,\dots,L$, the procedure ends with $B^{\mathrm{fin}}<\Lambda_0$ when $\Sigma^{\mathrm{lo}}$ and $\Sigma^{\mathrm{hi}}$ are replaced by $\sigma_{i-1}$ and $\sigma_i$ in Lemma C, in Theorem 4.2 in the cell and in Lemma E′/E″.
 
-*Proof.* Let $v$ be a counterexample with profile in the cell. Then $\Sigma^{\mathrm{lo}}\le\Sigma\le\Sigma^{\mathrm{hi}}$, so $\sigma_{i-1}\le\Sigma\le\sigma_i$ for some $i$. The proofs of Lemma C and Lemma E′ use the two numbers $\Sigma^{\mathrm{lo}},\Sigma^{\mathrm{hi}}$ only through $\Sigma^{\mathrm{lo}}\le\Sigma$ (in (C1): $-n\ln(2\Sigma)\le-n\ln(2\Sigma^{\mathrm{lo}})$; in (L): $f$ is decreasing and $\Sigma\ge\Sigma^{\mathrm{lo}}$) and $\Sigma\le\Sigma^{\mathrm{hi}}$ (in (C2): $w_F\ge(\tfrac e2+\sum X_g)/\Sigma^{\mathrm{hi}}$; in (C3) and (W): the weight share of a set is at least $X^{\mathrm{bot}}_k/\Sigma^{\mathrm{hi}}$). The options of the dynamic programme, $X^{\mathrm{bot}}_k$, $Q^{\mathrm{top}}_j$ and $\mathrm{rest}_m$ do not involve them. So all these statements hold for $v$ with $\sigma_{i-1},\sigma_i$, and the induction of Proposition 9.2 runs in layer $i$. ∎
+*Proof.* Let $v$ be a counterexample with profile in the cell. Then $\Sigma^{\mathrm{lo}}\le\Sigma\le\Sigma^{\mathrm{hi}}$, so $\sigma_{i-1}\le\Sigma\le\sigma_i$ for some $i$ (closed layers; a shared end point may be assigned to either). The proofs of Lemma C and Lemma E′ use the two numbers $\Sigma^{\mathrm{lo}},\Sigma^{\mathrm{hi}}$ only through $\Sigma^{\mathrm{lo}}\le\Sigma$ (in (C1): $-n\ln(2\Sigma)\le-n\ln(2\Sigma^{\mathrm{lo}})$; in (L): $f$ is decreasing and $\Sigma\ge\Sigma^{\mathrm{lo}}$) and $\Sigma\le\Sigma^{\mathrm{hi}}$ (in (C2): $w_F\ge(\tfrac e2+\sum X_g)/\Sigma^{\mathrm{hi}}$; in (C3) and (W): the weight share of a set is at least $X^{\mathrm{bot}}_k/\Sigma^{\mathrm{hi}}$). The options of the dynamic programme, $X^{\mathrm{bot}}_k$, $Q^{\mathrm{top}}_j$ and $\mathrm{rest}_m$ do not involve them. So all these statements hold for $v$ with $\sigma_{i-1},\sigma_i$, and the induction of Proposition 9.2 runs in layer $i$. ∎
 
 *In the code.* `RCell.layer(lo, hi)` is the cell with the two bounds replaced (the dynamic programme is shared). `verify_leaf` first tries the cell as it is; if that fails and the certificate has `"layers": 8`, it tries $2$, $4$ and $8$ layers with end points in geometric progression (`layer_edges`; the first and last are exactly $\Sigma^{\mathrm{lo}}$, $\Sigma^{\mathrm{hi}}$, and the code asserts that the sequence increases), and accepts the leaf if for one of these numbers every layer closes. The cover tree does not record the layers.
 

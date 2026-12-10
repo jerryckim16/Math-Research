@@ -398,7 +398,7 @@ class RCell:
     dynamic programme of section 9.3.  fine = n > 0 (section 10.3): every
     range of partial sums is cut into n equal pieces, the mean interval of a
     whole block is cut in the same way, and the fronts are thinned by
-    front_dp_q."""
+    dense_dp."""
 
     def __init__(self, cell, fine=0):
         self.cell = cell
