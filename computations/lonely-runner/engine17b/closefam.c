@@ -1,10 +1,10 @@
-/* closefam.c -- exact level-2 and level-3 closure of whole families of
+/* closefam.c -- exact closure at levels 2, 3 and 9 of whole families of
  * level-one bases, without materialising the bases that close at level 2.
  *
  * Replaces, in the gate pipeline,
- *     expand | xcascq k p 2 | (level 3 of) xcascq k p 3,3,2,2
+ *     expand | xcascq k p 2 | (levels 3 and 9 of) xcascq k p 3,3,2,2
  * by one program.  Statements and proofs: notes/lonely-runner/engine17b.md,
- * sections 3 and 4.  The cascade definitions are those of gate251/xcascq.c
+ * sections 2 and 3.  The cascade definitions are those of gate251/xcascq.c
  * (header) and midprimes17.md section 2; xcascq.c is not changed and is still
  * run on every base that this program does not close.
  *
@@ -29,7 +29,7 @@
  *
  * Per cover:
  *   - the set O2 of extras multisets whose base is open at level 2 is computed
- *     without enumerating the others (famrec(), note section 4);
+ *     without enumerating the others (famrec(), note section 3);
  *   - each base of O2 is tested at level 3 (from level one, as the first step
  *     of the chain 3,3,2,2), and if open there, at level 9 (second step);
  *   - bases still open are printed to stdout (for xcascq k p 3,3,2,2).

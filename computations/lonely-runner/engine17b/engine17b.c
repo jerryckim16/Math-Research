@@ -1,6 +1,6 @@
 /* engine17b.c -- engine17.c with a different CHOICE of the weights of the weighted
  * gain bound (sibling start, larger first step).  New file; engine17/engine17.c is
- * not changed.  Statements and proofs: notes/lonely-runner/engine17b.md, section 5
+ * not changed.  Statements and proofs: notes/lonely-runner/engine17b.md, section 4
  * (and engine17.md for everything inherited).
  *
  * This file is a copy of engine17/engine17.c (see its header for the search, the
@@ -362,7 +362,7 @@ static inline void edelete(bs *R, const uint16_t *g, long del) {
 }
 
 static int selfcheck = 0;
-/* sibling warm start (note, section 2): per depth, the class of the previous ordinary child created
+/* sibling warm start (note, section 4): per depth, the class of the previous ordinary child created
  * from the current parent visit (0 = none) and the number of halvings its weights went through */
 static int anneal = 3;
 static int sib = 2, hdepth = 6, brule = 0, balpha = 4, bbeta = 7;
@@ -439,7 +439,7 @@ static void dfs(const bs *U, const bs *Rin) {
     /* branching time: fewest coverers in R (ties: least time) */
     int besta = -1, bestm = 1 << 30;
     if (brule && d >= hdepth && nt == s) {
-        /* branching rule B (note, section 2): score(t) = #coverers + bbeta * #strong coverers, where a
+        /* branching rule B (note, section 8): score(t) = #coverers + bbeta * #strong coverers, where a
          * class is strong if its gain is at least del + (thr - del) * balpha / 4 (del = the (E)
          * threshold, thr = the s-th largest gain).  Any deterministic choice of the time is valid. */
         long del = wU - (WSUM - thr); if (del < 0) del = 0;

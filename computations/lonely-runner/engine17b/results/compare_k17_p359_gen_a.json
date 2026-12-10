@@ -1,0 +1,72 @@
+{
+ "old": "WORK/cmp/old/p359",
+ "new": "WORK/final/a359/p359",
+ "nshards_depth": [
+  "512",
+  "5"
+ ],
+ "shards": [
+  200,
+  201,
+  202,
+  203,
+  204,
+  205,
+  206,
+  207
+ ],
+ "only_old": [],
+ "only_new": [],
+ "different": [],
+ "identical": true,
+ "compared": [
+  "nodes",
+  "minimal_covers",
+  "covers_by_size",
+  "bases",
+  "sampled_1pct",
+  "closed_hist"
+ ],
+ "generator_settings_new": "a  |  | L9EVERY=1 EVERY=100",
+ "totals": {
+  "nodes_old": 511244553,
+  "nodes": 511244553,
+  "minimal_covers": 117669,
+  "covers_by_size": {
+   "16": 29,
+   "17": 117640
+  },
+  "bases": 122831,
+  "closed_hist": {
+   "2": 122761,
+   "3": 70
+  },
+  "sampled_1pct": 1224,
+  "recheck_per_base_old": 1,
+  "recheck_per_base_new": 0
+ },
+ "shard_seconds_old": {
+  "200": 68,
+  "201": 65,
+  "202": 71,
+  "203": 69,
+  "204": 68,
+  "205": 67,
+  "206": 66,
+  "207": 64
+ },
+ "shard_seconds_new": {
+  "200": 67,
+  "201": 64,
+  "202": 71,
+  "203": 68,
+  "204": 66,
+  "205": 63,
+  "206": 64,
+  "207": 63
+ },
+ "sum_seconds_old": 538,
+ "sum_seconds_new": 526,
+ "wall_seconds_old_4jobs": 135.178,
+ "wall_seconds_new_4jobs": 134.028
+}

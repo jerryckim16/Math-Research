@@ -1,6 +1,6 @@
 """Tests for closefam.c, run_gate_e17b.sh and engine17b.c.
 
-Run: python3 -m pytest test_engine17b.py   (builds into a temp dir)
+Run: python3 -m pytest test_engine17b.py   (about 4.5 min on 4 cores; builds into a temp dir)
 
 What is checked (all exact comparisons):
   1. closefam's level-2 and level-3 verdicts = a Python brute force written

@@ -14,13 +14,14 @@ Labels follow `README.md`: *proved*, *computed*, *heuristic*, *failed*.
 
 - **Where the time goes (computed, §1).** At $p=251$ the generator is about 2% of a shard; the level-2 step is about 35% and the level-3 step about 63%. At $p=359$ and above the generator is nearly everything.
 - **Proved (§2).** For $L\in\{2,3\}$ and $k\ge5$, a lift of a level-one base to level $L$ is retained by the extended cascade iff it solves a small constraint problem: $k$ variables in $\mathbb Z_L$, one clause per time $t\in\mathbb Z_p$, and a lower bound on the number of non-zero variables (Lemma A). So "the base closes at level $L$" is the unsatisfiability of that problem, and a backtracking search decides it exactly (Lemma B). For $k\ge17$ the same holds at level 9 along the chain $3,3$, with variables in $\mathbb Z_9$ and $3p$ clauses (Lemma A9).
-- **Proved (§3).** For a cover $C$ with $r=k-\lvert C\rvert$ free slots, the set of bases $C+\text{extras}$ that are open at level 2 can be listed without visiting the others (Lemma C). The bases closing at level 2 are counted, not materialised.
+- **Proved (§3).** For a cover $C$ with $r=k-\lvert C\rvert$ free slots, the set of bases $C+\text{extras}$ that are open at level 2 can be listed without visiting the others (Lemma C). The bases closing at level 2 are counted, not materialised. (The program uses this for $r\le2$ and tests each base on its own for $r\ge3$.)
 - **New program `closefam.c` (§2–3).** It replaces `expand | xcascq x2` and the level-3 and level-9 steps. Bases still open after level 9 go to the unchanged `xcascq 3,3,2,2`. The 1% independent re-check with `cascade_verify.c` is kept at the same rate, on the same sampled bases.
 - **New generator `engine17b.c` (§4).** The same search as `engine17.c` with another choice of weights (each child starts from its previous sibling's final weights). Any weights are valid by `engine17.md`, Lemma 2, so nothing new has to be proved; each shard prints the same set of covers as `engine17.c` (tested).
-- **Validation (computed, §5).** `closefam` equals a brute force written from the definition at five small $(k,p)$; it equals `expand | xcascq` in full at eight small gates (including covers with 2, 3, 4 free slots) and on a sample shard of $(17,251)$; two deliberately wrong builds are detected. On real gates, shard by shard, the old and the new pipeline give identical records: $p=251$ (8 shards), $p=359$ (8 shards), $p=173$ (4 small shards). See §5 for exactly what was compared.
-- **Speed (computed, §6).** Same shards, same machine, 4 jobs. $p=251$: **14.6 times** less wall time. $p=173$: see §6 (the bases closing at level 9 remain). $p=359$: 1.0 with the old generator, **see §6** with `engine17b`.
-- **Cost model (heuristic, §7).** See §7. The target of a factor 3 **is reached for the gates between about 211 and 311** (where the cascade was the cost) and **is not reached for the gate set as a whole**: about four fifths of the remaining cost is level one at $p>500$, where the gain is the generator's factor only.
+- **Validation (computed, §5).** `closefam` equals a brute force written from the definition at five small $(k,p)$ (levels 2 and 3); it equals `expand | xcascq` in full at seven small gates, on real $(17,251)$ covers with 15 and 16 classes, and on a sample shard of $(17,251)$; its level 9 agrees with the stored `xcasc` results on $22{,}481$ sampled bases at 46 primes; two deliberately wrong builds are detected. On real gates, shard by shard, the old and the new pipeline give identical records (covers, bases, closing-level histogram): $p=251$ (8 shards, $9.3\cdot10^6$ bases), $p=359$ (8 shards), $p=173$ (4 small shards, $180{,}438$ bases). No full gate was run with the new pipeline.
+- **Speed (computed, §6).** Same shards, same machine, 4 jobs, wall time including every re-check. $p=251$: **16 times** faster (18 with `engine17b`). $p=173$: **19 to 66 times** faster, depending on how many level-9 closures are re-checked. $p=359$: 1.0 with the old generator, **1.35** with `engine17b`. Generator alone on nine slices from $p=251$ to $829$: 1.1 to 1.6 times faster, growing with $p$.
+- **Cost model (heuristic, §7).** The remaining gate set for $\sum\ln p\ge539.402115$ drops from about $93{,}000$ to about $42{,}000$ CPU-h: a factor **2.2** (1.8 against the published figure of about $75{,}000$, which was too low for the gates below 200). The target of a factor 3 **is reached per gate for the primes from about 137 to 311** (15 to 30 times, where the cascade was the cost) and **is not reached for the gate set as a whole**: most of what remains is level one at $p>500$, where the gain is the generator's 1.5.
 - **Failed or limited (§8).** Pushing level 2 into the generator as a pruning rule; more orbit symmetry; a faster top-$s$ scan; a child pre-test; root-time and tie-break choices; a gain-aware branching rule; two other warm starts; more weight rounds. Numbers in §8.
+- **What changes for the re-check.** Before, every closure at level $\ge9$ was re-run with `cascade_verify`, and the closures at levels 2 and 3 outside a 1% sample rested on `xcascq` alone. Now the closures at levels 2, 3 and 9 outside the sample rest on `closefam` alone, unless `L9EVERY=1` is kept (then every level-9 closure is still re-run with both `xcascq` and `cascade_verify`, at a cost). This is a decision for the coordinator; the default keeps the old behaviour.
 
 ## 1. Where the time goes (computed)
 
@@ -213,9 +214,15 @@ This is a consequence of statements proved in `engine17.md` (itself a draft); it
 10. Level 9 ($k=17$): `closefam` on the $3{,}900$ sampled bases of `midp17` at $p=97,107,127,137,157,173,199,251$ (random base orbits with the stored result of `xcasc`'s chain $3,3,2,2$): every verdict 3 or 9 is `xcasc`'s closing level, every base passed on is one that `xcasc` closed at 18 or 36. A cap of one level-3 leaf makes `closefam` pass bases on, never close them. (`sample_times.py` repeats this at all 46 primes with a stored sample, $20{,}900$ bases: no disagreement where `xcasc` finished; `results/cf_sample_times.txt`.)
 11. `engine17b.c` against `engine17.c`: the same set of covers in each of 3 shards at $(8,101)$, $(9,137)$, $(10,127)$, $(14,89)$, for nine settings of the switches; byte-identical output with the switches off; the weight self-check passes for every setting.
 
-**Real gates, shard by shard.** `compare_records.py` requires, for every shard, equality of: the generator's node count, the number of covers, the covers by size, the number of bases, the size of the 1% sample, and the closing-level histogram; and that every per-shard check of both pipelines passed. Records in `engine17b/results/`.
+**Real gates, shard by shard.** `compare_records.py` requires, for every shard, equality of: the generator's node count, the number of covers, the covers by size, the number of bases, the size of the 1% sample, and the closing-level histogram; and that every per-shard check of both pipelines passed (for the new one: `shard_check_b.py`, which among other things requires that `xcascq` closes none of the bases passed on at level 3 or 9, that `cascade_verify` finds no survivor among the sampled bases closed at 2 or 3, and that both `xcascq` and `cascade_verify` close the sampled level-9 bases at 9). Records: `engine17b/results/compare_k17_*.json`.
 
-FILL_VALIDATION_TABLE
+| gate | shards | covers (by size) | bases | closing level 2 / 3 / 9 | records |
+| --- | --- | --- | --- | --- | --- |
+| $p=251$ | 200–207 of 512 (depth 5) | $7{,}401{,}964$ ($5$ / $15{,}284$ / $7{,}386{,}675$ with 15 / 16 / 17 classes) | $9{,}336{,}550$ | $9{,}149{,}755$ / $186{,}715$ / $80$ | identical, generator a and b |
+| $p=359$ | 200–207 of 512 (depth 5) | $117{,}669$ ($29$ / $117{,}640$ with 16 / 17) | $122{,}831$ | $122{,}761$ / $70$ / $0$ | identical, generator a and b |
+| $p=173$ | 2000–2003 of 262144 (depth 6) | $84{,}473$ ($2$ / $1{,}041$ / $83{,}430$ with 15 / 16 / 17) | $180{,}438$ | $105{,}594$ / $74{,}202$ / $642$ | identical, three settings of the new pipeline |
+
+At $p=251$ and $359$ the old runs are those of `engine17/run_gate_e17.sh` on the same shards; with generator b the node counts differ by design ($60.4\cdot10^6$ against $69.7\cdot10^6$ at 251, $339\cdot10^6$ against $511\cdot10^6$ at 359) and everything else is equal.
 
 **What this is and is not.** It is agreement of two programs (`closefam` and `xcascq`) on every base of these shards, at the level of counts by closing level, plus exact agreement base by base in the tests and on the 1% samples (where `cascade_verify.c`, a third program, also agrees). It is not a formal proof of Lemma A, B or C, and `xcascq` and `closefam` share the definitions of `midprimes17.md`. As before, the closures at levels 2 and 3 outside the sample rest on one program: now `closefam`, before `xcascq`.
 
@@ -223,11 +230,83 @@ FILL_VALIDATION_TABLE
 
 All figures: this machine (4 cores, Xeon 2.3 GHz, AVX-512), 4 jobs at once, wall time of the whole range of shards, including every re-check. "old" is `engine17/run_gate_e17.sh`, "new" is `engine17b/run_gate_e17b.sh`.
 
-FILL_SPEED_TABLE
+**Whole pipeline, same shards** (wall seconds; in brackets the sum of the per-shard times):
+
+| gate, shards | old | new, generator a | ratio | new, generator b | ratio |
+| --- | --- | --- | --- | --- | --- |
+| $p=251$, 200–207 of 512 | 484.8 (1500) | 29.7 (100) | **16.3** | 26.7 (87) | **18.2** |
+| $p=359$, 200–207 of 512 | 135.2 (538) | 134.0 (526) | 1.01 | 100.5 (399) | **1.35** |
+| $p=173$, 2000–2003 of 262144 (depth 6) | 807.6 (954) | 12.1 (14) | **66** | — | — |
+
+At $p=251$ the new pipeline spends its time in the generator and in the re-checks; `closefam` itself takes 1.6 s for the $773{,}237$ bases of the shard of §1, against 98 s for the two `xcascq` stages. At $p=359$ there is nothing to gain after the generator.
+
+At $p=173$ the old pipeline spends its time on the $74{,}202$ bases closing at level 3 and the 642 closing at level 9, and re-runs each of the latter with `cascade_verify`. The figure 12.1 s is with `L9EVERY=0`: the level-9 closures are re-checked only where they fall into the 1% sample (7 of them here). Re-checking all 642 as the old pipeline did (`L9EVERY=1`, the default) takes 43.2 s (ratio 19), and leaving level 9 to `xcascq` (`CF_L9=0`) takes 67.0 s (ratio 12). All three give the same records. The four shards are small and uneven ($139{,}060$ of the bases are in one), because the old pipeline needs about 5 ms per base here; a shard of the usual size would have taken it an hour.
+
+**Generator alone** (`bench_gen.sh`, one job at a time, exact node counts; `results/gen_slices.txt`). The slices at $p\le359$ are shards, the others subtrees (`E17_PATH`); no covers above 359.
+
+| $p$ | slice | nodes, `engine17` | nodes, `engine17b` | node ratio | seconds | time ratio |
+| --- | --- | --- | --- | --- | --- | --- |
+| 251 | shard 7 of 4096 | $3{,}256{,}157$ | $2{,}892{,}386$ | 1.13 | 2.1 / 1.9 | 1.11 |
+| 277 | shard 100 of 4096 | $4{,}207{,}754$ | $3{,}455{,}102$ | 1.22 | 3.9 / 3.0 | 1.30 |
+| 359 | shard 100 of 4096 | $6{,}762{,}373$ | $4{,}503{,}384$ | 1.50 | 7.1 / 5.3 | 1.34 |
+| 431 | `3,3,3,3` | $2{,}153{,}228$ | $1{,}373{,}551$ | 1.57 | 2.2 / 1.6 | 1.38 |
+| 503 | `3,3,3,3` | $7{,}143{,}027$ | $4{,}405{,}692$ | 1.62 | 8.0 / 6.3 | 1.27 |
+| 601 | `5,5,5,5` | $8{,}532{,}900$ | $4{,}410{,}944$ | 1.93 | 10.1 / 6.7 | 1.51 |
+| 719 | `5,5,5,5` | $17{,}154{,}360$ | $6{,}585{,}536$ | 2.60 | 22.9 / 14.2 | 1.61 |
+| 719 | `8,3,6` | $41{,}311{,}067$ | $25{,}226{,}773$ | 1.64 | 84.2 / 56.8 | 1.48 |
+| 829 | `5,5,5,5` | $103{,}927{,}510$ | $39{,}342{,}217$ | 2.64 | 129.0 / 82.2 | 1.57 |
+
+`engine17b` has 1.1 to 2.6 times fewer nodes and takes 1.1 to 1.6 times less time; the gain grows with $p$. These are nine slices, not whole trees: a heuristic for the gain on a whole gate, except at 251 and 359 where the eight full shards above give 1.11 and 1.35.
 
 ## 7. Cost model (heuristic)
 
-FILL_COST_MODEL
+`gate_cost_b.py` redoes the model of `engine17.md` §7 (`engine17/gate_cost.py`) with the cascade term replaced. Cost of a gate $=$ level one $+$ (number of bases) $\times$ (seconds per base). Level one is unchanged (`engine17.c`: timed stratified probes or corrected Knuth estimates), except in model D. The seconds per base come from the samples of `midp17` (100 to 600 random base orbits per prime, 46 primes from 73 to 401, with the stored result and time of `xcasc`'s chain $3,3,2,2$), on which `closefam` was run in single-base mode (`sample_times.py`; $22{,}500$ bases, no disagreement with `xcasc` on the $22{,}481$ where `xcasc` finished; `results/cf_sample_times.txt`).
+
+| model | seconds per base |
+| --- | --- |
+| A | the published one: 250 µs flat from $p=173$ on, the sampled `xcasc` time below |
+| B | old pipeline, sampled: `xcasc` time (the cheaper of $3,3,2,2$ and $\times2$ first) $+$ its re-checks (1% of the bases; every base closing at level $\ge9$ once more with `cascade_verify`) |
+| C | new pipeline, sampled: `closefam` time $+$ twice the `xcasc` time of the bases passed on (levels 18, 36: `xcascq` and `cascade_verify`) $+$ the re-check of the sample (1 in `EVERY`); 12 µs flat where there is no sample ($p\ge313$) |
+| D | C with level one divided by the measured time ratio `engine17` / `engine17b` (§6) |
+
+Model A turned out to be too low between 173 and 200 (it ignores the bases closing at level 3 and 9, which cost milliseconds each in `xcascq`): at $p=173$ it gives 409 CPU-h, model B gives $8{,}200$. Per gate (CPU-h, cascade only; level one in brackets):
+
+| $p$ | bases | A | B | C | $p$ | bases | A | B | C |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 137 | $3.3\cdot10^{9}$ | $14{,}847$ | $25{,}954$ | $1{,}148$ | 199 | $4.5\cdot10^{10}$ | $3{,}093$ | $33{,}302$ | $1{,}738$ |
+| 157 | $6.6\cdot10^{9}$ | $20{,}386$ | $36{,}389$ | $1{,}355$ | 223 | $3.7\cdot10^{10}$ | $2{,}600$ | $7{,}280$ | $346$ |
+| 163 | $4.4\cdot10^{10}$ | $82{,}006$ | $128{,}577$ | $4{,}616$ | 241 | $1.9\cdot10^{10}$ | $1{,}287$ | $3{,}225$ | $156$ |
+| 167 | $1.9\cdot10^{10}$ | $19{,}733$ | $28{,}118$ | $1{,}459$ | 251 | $6.5\cdot10^{8}$ | $45$ | $13$ | $1.7$ (1.1) |
+| 173 | $5.9\cdot10^{9}$ | $409$ | $8{,}226$ | $400$ | 271 | $1.7\cdot10^{10}$ | $1{,}209$ | $841$ | $61$ (80) |
+| 191 | $1.6\cdot10^{10}$ | $1{,}133$ | $10{,}399$ | $450$ | 311 | $1.1\cdot10^{9}$ | $75$ | $8$ | $3$ (14) |
+
+Gate sets, greedy by cost per $\ln p$ until $\sum\ln p>539.402115$, each model with its own best set (CPU-h; `results/gate_cost_b_539.txt`):
+
+| | A | B | C | D | B / D | A / D |
+| --- | --- | --- | --- | --- | --- | --- |
+| from scratch | $85{,}483$ | $105{,}472$ | $62{,}723$ | $44{,}515$ | 2.37 | 1.92 |
+| remaining (closed and running gates given, $\sum\ln p=86.76$) | $75{,}273$ | $92{,}728$ | $56{,}592$ | $42{,}309$ | 2.19 | 1.78 |
+| remaining, re-check sample 1 in 1000 | $75{,}273$ | $92{,}728$ | $54{,}247$ | $39{,}917$ | 2.32 | 1.89 |
+
+Remaining work by band, models B and D (gates, CPU-h):
+
+| primes | B | D |
+| --- | --- | --- |
+| below 173 | 2 gates, $3{,}093$ | 6 gates, $6{,}556$ |
+| 173–311 | 15 gates, $13{,}258$ | 19 gates, $2{,}267$ |
+| 313–401 | 7 gates, $777$ | 7 gates, $546$ |
+| 409–503 | 16 gates, $3{,}104$ | 16 gates, $2{,}334$ |
+| 509–601 | 14 gates, $11{,}562$ | 14 gates, $8{,}105$ |
+| 607–719 | 18 gates, $46{,}865$ | 15 gates, $22{,}500$ |
+| 727 and above | 3 gates, $14{,}069$ | none |
+
+**Reading (heuristic).**
+
+- The remaining work drops from about $93{,}000$ to about $42{,}000$ CPU-h, a factor of 2.2 (1.8 against the published model A, whose 75,000 is too low). **This is short of the factor 3 asked for.**
+- Per gate the factor is 15 to 30 for the primes 137 to 271 (cascade-bound), and 1.3 to 1.6 from 313 on (generator-bound).
+- Two things carry the total: `engine17b` at $p\ge500$ ($72{,}500\to30{,}600$ CPU-h in the last three bands, half of it by the generator's factor and half by needing fewer large gates), and the gates 103 to 199 that become affordable and replace six gates above 680.
+- With `closefam`, the primes 137, 157, 167, 199, 211–241 cost a few hundred to 1,500 CPU-h each instead of 3,000 to 36,000. The primes 127, 131, 149, 151 stay out of reach (levels 18 and 36, or level 9 too slow), and 163, 181 are borderline (4,600 and 5,500).
+- Caveats, in addition to those of `engine17.md` §7: the samples are random base orbits, not the bases of the pipeline; a sample of 300 to 600 bases says nothing about rare bases that close late or not at all; the level-one cost of the gates below 173 is not in any model (at $p=173$ it was 3 CPU-h); nothing says that a gate not yet run closes; and model D assumes the sampling rate of the re-check stays 1%.
 
 ## 8. Failed or limited routes (kept)
 
@@ -249,7 +328,7 @@ All node counts are exact; the printed covers never changed. Slices: **S359** = 
 
 ## 9. Not done
 
-- **Levels 18 and 36** stay with `xcascq`. Below about $p=135$ many bases close there and the gates remain out of reach (§7).
+- **Levels 18 and 36** stay with `xcascq`. Below about $p=135$ many bases close there; the gates 127 and 131 remain out of reach for that reason (§7).
 - **A faster level-9 search.** `rec9()` takes about 2 ms per base that reaches level 9 at $p\approx150$ (several level-3 leaves each); below $p=200$ this is most of `closefam`'s time. No tuning was done.
 - **A full gate with the new pipeline.** Only shards were run. A first production run should be compared with a stored gate (for instance 251 or 359) in full.
 - **Level one at large $p$** is still four fifths of the remaining cost (§7). The linear-programming limit of the bound is about 5 times fewer nodes at $p=719$ (§1); `engine17b` gets part of it. A dual method that needs about one round per node instead of two to four would be worth another factor of about 2.

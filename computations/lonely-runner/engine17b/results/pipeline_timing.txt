@@ -1,0 +1,13 @@
+# wall seconds of the shard ranges of notes/lonely-runner/engine17b.md section 6 (4-core Xeon 2.3 GHz, 2026-12-10)
+# old pipeline: engine17/run_gate_e17.sh; new: engine17b/run_gate_e17b.sh; closefam.c and engine17b.c as committed (comments changed afterwards)
+old251 251 shards 200-207 jobs 4 wall 484.757401104
+old359 359 shards 200-207 jobs 4 wall 135.177510037
+a251 251 shards 200-207 jobs 4 wall 29.690337787 :: GEN=a
+a359 359 shards 200-207 jobs 4 wall 134.027819751 :: GEN=a
+b359 359 shards 200-207 jobs 4 wall 100.461238171 :: GEN=b
+b251 251 shards 200-207 jobs 4 wall 26.681571054 :: GEN=b
+a173 173 shards 2000-2003 jobs 4 wall 12.136733448 :: GEN=a NSH=262144 DEPTH=6 L9EVERY=0
+a173all9 173 shards 2000-2003 jobs 4 wall 43.192387393 :: GEN=a NSH=262144 DEPTH=6 L9EVERY=1
+a173no9 173 shards 2000-2003 jobs 4 wall 66.995905833 :: GEN=a NSH=262144 DEPTH=6 CFENV=CF_L9=0
+old173 173 shards 2000-2003 jobs 4 wall 807.558299340 :: NSH=262144 DEPTH=6
+# earlier version of closefam without level 9: 173, shards 200-203 of 32768 (depth 5), 4 jobs: wall 1725.6 s (shard seconds 717, 1498, 502, 1725)

@@ -67,13 +67,13 @@ def main():
         return kn_plain[p] * corr if p in kn_plain else math.exp(ea) * p ** eb
 
     sw = MS.per_prime()
-    st = {}                                     # p -> (cf_s, rest_s, recheck_s, ge9_s, mismatches) from sample_times.py
+    smp = {}                                     # p -> (cf_s, rest_s, recheck_s, ge9_s, mismatches) from sample_times.py
     for l in open(os.path.join(HERE, "results", "cf_sample_times.txt")):
         if l.startswith("#") or not l.strip():
             continue
         a = l.split()
-        st[int(a[0])] = (float(a[7]), float(a[8]), float(a[9]), float(a[10]), int(a[6]))
-    assert all(v[4] == 0 for v in st.values())
+        smp[int(a[0])] = (float(a[7]), float(a[8]), float(a[9]), float(a[10]), int(a[6]))
+    assert all(v[4] == 0 for v in smp.values())
 
     def count(p):
         return bases[p][0] if p in bases else (sw[p]["orbits"] if p in sw else 0.0)
@@ -84,11 +84,11 @@ def main():
                 return GC.CASC_US * 1e-6
             return ORBIT_US * 1e-6 + sum(sw[p]["best"]) / len(sw[p]["best"]) if p in sw else 0.0
         if model == "B":
-            if p in st and p in sw:
-                return ORBIT_US * 1e-6 + sum(sw[p]["best"]) / len(sw[p]["best"]) + st[p][2] / 100 + st[p][3]
+            if p in smp and p in sw:
+                return ORBIT_US * 1e-6 + sum(sw[p]["best"]) / len(sw[p]["best"]) + smp[p][2] / 100 + smp[p][3]
             return GC.CASC_US * 1e-6
-        if p in st:
-            return ORBIT_US * 1e-6 + st[p][0] + 2 * st[p][1] + st[p][2] / every
+        if p in smp:
+            return ORBIT_US * 1e-6 + smp[p][0] + 2 * smp[p][1] + smp[p][2] / every
         return cf_us * 1e-6
 
     def casc(p, model):
