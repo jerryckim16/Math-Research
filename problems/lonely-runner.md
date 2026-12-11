@@ -1019,6 +1019,10 @@ See `notes/lonely-runner/asymptotic17.md`.
 - **Label:** certificate-checked computation; dependencies as at $p = 359$. The orbit counts by size ($30{,}712$ with 16 classes, $117{,}996{,}034$ with 17) equal those recorded for Silver's page (a separate implementation; untrusted data). About $21.6$ CPU-h; all 512 shards pass, totals re-summed with separate code, shard 233 regenerated identically.
 - **Details:** `notes/lonely-runner/gate347.md`, `gate347/results/`.
 
+**Closed 18-runner gate: $p = 389$** (2026-12-11; coordinator run). Run with `engine17.c`. All $23{,}533{,}394$ minimal-cover orbits of $I(17,389,1)$ expanded ($24{,}302{,}692$ level-one bases, with repeats); every base closes at level 2, 3 or 18. By Remark L, $389$ divides $v_1\cdots v_{17}$ for every counterexample to $\mathrm{LRC}(17)$.
+- **Label:** certificate-checked computation; dependencies as at $p = 359$. Orbit counts by size ($3{,}986$ / $23{,}529{,}408$) equal Silver's page counts (untrusted data). About $38.4$ CPU-h; all 512 shards pass, totals re-summed with separate code.
+- **Details:** `notes/lonely-runner/gate389.md`, `gate389/results/`.
+
 **Structural lemmas** (`notes/lonely-runner/structure.md`):
 
 - **Lemma S (proved).** For a prime $k+2 \le p \le 2k+1$, a tuple is improper at level one iff its $\pm$ classes cover all $(p-1)/2$ classes. This gives tiny level-one sets at the smallest primes; for $k = 17$ the orbit counts are 1430, 728, 40, 8 at $p = 19, 23, 29, 31$. Allikvere has the same lemma for $k = 15$; ours was derived before we read it.
