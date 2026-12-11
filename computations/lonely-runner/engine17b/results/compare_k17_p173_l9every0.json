@@ -1,0 +1,62 @@
+{
+ "old": "WORK/final/old173/p173",
+ "new": "WORK/final/a173/p173",
+ "nshards_depth": [
+  "262144",
+  "6"
+ ],
+ "shards": [
+  2000,
+  2001,
+  2002,
+  2003
+ ],
+ "only_old": [],
+ "only_new": [],
+ "different": [],
+ "identical": true,
+ "compared": [
+  "nodes",
+  "minimal_covers",
+  "covers_by_size",
+  "bases",
+  "sampled_1pct",
+  "closed_hist"
+ ],
+ "generator_settings_new": "a  |  | L9EVERY=0 EVERY=100",
+ "totals": {
+  "nodes_old": 415920,
+  "nodes": 415920,
+  "minimal_covers": 84473,
+  "covers_by_size": {
+   "15": 2,
+   "16": 1041,
+   "17": 83430
+  },
+  "bases": 180438,
+  "closed_hist": {
+   "2": 105594,
+   "3": 74202,
+   "9": 642
+  },
+  "sampled_1pct": 1803,
+  "recheck_per_base_old": 1391,
+  "recheck_per_base_new": 7
+ },
+ "shard_seconds_old": {
+  "2000": 139,
+  "2001": 4,
+  "2002": 3,
+  "2003": 808
+ },
+ "shard_seconds_new": {
+  "2000": 2,
+  "2001": 0,
+  "2002": 0,
+  "2003": 12
+ },
+ "sum_seconds_old": 954,
+ "sum_seconds_new": 14,
+ "wall_seconds_old_4jobs": 807.55829934,
+ "wall_seconds_new_4jobs": 12.137
+}

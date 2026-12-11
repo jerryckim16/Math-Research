@@ -1,0 +1,91 @@
+# Raw figures behind notes/lonely-runner/engine17b.md, sections 1 and 8 (single runs, 2026-12-10,
+# 4-core Xeon 2.3 GHz with AVX-512BW; several jobs were sharing the machine, so times are good to ~10%).
+# Node counts are exact.  "e17" = engine17/engine17.c (sha256 2d7f6a82...), build -O3 -march=native -DWFIX=n.
+
+## stage times, (17,251), shard 7 of 4096 (depth 5), one core, each stage run on its own
+engine17                 2.487 s   nodes 3256157  minimal_covers 636713  sizes 16:1101 17:635612
+expand                   0.721 s   bases 773237
+xcascq 17 251 2         34.781 s   open 9686  hist 2:763551
+xcascq 17 251 3,3,2,2   63.186 s   (9686 bases)  hist 3:9686
+cascade_verify batch on the 1% sample closed at 2 (7631 bases)   0.44 s
+verify_bases.py on the 101 sampled bases open after x2           1.67 s
+closefam 17 251 (same covers, with sample and dump)              1.62 s   closed2 763551 closed3 9686 open 0; open-at-2 list identical to xcascq's
+
+## gprof, (17,359) shard 100 of 4096, helpers out of line: 4.75 s profiled
+topscan 43.8%  gain_add 18.9%  dfs (self) 17.7%  orderly_add 9.9%  forward 7.6%  popand 1.5%  edelete 0.6%
+
+## depth profile nodes/cut, (17,359) shard 100 of 4096: nodes 6762373 leaves 727 wprune 4988644 rounds 12475184 covers 653
+d6:36/0 d7:338/0 d8:3112/0 d9:28138/33 d10:252210/3884 d11:2019157/905975 d12:3889581/3550050 d13:527571/506503 d14:22926/21550 d15:1401/649
+average allowed classes / uncovered times on entry: d9 115.4/61.5  d10 111.8/53.8  d11 103.1/46.3  d12 62.2/36.7  d13 30.9/26.1
+## depth profile, (17,719) E17_PATH=5,5,5,5: nodes 17154360 wprune 14468841 rounds 15572339, 23.0 s
+d6:25/0 d7:551/0 d8:11073/0 d9:202452/0 d10:3409147/940811 d11:13528667/13525590 d12:2440/2440
+## depth profile, (17,719) E17_PATH=8,3,6: nodes 41311067 wprune 33413118 rounds 68119638, 86.3 s
+d5:24/0 d6:446/0 d7:7825/0 d8:125068/0 d9:1816560/2 d10:23601346/17653799 d11:15759486/15759009 d12:308/308
+
+## weight-round schedules, e17, (17,359) shard 100 of 512 (default: 64408840 nodes, 118693987 rounds, 66.7 s alone)
+  59.7s nodes 54553577 rounds 111102700 :: E17_DTOP=10 E17_WTOP=8
+  64.5s nodes 59427377 rounds 114090254 :: E17_DTOP=9 E17_WTOP=12
+  71.0s nodes 42966853 rounds 140102146 :: E17_WIT=8
+  77.7s nodes 69344595 rounds 136132957 :: E17_DTOP=8
+  72.9s nodes 102974884 rounds 110782707 :: E17_WIT=2
+  72.2s nodes 63720486 rounds 132857247 :: E17_DTOP=9 E17_WTOP=30
+  67.1s nodes 42854635 rounds 136905242 :: E17_DTOP=10 E17_WTOP=16 E17_WIT=6
+  84.4s nodes 62837551 rounds 176633967 :: E17_WIT=6 E17_UPSH=4 E17_DNSH=5
+
+## LP limit, e17, S359 = (17,359) shard 100 of 4096
+   7.1s nodes 6762373 rounds 12475184 :: E17_WIT=4
+   9.5s nodes 3259730 rounds 19304664 :: E17_WIT=16 E17_WMINS=2
+  16.3s nodes 1987163 rounds 37899254 :: E17_WIT=60 E17_WMINS=2 E17_UPSH=4 E17_DNSH=5
+  35.0s nodes 1582864 rounds 90792104 :: E17_WIT=200 E17_WMINS=2 E17_UPSH=5 E17_DNSH=6
+## LP limit, e17, S719 = (17,719) E17_PATH=5,5,5,5 (d9, d10, d11 as nodes/cut)
+  23.0s nodes 17154360 rounds 15572339 d9:202452/0 d10:3409147/940811 d11:13528667/13525590 :: E17_WIT=4
+  21.2s nodes 7437417 rounds 19584164 d9:202452/0 d10:3391674/2435165 d11:3831600/3831575 :: E17_WIT=8
+  21.8s nodes 4303342 rounds 20963248 d9:202452/2 d10:3314147/3118200 d11:775089/775089 :: E17_WIT=16
+  24.4s nodes 3525261 rounds 22512386 d9:202452/131 d10:3154587/3119853 d11:156568/156568 :: E17_WIT=32
+  28.7s nodes 3171503 rounds 28763666 d9:202452/1042 d10:2915797/2906439 d11:41600/41600 :: E17_WIT=64 E17_UPSH=4 E17_DNSH=5
+
+## hinted top-s scan (prototype, not kept), S359; same tree (6762373 nodes), same output (md5 equal)
+margin 1/8 :  9.2 s  24132667 scans, 29440 repeated, 19.4 candidates per scan (with the child pre-test)
+margin 1/16:  8.7 s  1219389 repeated, 15.8 candidates per scan
+margin 1/32:  8.2 s  4195029 repeated
+margin 1/64:  8.6 s  6787029 repeated
+margin 1/32, no child pre-test: 7.8 s (19236236 scans)       engine17.c: 7.1 s
+child pre-test alone: 1864620 children cut before the orbit rules, 4896431 extra scans
+
+## root time and tie-break (prototype switches, not kept), full tree (14,251), 2253938 covers in every run
+  108.3s nodes 135701220 :: default (root time 17)
+  105.6s nodes 133925236 :: root time 30
+  108.5s nodes 135061998 :: root time 60
+  105.7s nodes 136432779 :: root time 90
+  105.7s nodes 134860780 :: root time 125
+   98.0s nodes 128199822 :: ties among the times with fewest coverers to the smallest weight (depth >= 6)
+  114.9s nodes 147051103 :: ties to the largest weight
+
+## gain-aware branching rule, engine17b.c E17B_SIB=0 E17B_ANNEAL=0 E17B_BRULE=1
+S719:  30.8s nodes 21711114 :: BALPHA=4 BBETA=7     25.4s nodes 19333571 :: BALPHA=2 BBETA=7
+       29.5s nodes 20165529 :: BALPHA=4 BBETA=2     25.7s nodes 18028353 :: BALPHA=2 BBETA=2
+S359:  10.3s nodes 9955157 :: 4,7    8.0s nodes 7568749 :: 2,7    9.2s nodes 8528523 :: 4,2    7.7s nodes 7086654 :: 2,2
+
+## sibling start variants, engine17b.c (E17B_ANNEAL=0 unless given); times taken while other jobs were running
+S719:  23.1s nodes 17154360 rounds 15572339 d10:3409147/940811  d11:13528667/13525590 :: E17B_SIB=0
+       23.4s nodes 15523703 rounds 15080092 d10:3404510/1086029 d11:11903190/11900430 :: E17B_SIB=1
+       34.6s nodes 14275831 rounds 28333127 d10:3401016/1312326 d11:10660276/10659761 :: E17B_SIB=1 E17_WIT=8
+       22.1s nodes 21007024 rounds 9549173  d10:3408786/689603  d11:17360087/17320866 :: E17B_SIB=1 E17_WIT=2
+       15.6s nodes 9215882 rounds 10639927  d10:3383011/2126560 d11:5617970/5616944   :: E17B_SIB=2
+       17.7s nodes 5814689 rounds 14611685  d10:3336939/2769122 d11:2263605/2263575   :: E17B_SIB=2 E17_WIT=8
+       16.5s nodes 15707673 rounds 7756781  d10:3403276/1295201 d11:12075670/12053234 :: E17B_SIB=2 E17_WIT=2
+       17.0s nodes 11479743 rounds 9267875  d10:3393688/1787454 d11:7869233/7865282   :: E17B_SIB=2 E17_WIT=3
+       16.1s nodes 6922946 rounds 12882682  d10:3359758/2542564 d11:3348955/3348821   :: E17B_SIB=2 E17_WIT=6
+       15.5s nodes 6838811 rounds 10928793  d10:3355796/2492409 d11:3268642/3268311   :: E17B_SIB=2 E17B_ANNEAL=2
+       15.0s nodes 6585536 rounds 11008160  d10:3348356/2531309 d11:3022807/3022456   :: E17B_SIB=2 E17B_ANNEAL=3   (the default)
+       28.5s nodes 15856653 rounds 18327965 d10:3392711/1569680 d11:12217434/12176720 :: E17B_SIB=3
+       29.5s nodes 10714024 rounds 24067202 :: E17B_SIB=3 E17_WIT=8
+       26.5s nodes 12479247 rounds 17884500 :: E17B_SIB=3 E17B_ANNEAL=3
+       20.2s nodes 12065675 rounds 15095022 :: E17B_SIB=0 E17B_ANNEAL=3
+       20.5s nodes 12313372 rounds 14786108 :: E17B_SIB=0 E17B_ANNEAL=2
+       21.6s nodes 7562709 rounds 20145051  :: E17B_SIB=0 E17B_ANNEAL=3 E17_WIT=8
+(17,719) E17_PATH=8,3,6:  85.6s nodes 41311067 rounds 68119638 :: E17B_SIB=0     60.1s nodes 25226773 rounds 43762671 :: E17B_SIB=2 E17B_ANNEAL=3
+S359:   7.6s nodes 6762373 rounds 12475184 :: E17B_SIB=0        6.6s nodes 5660002 rounds 10272008 :: E17B_SIB=1
+        5.8s nodes 5215200 rounds 9244992  :: E17B_SIB=2        5.6s nodes 4503384 rounds 9062671  :: E17B_SIB=2 E17B_ANNEAL=3
+        5.8s nodes 3968907 rounds 10788472 :: E17B_SIB=2 E17B_ANNEAL=3 E17_WIT=6
+        6.9s nodes 5808488 rounds 11534009 :: E17B_SIB=0 E17B_ANNEAL=2     7.0s nodes 5913710 :: E17B_SIB=0 E17B_ANNEAL=3
