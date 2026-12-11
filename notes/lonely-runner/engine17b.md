@@ -17,11 +17,11 @@ Labels follow `README.md`: *proved*, *computed*, *heuristic*, *failed*.
 - **Proved (§3).** For a cover $C$ with $r=k-\lvert C\rvert$ free slots, the set of bases $C+\text{extras}$ that are open at level 2 can be listed without visiting the others (Lemma C). The bases closing at level 2 are counted, not materialised. (The program uses this for $r\le2$ and tests each base on its own for $r\ge3$.)
 - **New program `closefam.c` (§2–3).** It replaces `expand | xcascq x2` and the level-3 and level-9 steps. Bases still open after level 9 go to the unchanged `xcascq 3,3,2,2`. The 1% independent re-check with `cascade_verify.c` is kept at the same rate, on the same sampled bases.
 - **New generator `engine17b.c` (§4).** The same search as `engine17.c` with another choice of weights (each child starts from its previous sibling's final weights). Any weights are valid by `engine17.md`, Lemma 2, so nothing new has to be proved; each shard prints the same set of covers as `engine17.c` (tested).
-- **Validation (computed, §5).** `closefam` equals a brute force written from the definition at five small $(k,p)$ (levels 2 and 3); it equals `expand | xcascq` in full at seven small gates, on real $(17,251)$ covers with 15 and 16 classes, and on a sample shard of $(17,251)$; its level 9 agrees with the stored `xcasc` results on $22{,}481$ sampled bases at 46 primes; two deliberately wrong builds are detected. On real gates, shard by shard, the old and the new pipeline give identical records (covers, bases, closing-level histogram): $p=251$ (8 shards, $9.3\cdot10^6$ bases), $p=359$ (8 shards), $p=173$ (4 small shards, $180{,}438$ bases). No full gate was run with the new pipeline.
-- **Speed (computed, §6).** Same shards, same machine, 4 jobs, wall time including every re-check. $p=251$: **16 times** faster (18 with `engine17b`). $p=173$: **19 to 66 times** faster, depending on how many level-9 closures are re-checked. $p=359$: 1.0 with the old generator, **1.35** with `engine17b`. Generator alone on nine slices from $p=251$ to $829$: 1.1 to 1.6 times faster, growing with $p$.
-- **Cost model (heuristic, §7).** The remaining gate set for $\sum\ln p\ge539.402115$ drops from about $93{,}000$ to about $42{,}000$ CPU-h: a factor **2.2** (1.8 against the published figure of about $75{,}000$, which was too low for the gates below 200). The target of a factor 3 **is reached per gate for the primes from about 137 to 311** (15 to 30 times, where the cascade was the cost) and **is not reached for the gate set as a whole**: most of what remains is level one at $p>500$, where the gain is the generator's 1.5.
+- **Validation (computed, §5).** `closefam` equals a brute force written from the definition at five small $(k,p)$ (levels 2 and 3); it equals `expand | xcascq` in full at seven small gates, on real $(17,251)$ covers with 15 and 16 classes, and on a sample shard of $(17,251)$; its level 9 agrees with the stored `xcasc` results on $22{,}481$ sampled bases at 46 primes; two deliberately wrong builds are detected. On real gates, shard by shard, the old and the new pipeline give identical records (covers, bases, closing-level histogram): $p=251$ (8 shards, $9.3\cdot10^6$ bases), $p=359$ (8 shards), $p=173$ (4 small shards, $180{,}438$ bases). A full gate was then run with the new pipeline (§5a): $p=251$, all 512 shards, default policy, `GEN=b`; every total equals the stored `gate251` run.
+- **Speed (computed, §6).** Same shards, same machine, 4 jobs, wall time including every re-check. $p=251$: **16 times** faster (18 with `engine17b`). $p=173$: **19 times** faster with the default re-check of every level-9 closure (`L9EVERY=1`); the figure of 66 assumes `L9EVERY=0`, which re-checks no level-9 closure beyond the 1% sample and is refused by the script unless `L9ZERO_OK=1` is set. $p=359$: 1.0 with the old generator, **1.35** with `engine17b`. Generator alone on nine slices from $p=251$ to $829$: 1.1 to 1.6 times faster, growing with $p$.
+- **Cost model (heuristic, §7).** Cost model C and the first set of figures assumed `L9EVERY=0`. Under the policy the script actually uses by default (`L9EVERY=1`: every level-9 closure re-run with `xcascq` and `cascade_verify`), the remaining gate set for $\sum\ln p\ge539.402115$ drops from about $93{,}000$ to about $54{,}000$ CPU-h: a factor **1.7** (1.4 against the published figure of about $75{,}000$, which was too low for the gates below 200). With `L9EVERY=0` (not allowed by default) the figure is $42{,}000$, a factor 2.2; with `L9EVERY=100`, $42{,}000$ as well. The target of a factor 3 **is not reached per gate below $p\approx200$ under `L9EVERY=1`** (the re-check of the level-9 closures costs as much as the closure; 137 to 199: 1.1 to 2.5 times against model B; under `L9EVERY=0` 15 to 30 times), **is reached for $p$ from about 223 to 311** (about 3 to 14 times), and **is not reached for the gate set as a whole**: most of what remains is level one at $p>500$, where the gain is the generator's 1.5.
 - **Failed or limited (§8).** Pushing level 2 into the generator as a pruning rule; more orbit symmetry; a faster top-$s$ scan; a child pre-test; root-time and tie-break choices; a gain-aware branching rule; two other warm starts; more weight rounds. Numbers in §8.
-- **What changes for the re-check.** Before, every closure at level $\ge9$ was re-run with `cascade_verify`, and the closures at levels 2 and 3 outside a 1% sample rested on `xcascq` alone. Now the closures at levels 2, 3 and 9 outside the sample rest on `closefam` alone, unless `L9EVERY=1` is kept (then every level-9 closure is still re-run with both `xcascq` and `cascade_verify`, at a cost). This is a decision for the coordinator; the default keeps the old behaviour.
+- **What changes for the re-check.** Before, every closure at level $\ge9$ was re-run with `cascade_verify`, and the closures at levels 2 and 3 outside a 1% sample rested on `xcascq` alone. Now the closures at levels 2, 3 and 9 outside the sample rest on `closefam` alone, unless `L9EVERY=1` is kept (then every level-9 closure is still re-run with both `xcascq` and `cascade_verify`, at a cost). This is a decision for the coordinator; the default keeps the old behaviour. The policy is "the first 100 level-9 closures of a shard, then every `L9EVERY`-th" (so a shard with fewer than 100 is re-checked in full); `L9EVERY=0` is refused unless `L9ZERO_OK=1`; the policy is written into every shard record (`recheck_policy`).
 
 ## 1. Where the time goes (computed)
 
@@ -213,6 +213,9 @@ This is a consequence of statements proved in `engine17.md` (itself a draft); it
 9. One sample shard of $(17,251)$ (shard 7 of 40960): comparison 2.
 10. Level 9 ($k=17$): `closefam` on the $3{,}900$ sampled bases of `midp17` at $p=97,107,127,137,157,173,199,251$ (random base orbits with the stored result of `xcasc`'s chain $3,3,2,2$): every verdict 3 or 9 is `xcasc`'s closing level, every base passed on is one that `xcasc` closed at 18 or 36. A cap of one level-3 leaf makes `closefam` pass bases on, never close them. (`sample_times.py` repeats this at all 46 primes with a stored sample, $20{,}900$ bases: no disagreement where `xcasc` finished; `results/cf_sample_times.txt`.)
 11. `engine17b.c` against `engine17.c`: the same set of covers in each of 3 shards at $(8,101)$, $(9,137)$, $(10,127)$, $(14,89)$, for nine settings of the switches; byte-identical output with the switches off; the weight self-check passes for every setting.
+12. **Real $k=17$ shards, cover sets.** `engine17.c` against `engine17b.c` (default settings): the sorted cover sets (sets of sorted class lists) of $p=251$ shard 7/4096 and $p=359$ shard 100/4096, depth 5, are equal (counts and SHA-256).
+13. **Level 9 on bases with repeated classes.** `closefam` (levels 2, 3, 9, single-base mode) against `xcascq 3,3,2,2` from level one on level-one bases of $k=17$ with repeated classes (sampled bases of `midp17` with classes replaced by copies of other classes wherever the result is still a level-one base), at $p=139$, 127, 89: a base not closed at level 2 gets 3 or 9 iff `xcascq` closed it there, and 0 iff `xcascq` closed it at 18 or 36.
+14. The script refuses `L9EVERY=0` without `L9ZERO_OK=1`, a non-numeric `L9EVERY`, `GEN=b` with `DEPTH` $\ge$ `E17B_HDEPTH`, and `CF_TEST_NOCOVERCHECK` in `CFENV`, before any work is done.
 
 **Real gates, shard by shard.** `compare_records.py` requires, for every shard, equality of: the generator's node count, the number of covers, the covers by size, the number of bases, the size of the 1% sample, and the closing-level histogram; and that every per-shard check of both pipelines passed (for the new one: `shard_check_b.py`, which among other things requires that `xcascq` closes none of the bases passed on at level 3 or 9, that `cascade_verify` finds no survivor among the sampled bases closed at 2 or 3, and that both `xcascq` and `cascade_verify` close the sampled level-9 bases at 9). Records: `engine17b/results/compare_k17_*.json`.
 
@@ -224,7 +227,30 @@ This is a consequence of statements proved in `engine17.md` (itself a draft); it
 
 At $p=251$ and $359$ the old runs are those of `engine17/run_gate_e17.sh` on the same shards; with generator b the node counts differ by design ($60.4\cdot10^6$ against $69.7\cdot10^6$ at 251, $339\cdot10^6$ against $511\cdot10^6$ at 359) and everything else is equal.
 
+**The real-gate records compare counts, not cover sets.** The records above (and `compare_records.py`) compare the number of covers, the covers by size, the bases and the closing-level histogram, not the sets of covers. That `engine17b` prints the same set as `engine17` was tested on small gates (comparison 11) and on real shards (comparison 12 below). Referee's check (2026-12-10), on five real shards: the sorted cover sets of `engine17.c` and `engine17b.c` have identical SHA-256 for $p=251$ shard 7/4096 depth 5 ($636{,}713$ covers), $p=359$ shard 100/4096 depth 5 (653), $p=173$ shard 2001/262144 depth 6 (670), $p=251$ shard 9/4096 depth 6 ($180{,}902$), $p=251$ shard 11/40960 depth 7 ($17{,}726$). Comparison 12 repeats the first two in the test suite.
+
 **What this is and is not.** It is agreement of two programs (`closefam` and `xcascq`) on every base of these shards, at the level of counts by closing level, plus exact agreement base by base in the tests and on the 1% samples (where `cascade_verify.c`, a third program, also agrees). It is not a formal proof of Lemma A, B or C, and `xcascq` and `closefam` share the definitions of `midprimes17.md`. As before, the closures at levels 2 and 3 outside the sample rest on one program: now `closefam`, before `xcascq`.
+
+**Review (2026-12-10).** An independent referee checked the note and the programs. Found sound: Lemmas A, A9, B, C, `closefam.c` and the warm start of §4. The referee's checks: (i) a brute force written from the definition of the `xcascq` cascade agrees with `closefam` at $(k,p)=(5,23),(6,23),(6,29),(7,29),(7,37),(8,31)$ — 0 mismatches on $8{,}677$ bases and in all family modes; (ii) `famrec` against a direct evaluation of Lemma A on 950 random partly open class sets: 0 mismatches; (iii) level 9 against `xcascq` on random $k=17$ bases at $p=139,109,89$: 0 mismatches; (iv) the cover-set equality of `engine17` and `engine17b` on the five shards above. The referee asked for, and this version contains: the re-check policy "the first 100 level-9 closures of a shard, then every `L9EVERY`-th" (the old `NR % n == 0` re-checked nothing in a shard with fewer than $n$ closures), `L9EVERY=0` refused without `L9ZERO_OK=1`, the policy recorded in every shard record; the exit status of `cascade_verify` checked (`PIPESTATUS`) and `reps N` in its output required to equal the sample size; `GEN=b` with `DEPTH` $<$ `E17B_HDEPTH` enforced and `CF_TEST_NOCOVERCHECK` refused in `CFENV`; the tests 12–14 above; an overflow guard in `closefam.c`'s binomial; and the figures of §0, §6, §7 restated for the default policy.
+
+## 5a. A full gate with the new pipeline: $p=251$ (computed)
+
+Run: `GEN=b LO=a HI=b JOBS=4 run_gate_e17b.sh WORKDIR 251` in two chunks (shards 0–127 and 128–511; `NSH=512`, `DEPTH=5`, `EVERY=100`, default `L9EVERY=1`, `E17ENV` and `CFENV` empty), work directory outside the repository; sources `engine17b.c` sha256 `59809ec8…`, `closefam.c` `7eb33548…` (`results/gate251_e17b_settings.txt`). All 512 shards finished with every check of `shard_check_b.py` passing, none failed. Per-shard records: `results/gate251_e17b_shards.jsonl.gz` (the output of `gate251/summarize.py`). Comparison with the stored run (`gate251/results`, 1024 covergen shards of depth 6, `gate251.md`) by `compare_gate_totals.py`, record `results/compare_gate251_full_stored_vs_e17b.json`:
+
+| | stored `gate251` | new, `engine17b` pipeline |
+| --- | --- | --- |
+| shards | 1024 (covergen, depth 6) | 512 (`engine17b`, depth 5) |
+| minimal covers (15 / 16 / 17 classes) | $482{,}629{,}287$ ($897$ / $1{,}272{,}419$ / $481{,}355{,}971$) | **identical** |
+| bases | $647{,}472{,}221$ | **identical** |
+| closing level 2 / 3 / 9 / 18 | $625{,}667{,}896$ / $21{,}742{,}149$ / $62{,}175$ / $1$ | **identical** |
+| bases closing at level $\ge9$ | $62{,}176$ | $62{,}176$; the same multiset of unit orbits ($60{,}171$ orbits, equal multiplicities) |
+| generator nodes | $1.049\cdot10^{11}$ | $3.61\cdot10^{9}$ |
+| sum of the shard times | $228{,}100$ s $=63.4$ h | $7{,}566$ s $=2.10$ h: **30 times less** |
+| wall time | — | 2,006 s (33 min, 4 jobs, 4 cores) |
+
+The shards of the two runs do not line up (different generator, different sharding), so the comparison is of totals, not shard by shard; for the level $\ge9$ closures it is of the multisets of bases up to the unit group (the generators choose other representatives of a cover; as listed the bases differ). The sample sizes differ for the same reason ($6{,}474{,}459$ against $6{,}474{,}223$ bases in the 1% sample). Re-checks: all $62{,}175$ level-9 closures of `closefam` were re-run with `xcascq` and `cascade_verify` (policy `L9EVERY=1`, recorded in each shard record), the per-base checks covered $61{,}163$ distinct bases (a base repeated within a shard is checked once), no disagreement; no survivor among the sampled bases closed at level 2 or 3. This is the validation asked for in §9 and it is a stronger check than any shard: two different generators and two different cascade programs reach the same counts at every closing level for $6.5\cdot10^8$ bases.
+
+It is still agreement of counts and of the high closures, not of every base; the closures at level 2 and 3 outside the 1% sample rest on `closefam`. The sum of shard times counts wall seconds of 4 shards at once on 4 cores, so it is about CPU time; the stored run's `seconds` are the same quantity from its own machine and degree of parallelism (not recorded), so the factor 30 is approximate.
 
 ## 6. Speed (computed)
 
@@ -236,11 +262,11 @@ All figures: this machine (4 cores, Xeon 2.3 GHz, AVX-512), 4 jobs at once, wall
 | --- | --- | --- | --- | --- | --- |
 | $p=251$, 200–207 of 512 | 484.8 (1500) | 29.7 (100) | **16.3** | 26.7 (87) | **18.2** |
 | $p=359$, 200–207 of 512 | 135.2 (538) | 134.0 (526) | 1.01 | 100.5 (399) | **1.35** |
-| $p=173$, 2000–2003 of 262144 (depth 6) | 807.6 (954) | 12.1 (14) | **66** | — | — |
+| $p=173$, 2000–2003 of 262144 (depth 6) | 807.6 (954) | 12.1 (14) with `L9EVERY=0`; 43.2 with the default `L9EVERY=1` | 66 (`L9EVERY=0` only); **19** (default) | — | — |
 
 At $p=251$ the new pipeline spends its time in the generator and in the re-checks; `closefam` itself takes 1.6 s for the $773{,}237$ bases of the shard of §1, against 98 s for the two `xcascq` stages. At $p=359$ there is nothing to gain after the generator.
 
-At $p=173$ the old pipeline spends its time on the $74{,}202$ bases closing at level 3 and the 642 closing at level 9, and re-runs each of the latter with `cascade_verify`. The figure 12.1 s is with `L9EVERY=0`: the level-9 closures are re-checked only where they fall into the 1% sample (7 of them here). Re-checking all 642 as the old pipeline did (`L9EVERY=1`, the default) takes 43.2 s (ratio 19), and leaving level 9 to `xcascq` (`CF_L9=0`) takes 67.0 s (ratio 12). All three give the same records. The four shards are small and uneven ($139{,}060$ of the bases are in one), because the old pipeline needs about 5 ms per base here; a shard of the usual size would have taken it an hour.
+At $p=173$ the old pipeline spends its time on the $74{,}202$ bases closing at level 3 and the 642 closing at level 9, and re-runs each of the latter with `cascade_verify`. The figure 12.1 s (ratio 66) is with `L9EVERY=0`, which the script now refuses unless `L9ZERO_OK=1`: the level-9 closures are re-checked only where they fall into the 1% sample (7 of them here). The setting actually used, re-checking all 642 as the old pipeline did (`L9EVERY=1`, the default), takes 43.2 s (ratio 19), and leaving level 9 to `xcascq` (`CF_L9=0`) takes 67.0 s (ratio 12). All three give the same records. The four shards are small and uneven ($139{,}060$ of the bases are in one), because the old pipeline needs about 5 ms per base here; a shard of the usual size would have taken it an hour.
 
 **Generator alone** (`bench_gen.sh`, one job at a time, exact node counts; `results/gen_slices.txt`). The slices at $p\le359$ are shards, the others subtrees (`E17_PATH`); no covers above 359.
 
@@ -260,53 +286,67 @@ At $p=173$ the old pipeline spends its time on the $74{,}202$ bases closing at l
 
 ## 7. Cost model (heuristic)
 
+**Policy.** Model C as first computed, and the figures of the first version of this note (factor 2.2, $42{,}000$ CPU-h), assumed `L9EVERY=0`: no re-check of the level-9 closures beyond the 1% sample. The pipeline's default is `L9EVERY=1` (every level-9 closure re-run with `xcascq` and `cascade_verify`), and `L9EVERY=0` is refused without `L9ZERO_OK=1`. `gate_cost_b.py` now takes `L9EVERY` (default 1) and adds $2\times$ the sampled `xcasc` time of the bases closing at level $\ge9$ to model C, divided by `L9EVERY`; the tables below are for the default, the `L9EVERY=0` and `L9EVERY=100` figures are given beside them (`results/gate_cost_b_539.txt`, `results/gate_cost_b_539_l9every0.txt`).
+
 `gate_cost_b.py` redoes the model of `engine17.md` §7 (`engine17/gate_cost.py`) with the cascade term replaced. Cost of a gate $=$ level one $+$ (number of bases) $\times$ (seconds per base). Level one is unchanged (`engine17.c`: timed stratified probes or corrected Knuth estimates), except in model D. The seconds per base come from the samples of `midp17` (100 to 600 random base orbits per prime, 46 primes from 73 to 401, with the stored result and time of `xcasc`'s chain $3,3,2,2$), on which `closefam` was run in single-base mode (`sample_times.py`; $22{,}500$ bases, no disagreement with `xcasc` on the $22{,}481$ where `xcasc` finished; `results/cf_sample_times.txt`).
 
 | model | seconds per base |
 | --- | --- |
 | A | the published one: 250 µs flat from $p=173$ on, the sampled `xcasc` time below |
 | B | old pipeline, sampled: `xcasc` time (the cheaper of $3,3,2,2$ and $\times2$ first) $+$ its re-checks (1% of the bases; every base closing at level $\ge9$ once more with `cascade_verify`) |
-| C | new pipeline, sampled: `closefam` time $+$ twice the `xcasc` time of the bases passed on (levels 18, 36: `xcascq` and `cascade_verify`) $+$ the re-check of the sample (1 in `EVERY`); 12 µs flat where there is no sample ($p\ge313$) |
+| C | new pipeline, sampled: `closefam` time $+$ twice the `xcasc` time of the bases passed on (levels 18, 36: `xcascq` and `cascade_verify`) $+$ the re-check of the sample (1 in `EVERY`) $+$ twice the `xcasc` time of the bases closing at level 9, over `L9EVERY`; 12 µs flat where there is no sample ($p\ge313$) |
 | D | C with level one divided by the measured time ratio `engine17` / `engine17b` (§6) |
 
-Model A turned out to be too low between 173 and 200 (it ignores the bases closing at level 3 and 9, which cost milliseconds each in `xcascq`): at $p=173$ it gives 409 CPU-h, model B gives $8{,}200$. Per gate (CPU-h, cascade only; level one in brackets):
+Model A turned out to be too low between 173 and 200 (it ignores the bases closing at level 3 and 9, which cost milliseconds each in `xcascq`): at $p=173$ it gives 409 CPU-h, model B gives $8{,}200$. Per gate (CPU-h, cascade only; C for the default `L9EVERY=1` and for `L9EVERY=0`):
 
-| $p$ | bases | A | B | C | $p$ | bases | A | B | C |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 137 | $3.3\cdot10^{9}$ | $14{,}847$ | $25{,}954$ | $1{,}148$ | 199 | $4.5\cdot10^{10}$ | $3{,}093$ | $33{,}302$ | $1{,}738$ |
-| 157 | $6.6\cdot10^{9}$ | $20{,}386$ | $36{,}389$ | $1{,}355$ | 223 | $3.7\cdot10^{10}$ | $2{,}600$ | $7{,}280$ | $346$ |
-| 163 | $4.4\cdot10^{10}$ | $82{,}006$ | $128{,}577$ | $4{,}616$ | 241 | $1.9\cdot10^{10}$ | $1{,}287$ | $3{,}225$ | $156$ |
-| 167 | $1.9\cdot10^{10}$ | $19{,}733$ | $28{,}118$ | $1{,}459$ | 251 | $6.5\cdot10^{8}$ | $45$ | $13$ | $1.7$ (1.1) |
-| 173 | $5.9\cdot10^{9}$ | $409$ | $8{,}226$ | $400$ | 271 | $1.7\cdot10^{10}$ | $1{,}209$ | $841$ | $61$ (80) |
-| 191 | $1.6\cdot10^{10}$ | $1{,}133$ | $10{,}399$ | $450$ | 311 | $1.1\cdot10^{9}$ | $75$ | $8$ | $3$ (14) |
+| $p$ | bases | A | B | C, `L9EVERY=1` | C, `L9EVERY=0` |
+| --- | --- | --- | --- | --- | --- |
+| 137 | $3.33\cdot10^{9}$ | $14{,}847$ | $25{,}954$ | $22{,}790$ | $1{,}148$ |
+| 157 | $6.56\cdot10^{9}$ | $20{,}386$ | $36{,}389$ | $32{,}486$ | $1{,}355$ |
+| 163 | $4.44\cdot10^{10}$ | $82{,}006$ | $128{,}577$ | $94{,}395$ | $4{,}616$ |
+| 167 | $1.90\cdot10^{10}$ | $19{,}733$ | $28{,}118$ | $17{,}401$ | $1{,}459$ |
+| 173 | $5.89\cdot10^{9}$ | $409$ | $8{,}226$ | $4{,}933$ | $400$ |
+| 191 | $1.63\cdot10^{10}$ | $1{,}133$ | $10{,}399$ | $5{,}535$ | $450$ |
+| 199 | $4.45\cdot10^{10}$ | $3{,}093$ | $33{,}302$ | $13{,}528$ | $1{,}738$ |
+| 223 | $3.74\cdot10^{10}$ | $2{,}600$ | $7{,}280$ | $2{,}044$ | $346$ |
+| 241 | $1.85\cdot10^{10}$ | $1{,}287$ | $3{,}225$ | $822$ | $156$ |
+| 251 | $6.47\cdot10^{8}$ | $45$ | $13$ | $1.7$ (level one 1.1) | $1.7$ |
+| 271 | $1.74\cdot10^{10}$ | $1{,}209$ | $841$ | $60$ (level one 80) | $60$ |
+| 311 | $1.08\cdot10^{9}$ | $75$ | $8.2$ | $2.7$ (level one 14) | $2.7$ |
 
-Gate sets, greedy by cost per $\ln p$ until $\sum\ln p>539.402115$, each model with its own best set (CPU-h; `results/gate_cost_b_539.txt`):
+**The level-9 term is an upper bound below $p\approx200$.** It is the sampled `xcasc` time of the bases that close at level $\ge9$ times their share in the sample of random orbits; at $p=173$ that share is $28/600=4.7\%$, whereas in the real shards of §6 it is $642/180{,}438=0.36\%$. The measured cost of the default pipeline at $p=173$ is $4\times43.2$ s $/\,180{,}438\approx960$ µs of CPU per base, against 3,017 µs for model C at `L9EVERY=1` (245 µs at `L9EVERY=0`, measured 270 µs). The truth for the gates 137–199 is therefore between the two columns, closer to the left one only if the pipeline's bases resemble the sample.
+
+Gate sets, greedy by cost per $\ln p$ until $\sum\ln p>539.402115$, each model with its own best set (CPU-h). A, B, C, D as above; C and D for the default `L9EVERY=1` (`results/gate_cost_b_539.txt`; `L9EVERY=0`: `results/gate_cost_b_539_l9every0.txt`):
 
 | | A | B | C | D | B / D | A / D |
 | --- | --- | --- | --- | --- | --- | --- |
-| from scratch | $85{,}483$ | $105{,}472$ | $62{,}723$ | $44{,}515$ | 2.37 | 1.92 |
-| remaining (closed and running gates given, $\sum\ln p=86.76$) | $75{,}273$ | $92{,}728$ | $56{,}592$ | $42{,}309$ | 2.19 | 1.78 |
-| remaining, re-check sample 1 in 1000 | $75{,}273$ | $92{,}728$ | $54{,}247$ | $39{,}917$ | 2.32 | 1.89 |
+| from scratch | $85{,}483$ | $105{,}472$ | $87{,}383$ | $61{,}507$ | 1.71 | 1.39 |
+| remaining (closed and running gates given, $\sum\ln p=86.76$) | $75{,}273$ | $92{,}728$ | $78{,}334$ | $54{,}407$ | 1.70 | 1.38 |
+| remaining, re-check sample 1 in 1000 | $75{,}273$ | $92{,}728$ | — | $53{,}948$ | 1.72 | 1.40 |
+| remaining, `L9EVERY=100` | $75{,}273$ | $92{,}728$ | — | $41{,}949$ | 2.21 | 1.79 |
+| remaining, `L9EVERY=0` (refused by the script without `L9ZERO_OK=1`) | $75{,}273$ | $92{,}728$ | $56{,}592$ | $42{,}309$ | 2.19 | 1.78 |
 
-Remaining work by band, models B and D (gates, CPU-h):
+Remaining work by band, models B and D (default policy; gates, CPU-h):
 
 | primes | B | D |
 | --- | --- | --- |
-| below 173 | 2 gates, $3{,}093$ | 6 gates, $6{,}556$ |
-| 173–311 | 15 gates, $13{,}258$ | 19 gates, $2{,}267$ |
+| below 173 | 2 gates, $3{,}093$ | 1 gate, $608$ |
+| 173–311 | 15 gates, $13{,}258$ | 17 gates, $6{,}285$ |
 | 313–401 | 7 gates, $777$ | 7 gates, $546$ |
 | 409–503 | 16 gates, $3{,}104$ | 16 gates, $2{,}334$ |
 | 509–601 | 14 gates, $11{,}562$ | 14 gates, $8{,}105$ |
-| 607–719 | 18 gates, $46{,}865$ | 15 gates, $22{,}500$ |
-| 727 and above | 3 gates, $14{,}069$ | none |
+| 607–719 | 18 gates, $46{,}865$ | 17 gates, $27{,}452$ |
+| 727 and above | 3 gates, $14{,}069$ | 3 gates, $9{,}078$ |
+
+(With `L9EVERY=0` the model picks six gates below 173 for $6{,}556$ CPU-h and none above 727; the set depends on the policy.)
 
 **Reading (heuristic).**
 
-- The remaining work drops from about $93{,}000$ to about $42{,}000$ CPU-h, a factor of 2.2 (1.8 against the published model A, whose 75,000 is too low). **This is short of the factor 3 asked for.**
-- Per gate the factor is 15 to 30 for the primes 137 to 271 (cascade-bound), and 1.3 to 1.6 from 313 on (generator-bound).
-- Two things carry the total: `engine17b` at $p\ge500$ ($72{,}500\to30{,}600$ CPU-h in the last three bands, half of it by the generator's factor and half by needing fewer large gates), and the gates 103 to 199 that become affordable and replace six gates above 680.
-- With `closefam`, the primes 137, 157, 167, 199, 211–241 cost a few hundred to 1,500 CPU-h each instead of 3,000 to 36,000. The primes 127, 131, 149, 151 stay out of reach (levels 18 and 36, or level 9 too slow), and 163, 181 are borderline (4,600 and 5,500).
-- Caveats, in addition to those of `engine17.md` §7: the samples are random base orbits, not the bases of the pipeline; a sample of 300 to 600 bases says nothing about rare bases that close late or not at all; the level-one cost of the gates below 173 is not in any model (at $p=173$ it was 3 CPU-h); nothing says that a gate not yet run closes; and model D assumes the sampling rate of the re-check stays 1%.
+- Under the default policy the remaining work drops from about $93{,}000$ to about $54{,}000$ CPU-h, a factor of 1.7 (1.4 against the published model A, whose 75,000 is too low). **This is short of the factor 3 asked for.** The earlier figure 2.2 (about $42{,}000$) needs `L9EVERY=100` or `0`.
+- Per gate: for the primes 223 to 311 the factor against model B is 3 to 14 (cascade-bound); for 137 to 199 it is 1.1 to 2.5 under `L9EVERY=1` (the re-check of the level-9 closures costs as much as the closures) and 15 to 30 under `L9EVERY=0`; from 313 on it is 1.3 to 1.6 (generator-bound).
+- Two things carry the total: `engine17b` at $p\ge500$ ($72{,}500\to44{,}600$ CPU-h in the last three bands) and the gates 173 to 241 that become affordable.
+- The primes 127, 131, 149, 151 stay out of reach (levels 18 and 36, or level 9 too slow). Under `L9EVERY=1` the gates 137, 157, 163 are not cheap either (22,000 to 94,000 CPU-h by the upper bound above); under `L9EVERY=0` 137 and 157 would cost about 1,200 to 1,400 each.
+- Caveats, in addition to those of `engine17.md` §7: the samples are random base orbits, not the bases of the pipeline; a sample of 300 to 600 bases says nothing about rare bases that close late or not at all; the level-one cost of the gates below 173 is not in any model (at $p=173$ it was 3 CPU-h); nothing says that a gate not yet run closes; and models C and D assume the sampling rate of the re-check stays 1% and, for the level-9 term, the share of level-9 closures in the sample.
 
 ## 8. Failed or limited routes (kept)
 
@@ -330,7 +370,7 @@ All node counts are exact; the printed covers never changed. Slices: **S359** = 
 
 - **Levels 18 and 36** stay with `xcascq`. Below about $p=135$ many bases close there; the gates 127 and 131 remain out of reach for that reason (§7).
 - **A faster level-9 search.** `rec9()` takes about 2 ms per base that reaches level 9 at $p\approx150$ (several level-3 leaves each); below $p=200$ this is most of `closefam`'s time. No tuning was done.
-- **A full gate with the new pipeline.** Only shards were run. A first production run should be compared with a stored gate (for instance 251 or 359) in full.
+- **A full gate with the new pipeline (done for $p=251$ after the first version of this note, §5a).** Not done for any other gate.
 - **Level one at large $p$** is still four fifths of the remaining cost (§7). The linear-programming limit of the bound is about 5 times fewer nodes at $p=719$ (§1); `engine17b` gets part of it. A dual method that needs about one round per node instead of two to four would be worth another factor of about 2.
 - No formal verification of Lemmas A–C.
 
@@ -345,11 +385,12 @@ All node counts are exact; the printed covers never changed. Slices: **S359** = 
 | `run_gate_e17b.sh` | the gate pipeline; `GEN=a` (default) uses `engine17/engine17.c` unchanged, `GEN=b` uses `engine17b.c`; records the source hashes and refuses to resume after a change |
 | `verify_sample_b.py`, `shard_check_b.py` | re-check of the sampled bases and per-shard checks; the shard records have the fields of `gate251/shard_check.py`, so `gate251/summarize.py` reads them |
 | `compare_records.py` | shard-by-shard comparison of two work directories |
+| `compare_gate_totals.py` | totals comparison of a full run with a stored gate whose shards do not line up (§5a) |
 | `bench_gen.sh` | timing slices of `engine17.c` against `engine17b.c` (§6) |
 | `sample_times.py`, `gate_cost_b.py` | `closefam` on the stored samples of `midp17`, and the cost model of §7 |
 | `test_engine17b.py` | the tests of §5 |
-| `results/` | comparison records, timing slices, cost-model output |
+| `results/` | comparison records (also the full gate 251 of §5a), timing slices, cost-model output (default policy and `L9EVERY=0`) |
 
 Build: `gcc -O3 -march=native -o closefam closefam.c`; `gcc -O3 -march=native -DWFIX=n -o engine17b engine17b.c -lm` with $n=\lceil((p-1)/2+1)/64\rceil$.
 
-Reproduce a gate: `engine17b/run_gate_e17b.sh WORKDIR P` (resumable; `LO=a HI=b` for a range; `GEN=b` for the new generator), then `python3 -I gate251/summarize.py WORKDIR/pP OUT`.
+Reproduce a gate: `engine17b/run_gate_e17b.sh WORKDIR P` (resumable; `LO=a HI=b` for a range; `GEN=b` for the new generator, which needs `DEPTH` $<$ `E17B_HDEPTH`; `L9EVERY=n` re-checks the first 100 level-9 closures of a shard and then every $n$-th, default 1, and `L9EVERY=0` needs `L9ZERO_OK=1`), then `python3 -I gate251/summarize.py WORKDIR/pP OUT`.

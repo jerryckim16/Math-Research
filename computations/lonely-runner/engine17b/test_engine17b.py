@@ -365,6 +365,62 @@ def test_level9_gives_up_safely(bins):
     assert " gaveup 0" in full.stderr and " gaveup 0" not in capped.stderr
 
 
+def _sweep_rows(p, n):
+    import gzip
+    f = os.path.join(LR, "midp17", "results", f"sweep_casc_p{p}.jsonl")
+    return [json.loads(l) for l in (gzip.open(f + ".gz", "rt") if os.path.exists(f + ".gz") else open(f))][:n]
+
+
+def _covers_all_times(base, p, k=17):
+    h = (p - 1) // 2
+    return all(any((k + 1) * min(t * b % p, p - t * b % p) < p for b in base) for t in range(1, h + 1))
+
+
+@pytest.mark.parametrize("p,n", [(139, 40), (127, 40), (89, 40)])
+def test_level9_on_bases_with_repeated_classes(bins, p, n):
+    """k = 17: level-one bases with REPEATED classes (made from sampled bases by replacing a class with a copy of another
+    one wherever the result is still a level-one base): closefam (CF_BASES mode, levels 2, 3, 9) against xcascq's chain
+    3,3,2,2 from level one.  A base that closefam does not close at level 2 gets 3 or 9 iff xcascq closed it there, and
+    0 iff xcascq closed it at 18 or 36."""
+    import random
+    rnd = random.Random(p)
+    bases = []
+    for r in _sweep_rows(p, n):
+        b = list(r["base"])
+        for _ in range(60):
+            j, i = rnd.randrange(17), rnd.randrange(17)
+            c = b[:j] + [b[i]] + b[j + 1:]
+            if i != j and _covers_all_times(c, p):
+                b = c
+        if len(set(b)) < 17:
+            bases.append(sorted(b))
+    assert len(bases) >= n // 2
+    inp = "".join(" ".join(map(str, b)) + "\n" for b in bases)
+    got = [int(l.split()[0]) for l in run([bins["closefam"], 17, p], inp, {"CF_BASES": "1"}).stdout.splitlines()]
+    xs = [json.loads(l) for l in run([bins["xcascq"], 17, p, "3,3,2,2"], inp).stdout.splitlines()]
+    assert len(got) == len(xs) == len(bases)
+    seen = set()
+    for g, x, b in zip(got, xs, bases):
+        assert not x["capped"] and x["empty_at"] is not None, b
+        w = x["empty_at"] if x["empty_at"] in (3, 9) else 0
+        assert g == 2 or g == w, (b, g, x["empty_at"])
+        seen.add((g, w))
+    assert len(seen) >= 2
+
+
+# ---- 8b. generator b against generator a on real k = 17 shards ----------------
+@pytest.mark.parametrize("p,nsh,shard", [(251, 4096, 7), (359, 4096, 100)])
+def test_generator_b_same_cover_set_real_shard_k17(bins, p, nsh, shard):
+    """Depth-5 shard of a real gate: engine17 and engine17b (default settings, E17B_HDEPTH 6) print the same SET of covers
+    (compared as sorted sets of sorted class lists, by count and SHA-256)."""
+    import hashlib
+    env = {"E17_NSHARDS": str(nsh), "E17_SHARD": str(shard), "E17_SHARD_DEPTH": "5"}
+    a = sorted(norm(l) for l in covers(bins, 17, p, env).splitlines())
+    b = sorted(norm(l) for l in covers(bins, 17, p, env, gen="genb").splitlines())
+    h = lambda L: hashlib.sha256("\n".join(L).encode()).hexdigest()
+    assert len(a) == len(b) > 500 and h(a) == h(b) and len(set(a)) == len(a)
+
+
 # ---- 9. the experimental generator --------------------------------------------
 SETTINGS = [{}, {"E17B_SIB": "2", "E17B_ANNEAL": "0"}, {"E17B_SIB": "1"}, {"E17B_SIB": "3"}, {"E17B_SIB": "0", "E17B_ANNEAL": "3"},
             {"E17B_SIB": "2", "E17B_ANNEAL": "2", "E17_WIT": "8"}, {"E17B_SIB": "2", "E17_WIT": "40", "E17_UPSH": "1", "E17_DNSH": "1"},
@@ -389,3 +445,14 @@ def test_experimental_generator_weight_selfcheck(bins):
         r = run([bins["genb"], 10, 127], env=dict(st, E17_CHECK="1", E17B_HDEPTH="3"))
         assert r.stderr.strip().endswith("done") and "selfcheck" not in r.stderr
     assert run([bins["genb"], 10, 127], env={"E17B_HDEPTH": "2"}, check=False).returncode == 2
+
+
+def test_gate_script_refuses_unsafe_settings(tmp_path):
+    """L9EVERY=0 without L9ZERO_OK, GEN=b with DEPTH >= E17B_HDEPTH, and CF_TEST_NOCOVERCHECK in CFENV are refused
+    before anything runs."""
+    sh = os.path.join(HERE, "run_gate_e17b.sh")
+    base = {"NSH": "2", "DEPTH": "2", "JOBS": "1"}
+    for i, env in enumerate([{"L9EVERY": "0"}, {"GEN": "b", "DEPTH": "6"}, {"GEN": "b", "E17ENV": "E17B_HDEPTH=4", "DEPTH": "4"},
+                             {"CFENV": "CF_TEST_NOCOVERCHECK=1"}, {"L9EVERY": "x"}]):
+        r = run([sh, str(tmp_path / f"w{i}"), 67], env=dict(base, K="8", **env), check=False)
+        assert r.returncode == 1 and not os.path.exists(tmp_path / f"w{i}" / "p67" / "times.txt"), (env, r.stdout, r.stderr)

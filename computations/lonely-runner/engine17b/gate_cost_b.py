@@ -31,7 +31,13 @@ Gate sets: greedy by cost / ln p over the pool of gate_cost.py until sum ln p
 exceeds the target, (i) from scratch and (ii) for the remaining work, with the
 gates in DONE and RUNNING taken as given.
 
-Usage: python3 gate_cost_b.py TARGET [EVERY [CF_US]]     (defaults 100, 12)
+Re-check policy of the level-9 closures (the argument L9EVERY, default 1 = run_gate_e17b.sh's default): each closure
+that closefam makes at level 9 is re-run with xcascq and with cascade_verify (every L9EVERY-th one; the "first 100 per
+shard" floor is ignored here), at the sampled cost ge9_s per base for each program.  Model C was first computed with
+L9EVERY=0 (no re-check beyond the sample), which is the setting behind the "66 times" figure of the note; 0 reproduces
+that.  Models A, B and the level-one terms do not depend on it.
+
+Usage: python3 gate_cost_b.py TARGET [EVERY [CF_US [L9EVERY]]]     (defaults 100, 12, 1)
 """
 import math
 import os
@@ -54,6 +60,7 @@ def main():
     T = float(sys.argv[1])
     every = float(sys.argv[2]) if len(sys.argv) > 2 else 100.0
     cf_us = float(sys.argv[3]) if len(sys.argv) > 3 else 12.0
+    l9every = float(sys.argv[4]) if len(sys.argv) > 4 else 1.0
     kn_plain, timed, kn_old_meas, old_rate, kn_old_plain, tau, bases = GC.load()
     t_new = GC.interp({p: sec / n for p, (n, sec) in timed.items()})
     common = sorted(set(timed) & set(kn_plain))
@@ -88,7 +95,8 @@ def main():
                 return ORBIT_US * 1e-6 + sum(sw[p]["best"]) / len(sw[p]["best"]) + smp[p][2] / 100 + smp[p][3]
             return GC.CASC_US * 1e-6
         if p in smp:
-            return ORBIT_US * 1e-6 + smp[p][0] + 2 * smp[p][1] + smp[p][2] / every
+            return (ORBIT_US * 1e-6 + smp[p][0] + 2 * smp[p][1] + smp[p][2] / every
+                    + (2 * smp[p][3] / l9every if l9every > 0 else 0.0))
         return cf_us * 1e-6
 
     def casc(p, model):
@@ -120,7 +128,7 @@ def main():
         pool.append(dict(p=p, l1=l1, A=l1 + casc(p, "A"), B=l1 + casc(p, "B"), C=l1 + casc(p, "C"),
                          D=l1 / gen_ratio(p) + casc(p, "C"), l1D=l1 / gen_ratio(p)))
 
-    print(f"target {T}; re-check sample 1 in {every:g}; CF_US = {cf_us} us per base where no sample exists; pool: {len(pool)} primes {pool[0]['p']}..{pool[-1]['p']}")
+    print(f"target {T}; re-check sample 1 in {every:g}; level-9 re-check 1 in {l9every:g} (0: none); CF_US = {cf_us} us per base where no sample exists; pool: {len(pool)} primes {pool[0]['p']}..{pool[-1]['p']}")
     print("per-gate cost (CPU-h): p  bases | level one, with engine17b | cascade A  B  C | us per base B  C")
     for d in pool:
         if d["p"] <= 421:

@@ -1,0 +1,54 @@
+{
+ "p": 251,
+ "shards_stored": 1024,
+ "shards_new": 512,
+ "bases": [
+  647472221,
+  647472221
+ ],
+ "minimal_covers": [
+  482629287,
+  482629287
+ ],
+ "covers_by_size": [
+  {
+   "15": 897,
+   "16": 1272419,
+   "17": 481355971
+  },
+  {
+   "15": 897,
+   "16": 1272419,
+   "17": 481355971
+  }
+ ],
+ "closed_hist": [
+  {
+   "2": 625667896,
+   "3": 21742149,
+   "9": 62175,
+   "18": 1
+  },
+  {
+   "2": 625667896,
+   "3": 21742149,
+   "9": 62175,
+   "18": 1
+  }
+ ],
+ "cpu_seconds_stored_new": [
+  228100,
+  7566
+ ],
+ "level_ge9": {
+  "stored": 62176,
+  "new": 62176,
+  "distinct_stored": 60760,
+  "distinct_new": 60808,
+  "identical_as_listed": false,
+  "orbits_stored": 60171,
+  "orbits_new": 60171,
+  "identical_as_unit_orbits": true
+ },
+ "equal": true
+}

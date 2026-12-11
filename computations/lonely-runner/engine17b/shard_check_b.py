@@ -13,7 +13,8 @@ gate251/summarize.py reads it) and exits 0 only if every check passes:
   closed9 lines; the histogram adds up;
   re-check: no survivor (cascade_verify) and none open (xcascq) among the
   sampled bases closed at level 2, resp. 3, one step from level one; the
-  sample has the expected size; per-base chains agree (verify_sample_b.py).
+  sample has the expected size; cascade_verify read exactly the sampled bases ("reps N"); per-base
+  chains agree (verify_sample_b.py).  The record carries the re-check policy (L9EVERY).
 """
 import json
 import os
@@ -27,6 +28,12 @@ def kv(path, tag):
     if not line:
         raise ValueError(f"{path}: no {tag} line")
     return line[-1]
+
+
+def reps(path):
+    """the `reps N` of cascade_verify's final stderr line (None if the program did not get that far)"""
+    m = re.findall(r"^reps (\d+) ", open(path).read(), re.M)
+    return int(m[-1]) if m else None
 
 
 def xcsum(path):
@@ -58,6 +65,7 @@ def main():
     x2, xs2, xs3 = xcsum(P(f"x2_{i}.err")), xcsum(P(f"xs2_{i}.err")), xcsum(P(f"xs3_{i}.err"))
     cv2 = int(open(P(f"cv2_{i}.n")).read().split()[0])
     cv3 = int(open(P(f"cv3_{i}.n")).read().split()[0])
+    reps2, reps3 = reps(P(f"cv2_{i}.err")), reps(P(f"cv3_{i}.err"))
     vb = json.load(open(P(f"vb_{i}.json")))
     nlog = sum(1 for _ in open(P(f"log{i}.json"))) if os.path.exists(P(f"log{i}.json")) else 0
     open2 = sum(1 for l in open(P(f"open2_{i}.txt")) if l.strip())
@@ -82,12 +90,19 @@ def main():
         "no_level1_witness": x2["lvl1_witness"] == 0 and xs2["lvl1_witness"] == 0 and xs3["lvl1_witness"] == 0,
         "histogram_total": sum(hist.values()) == cfd["bases"],
         "sample_size": len(smp) == cfd["sampled"] == cfd["bases"] // int(os.environ.get("EVERY", "100")),
+        "recheck_level2_ran_on_sample": reps2 == smp.count("2"),
+        "recheck_level3_ran_on_sample": reps3 == smp.count("3"),
         "recheck_level2_empty": cv2 == 0,
         "recheck_level2_xcascq": xs2["bases"] == smp.count("2") and xs2["open"] == 0 and xs2["capped"] == 0,
         "recheck_level3_empty": cv3 == 0,
         "recheck_level3_xcascq": xs3["bases"] == smp.count("3") and xs3["open"] == 0 and xs3["capped"] == 0,
         "recheck_per_base_agree": vb.get("agree") == vb.get("n") and not vb.get("mismatch") and "error" not in vb,
     }
+    L9 = int(os.environ.get("L9EVERY", "1"))
+    # the policy of run_gate_e17b.sh: the first 100 level-9 closures of the shard, then every L9EVERY-th (0: none)
+    n9_expected = 0 if L9 == 0 else (min(nl9, 100) + (max(nl9 - 100, 0) // L9))
+    policy = {"l9every": L9, "l9_rule": "first 100, then every n-th" if L9 else "none beyond the sample",
+              "l9_closures": nl9, "l9_rechecked": n9_expected, "sample_every": int(os.environ.get("EVERY", "100"))}
     rec = {"shard": i, "seconds": secs, "nodes": int(nodes[-1]) if nodes else None,
            "minimal_covers": int(m[-1]) if m else None, "covers_by_size": {str(a): b for a, b in sorted(sizes.items())},
            "bases": cfd["bases"],
@@ -97,7 +112,7 @@ def main():
                         "level9": cfd["level9"], "gaveup": cfd["gaveup"]},
            "recheck": {"level2_batch_survivors": cv2, "level2_xcascq_open": xs2["open"], "sample_closed2": smp.count("2"),
                        "level3_batch_survivors": cv3, "level3_xcascq_open": xs3["open"], "sample_closed3": smp.count("3"),
-                       "per_base": vb.get("n", 0), "per_base_levels": vb.get("levels", {})}, "checks": checks,
+                       "per_base": vb.get("n", 0), "per_base_levels": vb.get("levels", {})}, "recheck_policy": policy, "checks": checks,
            "ok": all(checks.values())}
     json.dump(rec, open(P(f"shard_{i}.json"), "w"))
     if not rec["ok"]:

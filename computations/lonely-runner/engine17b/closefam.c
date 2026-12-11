@@ -414,7 +414,17 @@ static int level3(const uint16_t *ext) {
     if (dump2) putbase(dump2, c, v);
     return c;
 }
-static ull binom(int n, int q) { if (q < 0 || n < q) return 0; ull b = 1; for (int i = 1; i <= q; i++) b = b * (ull)(n - q + i) / (ull)i; return b; }
+/* C(n,q) exactly; the running value b_i = C(n-q+i, i) is an integer at every step, and the product b*(n-q+i) is held in
+   128 bits.  A result beyond 64 bits (e.g. r = 17 free slots at large p) is not representable: stop instead of wrapping. */
+static ull binom(int n, int q) {
+    if (q < 0 || n < q) return 0;
+    unsigned __int128 b = 1;
+    for (int i = 1; i <= q; i++) {
+        b = b * (unsigned __int128)(n - q + i) / (unsigned)i;
+        if (b >> 64) { fprintf(stderr, "closefam: binomial(%d,%d) does not fit in 64 bits\n", n, q); exit(2); }
+    }
+    return (ull)b;
+}
 /* the extras multiset number j (0-based) in lexicographic order of non-decreasing r-tuples over 1..h */
 static void unrank(ull j, uint16_t *ext) {
     int a = 1;
