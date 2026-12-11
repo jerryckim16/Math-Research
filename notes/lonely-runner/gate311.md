@@ -30,7 +30,7 @@ The base closing at level 18 is the tight orbit $(1,2,\dots,17)$ (trace $3{:}\,7
 ## 1. What differs from the earlier gates (engine17b)
 
 - **Pipeline.** `engine17b.c` (sibling-start weights; each shard has the same covers as `engine17.c`) $\to$ `closefam` (exact levels 2, 3, 9 per cover family; bases closed at those levels are counted, not all materialised) $\to$ `xcascq 3,3,2,2` on the rest. The cascade programs `xcascq.c` and `cascade_verify.c` are unchanged.
-- **Re-check policy.** `L9EVERY=1` (the default; `L9EVERY=0` was not used): every level-9 closure of `closefam` was re-run per base with `xcascq` and `cascade_verify` (all $2{,}046$ closures, $2{,}043$ distinct bases per shard, no disagreement); the 1% sample (`EVERY=100`, $9{,}430{,}152$ bases) was re-checked as before: no level-2 survivor with `cascade_verify` one step from level one, and `xcascq` with chains "2" and "3" leaves no sampled base open. **The other 99% of the level-2 and level-3 closures rest on `closefam` alone.**
+- **Re-check policy.** `L9EVERY=1` (the default; `L9EVERY=0` was not used): every level-9 closure of `closefam` was re-run per base with `xcascq` and `cascade_verify` (all $2{,}046$ closures; $2{,}043$ per-base checks, a base repeated within a shard being checked once; no disagreement); the 1% sample (`EVERY=100`, $9{,}430{,}152$ bases) was re-checked as before: no level-2 survivor with `cascade_verify` one step from level one, and `xcascq` with chains "2" and "3" leaves no sampled base open. **The other 99% of the level-2 and level-3 closures rest on `closefam` alone.**
 - **Dependencies.** In addition to those of `gate359.md`: Lemmas A, A9, B, C of `engine17b.md`.
 
 ## 2. Checks
