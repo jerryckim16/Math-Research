@@ -2,7 +2,7 @@
 
 *Best read on the [progress site](https://jerryckim16.github.io/Math-Research/notes/lonely-runner/gate349.html), where all the math is typeset. GitHub's own preview does not render the math in long files.*
 
-> **Draft, work in progress.** This page is written by a research agent and has not yet been reviewed by the coordinator. Treat its claims as unreviewed until this notice is removed.
+> **Coordinator-checked (2026-12-11).** Written by a research agent. The coordinator re-summed all 512 shard records with separate code (totals, closing-level histogram and orbit counts by size equal `summary.json`) and compared the orbit counts by size with Silver's page counts in `silver-audit-gates.md` §5.1: equal, including the 17-class count. Not refereed independently; the method is that of gate 359.
 
 Scope: a full closure of the 18-runner gate $p=349$ with the level-one generator `engine17.c`. Method, pipeline, checks and dependencies are exactly those of `gate359.md` (§1–2 there); only the differences and the figures are given here. Code: `computations/lonely-runner/engine17/run_gate_e17.sh`; results in `computations/lonely-runner/gate349/results/`.
 
