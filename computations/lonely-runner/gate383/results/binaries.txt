@@ -1,0 +1,5 @@
+all shards 0-511: built by engine17/run_gate_e17.sh (P=383, NSH=512, DEPTH=5, default engine settings, E17ENV empty)
+engine17.c sha256 2d7f6a8231565d0a3fee705483319c1fdfaad751c4eed3d788894a9c1ba7f595 (-O3 -march=native -DWFIX=3), gcc 13.3.0
+sha256 (first 16 hex) of the binaries: expand 19c73c572dfa69cf, xcascq 56d38cf505492dd4, cv 4e8a9e8496bf1805, e17_3 26a81fa536f99166
+expand and xcascq have the hashes of the 349/359/353/317 runs; e17_3 and cv (-march=native builds) differ from earlier runs, since this run was on a different host.
+run in nine resumable ranges (shards 0-39, 40-99, 100-159, 160-219, 220-279, 280-339, 340-399, 400-459, 460-511); no failed.txt was ever written
