@@ -1,0 +1,5 @@
+all shards 0-511: built by engine17b/run_gate_e17b.sh (P=311, GEN=b, NSH=512, DEPTH=5, JOBS=4, EVERY=100, default L9EVERY=1, E17ENV and CFENV empty)
+engine17b.c sha256 59809ec8e70d263ae11fb7a0b5cb54ba05f4ce525ddaa34cab5348007dc4fc90, closefam.c sha256 7eb335488758c5f7cea02fada6d21d657174718f15093bf4f8df048f032687a3 (engine17b.c built -O3 -march=native -DWFIX=3), gcc 13.3.0
+binary names in the work directory: genb_3_59809ec8e70d263a, closefam_7eb335488758c5f7, xcascq, cv
+run in four resumable ranges (shards 0-7, 8-190, 191-350, 351-511); no failed.txt was ever written
+sha256 (first 16 hex): genb 863ac55404af0683, closefam b3f9b116b0a797ae, xcascq 56d38cf505492dd4, cv 1d94f2afd8e1418d (xcascq as in the 349/359/353/317 runs)
