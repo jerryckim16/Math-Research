@@ -25,7 +25,7 @@ Run 2026-12-10 to 2026-12-12 on 4 cores, in resumable pieces (one stop, when the
 
 **Result.** Every base $b\in I(17,281,1)$ closes under the extended cascade at some level $L_b\in\{2,3,9,18\}$ (cap 36). None of these levels is divisible by $281$. By Remark L (`midprimes17.md` §1), $281$ divides $v_1\cdots v_{17}$ for every counterexample to LRC(17).
 
-The base closing at level 18 is the tight orbit $(1,2,\dots,17)$. As at $251$–$277$ and $317$, bases close at level 9: here $469{,}650$ of them, listed with their traces in `results/level_ge9_bases.jsonl.gz`. They are very unevenly spread: shard 103 alone holds about $4.7\cdot10^5$ of them (almost all) and took about $4.5$ h for the cascade plus several more hours for its per-base re-check, against under 25 minutes for every other shard.
+The base closing at level 18 is the tight orbit $(1,2,\dots,17)$. As at $251$–$277$ and $317$, bases close at level 9: here $469{,}650$ of them, listed with their traces in `results/level_ge9_bases.jsonl.gz`. They are very unevenly spread: shard 103 alone holds $467{,}184$ of them (next: shard 322 with $861$) and took $30{,}931$ s ($8.6$ h, cascade and per-base re-check), against at most $1{,}438$ s for every other shard.
 
 ## 1. Checks
 
@@ -37,7 +37,7 @@ The base closing at level 18 is the tight orbit $(1,2,\dots,17)$. As at $251$–
 
 ## 2. Cost against the estimate
 
-`engine17/gate_cost.py` put the whole gate at $59$ CPU-h (heuristic); the shard wall times sum to $31.3$ h. Two caveats: the figure is wall time per shard, not measured CPU time, and during the last hours the cores were shared with the run for $313$, which only slows shards. The estimate was therefore about twice the figure; the heavy shard 103 (the level-9 concentration above) was not what drove the total.
+`engine17/gate_cost.py` put the whole gate at $59$ CPU-h (heuristic); the shard wall times sum to $31.3$ h. Two caveats: the figure is wall time per shard, not measured CPU time, and during the last hours the cores were shared with the run for $313$, which only slows shards. The estimate was therefore about twice the figure; shard 103 is $27\%$ of the summed time.
 
 ## 3. Files
 
