@@ -1,0 +1,44 @@
+# Lonely runner: the LRC(17) gate $p=397$ (18 runners), full run with `engine17b`
+
+*Best read on the [progress site](https://jerryckim16.github.io/Math-Research/notes/lonely-runner/gate397.html), where all the math is typeset. GitHub's own preview does not render the math in long files.*
+
+> **Draft, work in progress.** This page is written by a research agent and has not yet been reviewed by the coordinator. Treat its claims as unreviewed until this notice is removed.
+
+Scope: a full closure of the 18-runner gate $p=397$ with the new pipeline `computations/lonely-runner/engine17b/run_gate_e17b.sh` (`GEN=b`, default re-check policy `L9EVERY=1`). Pipeline: `engine17b` generator (one minimal cover per unit orbit, depth-5 shards) $\to$ `closefam` (exact levels 2, 3, 9 per cover family) $\to$ `xcascq` ($3,3,2,2$) on the bases still open. Method, checks and per-shard conditions are those of `gate383.md` and `gate359.md`; this page gives the differences and the figures. Results in `computations/lonely-runner/gate397/results/`.
+
+Labels follow `README.md`. The result is a **certificate-checked computation**, given the dependencies of `gate359.md` §1 (Remark L and the extended cascade; Lemma S, which needs Allikvere's unrefereed 16-runner claim; Theorem 5 of `engine17.md`, a draft; `xcascq.c`) and, new here, the dependencies of `engine17b.md`: **Lemmas A, A9, B, C of `engine17b.md`** (the correctness of `closefam` as a replacement for the `expand | xcascq` levels 2, 3 and 9) and the warm start / weights of `engine17b.c` (§4 there). `engine17b.md` was refereed (2026-12-10) and validated by a full reproduction of gate 251; it is still marked draft.
+
+## 0. Result
+
+Run 2026-12-11 and 12 on 4 cores in resumable ranges of at most 32 shards (each about 90 minutes, inside the 2 h limit). **No shard failed. Every base closes.**
+
+| item | value |
+| --- | --- |
+| shards (depth-5 shards) | 512 of 512, every per-shard check passed |
+| minimal-cover orbits | $144{,}309{,}589$ |
+| covers by size: 15 / 16 / 17 classes | $1$ / $36{,}701$ / $144{,}272{,}887$ (none smaller) |
+| level-one bases processed (with repeats) | $151{,}559{,}386$ |
+| closing level: 2 / 3 / 9 / 18 | $151{,}368{,}460$ / $190{,}924$ / $1$ / $1$ |
+| bases not closed by 36 | **0** |
+| generator nodes | $2.038\cdot10^{11}$ |
+| time | $265{,}477$ s summed over shards $=73.7$ h (about the CPU-h; the shards took 580 to 811 s each) |
+
+**Result.** Every base $b\in I(17,397,1)$ closes under the extended cascade at some level $L_b\in\{2,3,9,18\}$ (cap 36). None of these levels is divisible by $397$. By Remark L (`midprimes17.md` §1), $397$ divides $v_1\cdots v_{17}$ for every counterexample to LRC(17).
+
+The base closing at level 18 is the tight orbit $(1,2,\dots,17)$ (trace in `results/level_ge9_bases.jsonl.gz`). The base closing at level 9 is the near-tight tuple $(1,\dots,15,17,32)$, in shard 1 (`results/level9_closefam_bases.txt`; closefam's own level-9 closure, so it is not in the `xcascq` log).
+
+## 1. Checks
+
+- **Orbit counts against a second implementation, for the 15 and 16 classes.** $1$ and $36{,}701$ equal Silver's census lists at 397 (`silver-audit-gates.md`: one 15-class orbit, 36,701 sixteen-class rows; untrusted data, a separate implementation that we never ran: agreement of counts, not a proof). **The $144{,}272{,}887$ seventeen-class orbits have no independent reference**: 397 is a census prime and Silver gave only a one-shard sample of the 17-class rows.
+- **Per-shard checks** (`shard_check_b.py`): all 512 pass. `failed.txt` was never written; `times.txt` has 512 distinct lines.
+- **Re-sum of the totals** from `shards.jsonl` with separate code (an inline script, not `summarize.py`): shards $0,\dots,511$ present, every record `ok`; per shard the closing histogram adds to the bases and the size counts add to the cover count; the totals (bases, covers, nodes, seconds, sample size, histogram, sizes) equal `summary.json`.
+- **Re-checks (policy `L9EVERY=1`).** 1% sample: $1{,}515{,}352$ bases, none of the sampled level-2 closures survived `cascade_verify` one step from level one, and `xcascq` with chains `2`, `3` closed the sampled level-2 and level-3 bases; every level-9 and level-18 closure was re-run per base with `cascade_verify` and `xcascq` (2 per-base re-runs, both agreeing with `closefam`). **The other 99% of the level-2 and level-3 closures rest on `closefam` alone** (Lemmas A, B, C of `engine17b.md`), not on `xcascq`.
+- **Not done at this gate:** no shard was regenerated in a fresh work directory; no comparison with the old pipeline (`expand | xcascq`) at this prime.
+- **Interruptions.** The container restarted twice (shards 216–247 and 440–471 were in progress); the script redoes unfinished shards from scratch (it deletes their stale files), so the 512 records come from complete runs. The source hashes were the same throughout (`source_sha256.txt`).
+- **Binaries** (`results/binaries.txt`): sources `engine17b.c` and `closefam.c` with their SHA-256; `xcascq` and `cv` have the hashes of the 383 run.
+
+## 2. Files
+
+`computations/lonely-runner/gate397/results/`: `summary.json`, `shards.jsonl`, `level_ge9_bases.jsonl.gz` (the tight base, with trace), `level9_closefam_bases.txt`, `binaries.txt`.
+
+Reproduce: `GEN=b engine17b/run_gate_e17b.sh WORKDIR 397`, then `python3 -I gate251/summarize.py WORKDIR/p397 OUT`.

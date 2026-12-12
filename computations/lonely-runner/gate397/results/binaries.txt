@@ -1,0 +1,6 @@
+all shards 0-511: built by engine17b/run_gate_e17b.sh (GEN=b, P=397, NSH=512, DEPTH=5, EVERY=100, default L9EVERY=1, E17ENV and CFENV empty)
+sources (source_sha256.txt of the work directory): engine17b.c sha256 59809ec8e70d263ae11fb7a0b5cb54ba05f4ce525ddaa34cab5348007dc4fc90, closefam.c sha256 7eb335488758c5f7cea02fada6d21d657174718f15093bf4f8df048f032687a3
+gcc 13.3.0 (Ubuntu 13.3.0-6ubuntu2~24.04.1); generator -O3 -march=native -DWFIX=4
+sha256 (first 16 hex) of the binaries: genb_4 2f7be3e7965385c9, closefam 2fcc6cbfdbc253df, xcascq 56d38cf505492dd4, cv 4e8a9e8496bf1805
+xcascq has the hash of the 383 run; cv has the hash of the 383 run (same host type)
+run in 17 resumable ranges (shards 0-3 as a timing probe, 4-27, 28-55, then 32 shards at a time, 472-491 and 492-511 at the end); the container restarted twice (during shards 216-247 and 440-471): those ranges were rerun and the unfinished shards redone from scratch by the script; no failed.txt was ever written

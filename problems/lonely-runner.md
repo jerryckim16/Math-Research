@@ -1034,6 +1034,11 @@ See `notes/lonely-runner/asymptotic17.md`.
 - **Label:** certificate-checked computation; dependencies as at $p = 359$. The orbit counts by size ($21{,}093$ with 16 classes, $101{,}201{,}126$ with 17) equal those recorded for Silver's page (a separate implementation; untrusted data). About $53.5$ CPU-h; all 512 shards pass, totals re-summed with separate code; no shard regenerated.
 - **Details:** `notes/lonely-runner/gate383.md`, `gate383/results/`.
 
+**Closed 18-runner gate: $p = 397$** (2026-12-12; agent run, not yet checked by the coordinator). Run with the new pipeline `engine17b` (`GEN=b`, `closefam` for levels 2, 3, 9, default re-check policy). All $144{,}309{,}589$ minimal-cover orbits of $I(17,397,1)$ expanded ($151{,}559{,}386$ level-one bases, with repeats); every base closes under the extended cascade, at level 2, 3, 9 (the near-tight tuple $(1,\dots,15,17,32)$) or 18 (the tight orbit). By Remark L, $397$ divides $v_1\cdots v_{17}$ for every counterexample to $\mathrm{LRC}(17)$.
+
+- **Label:** certificate-checked computation; dependencies as at $p = 359$ plus Lemmas A, A9, B, C of `engine17b.md` (refereed, still draft). The orbit counts with 15 and 16 classes ($1$ and $36{,}701$) equal Silver's page counts (untrusted data); the $144{,}272{,}887$ seventeen-class orbits have no independent reference. About $73.7$ CPU-h; all 512 shards pass, totals re-summed with separate code. The level-2 and level-3 closures outside the 1% sample rest on `closefam` alone.
+- **Details:** `notes/lonely-runner/gate397.md`, `gate397/results/`.
+
 **Structural lemmas** (`notes/lonely-runner/structure.md`):
 
 - **Lemma S (proved).** For a prime $k+2 \le p \le 2k+1$, a tuple is improper at level one iff its $\pm$ classes cover all $(p-1)/2$ classes. This gives tiny level-one sets at the smallest primes; for $k = 17$ the orbit counts are 1430, 728, 40, 8 at $p = 19, 23, 29, 31$. Allikvere has the same lemma for $k = 15$; ours was derived before we read it.
