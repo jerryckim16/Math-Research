@@ -21,7 +21,7 @@ Run 2026-12-11 and 12 on 4 cores in resumable ranges of at most 32 shards (each 
 | closing level: 2 / 3 / 9 / 18 | $151{,}368{,}460$ / $190{,}924$ / $1$ / $1$ |
 | bases not closed by 36 | **0** |
 | generator nodes | $2.038\cdot10^{11}$ |
-| time | $265{,}477$ s summed over shards $=73.7$ h (about the CPU-h; the shards took 580 to 811 s each) |
+| time | $265{,}477$ s summed over shards $=73.7$ h (about the CPU-h; the shards took 357 to 811 s each) |
 
 **Result.** Every base $b\in I(17,397,1)$ closes under the extended cascade at some level $L_b\in\{2,3,9,18\}$ (cap 36). None of these levels is divisible by $397$. By Remark L (`midprimes17.md` §1), $397$ divides $v_1\cdots v_{17}$ for every counterexample to LRC(17).
 

@@ -3,4 +3,4 @@ sources (source_sha256.txt of the work directory): engine17b.c sha256 59809ec8e7
 gcc 13.3.0 (Ubuntu 13.3.0-6ubuntu2~24.04.1); generator -O3 -march=native -DWFIX=4
 sha256 (first 16 hex) of the binaries: genb_4 2f7be3e7965385c9, closefam 2fcc6cbfdbc253df, xcascq 56d38cf505492dd4, cv 4e8a9e8496bf1805
 xcascq has the hash of the 383 run; cv has the hash of the 383 run (same host type)
-run in 17 resumable ranges (shards 0-3 as a timing probe, 4-27, 28-55, then 32 shards at a time, 472-491 and 492-511 at the end); the container restarted twice (during shards 216-247 and 440-471): those ranges were rerun and the unfinished shards redone from scratch by the script; no failed.txt was ever written
+run in 18 resumable ranges (shards 0-3 as a timing probe, 4-27, 28-55, 56-87 and then 32 shards at a time up to 440-471, then 472-491 and 492-511); the container restarted twice (during shards 216-247 and 440-471): those ranges were rerun and the unfinished shards redone from scratch by the script; no failed.txt was ever written
