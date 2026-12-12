@@ -1,0 +1,27 @@
+{
+ "nshards": 512,
+ "depth": 5,
+ "shards_ok": 512,
+ "missing_or_failed": [],
+ "totals": {
+  "bases": 40767229,
+  "minimal_covers": 39610840,
+  "nodes": 230118808892,
+  "seconds": 253381,
+  "sampled_1pct": 407411,
+  "recheck_level2_batch_survivors": 0,
+  "recheck_per_base": 131
+ },
+ "closed_hist": {
+  "2": 40752244,
+  "3": 14983,
+  "9": 1,
+  "18": 1
+ },
+ "covers_by_size": {
+  "16": 5811,
+  "17": 39605029
+ },
+ "bases_closing_at_level_ge9": 2,
+ "max_level": 18
+}

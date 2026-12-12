@@ -1,5 +1,3 @@
-MISSING $63{,}226$
-MISSING (shards 0–199, 200–399, 400–511)
 # Lonely runner: the LRC(17) gate $p=347$ (18 runners), full run with `engine17`
 
 *Best read on the [progress site](https://jerryckim16.github.io/Math-Research/notes/lonely-runner/gate347.html), where all the math is typeset. GitHub's own preview does not render the math in long files.*
