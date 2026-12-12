@@ -1,0 +1,3 @@
+Bases closing at level 9 in closefam (the xcascq stage logs only the bases it sees, level >= 9 after closefam; closefam's own level-9 closures are listed in l9_<shard>.txt.gz of the work directory, here the only non-empty one):
+shard 1: 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 17 32
+Re-run per base with xcascq and cascade_verify (chain 3,3,2,2): both agree with closefam (level 9). Also re-run: the tight base (1,...,17), level 18 (trace in level_ge9_bases.jsonl.gz).
