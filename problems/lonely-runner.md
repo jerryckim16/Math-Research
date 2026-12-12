@@ -1051,6 +1051,10 @@ See `notes/lonely-runner/asymptotic17.md`.
 - **Label:** certificate-checked computation; dependencies as at $p = 359$ plus Lemmas A, A9, B, C of `engine17b.md`. Orbit counts by size ($134$ / $796{,}747$ / $817{,}923{,}897$): the $\le16$-class count $796{,}881$ equals `engine17.md` §5. About $9.4$ CPU-h; all 512 shards pass, totals re-summed with separate code.
 - **Details:** `notes/lonely-runner/gate311.md`, `gate311/results/`.
 
+**Closed 18-runner gate: $p = 281$** (2026-12-12; draft, not reviewed). Run with `engine17.c`. Every one of the $591{,}926{,}182$ minimal-cover orbits of $I(17,281,1)$ was expanded ($673{,}527{,}522$ level-one bases, with repeats), and every base closes under the extended cascade, at level 2, 3, 9 ($469{,}650$ bases, $467{,}184$ of them in shard 103) or 18 (the tight orbit). By Remark L, $281$ divides $v_1\cdots v_{17}$ for every counterexample to $\mathrm{LRC}(17)$.
+- **Label:** certificate-checked computation; dependencies as at $p = 359$. No independent reference for the orbit counts (nothing recorded in the repo for Silver's page at 281); the least cover size 14 equals our recorded $\tau_{17}(281)$. About $31$ h of summed shard wall time against a heuristic estimate of $59$ CPU-h; all 512 shards pass, totals re-summed with separate code; no shard regenerated.
+- **Details:** `notes/lonely-runner/gate281.md`, `gate281/results/`.
+
 **Structural lemmas** (`notes/lonely-runner/structure.md`):
 
 - **Lemma S (proved).** For a prime $k+2 \le p \le 2k+1$, a tuple is improper at level one iff its $\pm$ classes cover all $(p-1)/2$ classes. This gives tiny level-one sets at the smallest primes; for $k = 17$ the orbit counts are 1430, 728, 40, 8 at $p = 19, 23, 29, 31$. Allikvere has the same lemma for $k = 15$; ours was derived before we read it.
