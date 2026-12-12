@@ -1,0 +1,4 @@
+all shards 0-511: built by engine17/run_gate_e17.sh (P=421, NSH=512, DEPTH=5, default engine settings, E17ENV empty), coordinator session, 2026-12-11/12
+engine17.c sha256 2d7f6a8231565d0a3fee705483319c1fdfaad751c4eed3d788894a9c1ba7f595 (-O3 -march=native -DWFIX=4)
+sha256 (first 16 hex) of the binaries: e17_4 1a54efe9debf23f7, expand 19c73c572dfa69cf, xcascq 56d38cf505492dd4, cv (k17struct/cascade_verify.c) 1d94f2afd8e1418d
+(one set of binaries for the whole run; built once and reused across several container restarts)
