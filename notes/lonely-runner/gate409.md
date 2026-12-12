@@ -36,7 +36,7 @@ The only base closing above level 3 is the tight orbit $(1,2,\dots,17)$, at leve
 - **Shard 233 regenerated** in a new work directory with fresh builds (same host): the record is identical in every field except wall time ($285$ s against $261$ s). This checks reproducibility, not independence of the build.
 - **Width.** At $p=409$ the residue sets take 4 machine words (`-DWFIX=4`, as in the $(14,389)$ comparison of `engine17.md` §5); the earlier gates 353–373 used 3.
 - **Binaries.** Same engine source as the earlier runs (`2d7f6a82…a7f595`); see `results/binaries.txt`.
-- **Restarts.** The container was restarted once during the 373 run, not during this one; ranges were started by hand and each finished before the next.
+- **Restarts.** No restart or failure during this run (the container had been restarted just before it started); ranges were started by hand and each finished before the next.
 
 ## 2. Not done: the full $k=17$ old-vs-new comparison at a prime $\ge383$
 
