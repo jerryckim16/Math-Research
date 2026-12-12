@@ -1037,6 +1037,10 @@ See `notes/lonely-runner/asymptotic17.md`.
 - **Label:** certificate-checked computation; dependencies as at $p = 359$. Orbit counts by size ($3{,}986$ / $23{,}529{,}408$) equal Silver's page counts (untrusted data). About $38.4$ CPU-h; all 512 shards pass, totals re-summed with separate code.
 - **Details:** `notes/lonely-runner/gate389.md`, `gate389/results/`.
 
+**Closed 18-runner gate: $p = 421$** (2026-12-12; coordinator run). Run with `engine17.c`. All $4{,}342{,}249$ minimal-cover orbits of $I(17,421,1)$ expanded ($4{,}418{,}325$ level-one bases, with repeats); every base closes at level 2, 3 or 18. By Remark L, $421$ divides $v_1\cdots v_{17}$ for every counterexample to $\mathrm{LRC}(17)$.
+- **Label:** certificate-checked computation; dependencies as at $p = 359$. Orbit counts by size ($364$ / $4{,}341{,}885$) equal Silver's page counts (untrusted data). About $83.8$ CPU-h; all 512 shards pass, totals re-summed with separate code.
+- **Details:** `notes/lonely-runner/gate421.md`, `gate421/results/`.
+
 **Closed 18-runner gate: $p = 409$** (2026-12-12; research-agent run, not yet coordinator-checked). Run with `engine17.c`. Every one of the $3{,}100{,}579$ minimal-cover orbits of $I(17,409,1)$ was expanded ($3{,}161{,}682$ level-one bases, with repeats), and every base closes under the extended cascade, at level 2, 3 or 18 (the tight orbit; no base closes at level 9). By Remark L, $409$ divides $v_1\cdots v_{17}$ for every counterexample to $\mathrm{LRC}(17)$.
 - **Label:** certificate-checked computation; dependencies as at $p = 359$. The orbit counts by size ($301$ with 16 classes, $3{,}100{,}278$ with 17) equal those recorded for Silver's page (a separate implementation; untrusted data). About $39.2$ CPU-h; all 512 shards pass, totals re-summed with separate code, shard 233 regenerated identically. The full $k=17$ old-vs-new generator comparison at a prime $\ge 383$ was not run (about $1{,}000$ CPU-h).
 - **Details:** `notes/lonely-runner/gate409.md`, `gate409/results/`.
