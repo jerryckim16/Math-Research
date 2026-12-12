@@ -1013,6 +1013,10 @@ See `notes/lonely-runner/asymptotic17.md`.
 - **Label:** certificate-checked computation; dependencies as at $p = 359$. The list of covers with at most 16 classes matches Silver's page (untrusted); the count of 17-class orbits has no independent reference. About $15.5$ CPU-h; all 512 shards pass, totals re-summed with separate code, one shard regenerated.
 - **Details:** `notes/lonely-runner/gate317.md`, `gate317/results/`.
 
+**Closed 18-runner gate: $p = 373$** (2026-12-10; research-agent run, not yet coordinator-checked). Run with `engine17.c`. Every one of the $21{,}265{,}544$ minimal-cover orbits of $I(17,373,1)$ was expanded ($21{,}844{,}594$ level-one bases, with repeats), and every base closes under the extended cascade, at level 2, 3 or 18 (the tight orbit; no base closes at level 9). By Remark L, $373$ divides $v_1\cdots v_{17}$ for every counterexample to $\mathrm{LRC}(17)$.
+- **Label:** certificate-checked computation; dependencies as at $p = 359$. The orbit counts by size ($3{,}130$ with 16 classes, $21{,}262{,}414$ with 17) equal those recorded for Silver's page (a separate implementation; untrusted data). About $17.9$ CPU-h; all 512 shards pass, totals re-summed with separate code, shard 233 regenerated identically.
+- **Details:** `notes/lonely-runner/gate373.md`, `gate373/results/`.
+
 **Closed 18-runner gate: $p = 337$** (2026-12-10; coordinator run). Run with `engine17.c`. All $135{,}989{,}778$ minimal-cover orbits of $I(17,337,1)$ expanded ($147{,}233{,}554$ level-one bases, with repeats); every base closes at level 2, 3, 9 or 18. By Remark L, $337$ divides $v_1\cdots v_{17}$ for every counterexample to $\mathrm{LRC}(17)$.
 - **Label:** certificate-checked computation; dependencies as at $p = 359$. Orbit counts with 15 and 16 classes ($4$, $66{,}988$) equal Silver's census lists (untrusted data); the 17-class count has no independent reference. About $15.8$ CPU-h; all 512 shards pass, totals re-summed with separate code.
 - **Details:** `notes/lonely-runner/gate337.md`, `gate337/results/`.
