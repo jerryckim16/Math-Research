@@ -1,0 +1,5 @@
+all shards 0-511: built by engine17/run_gate_e17.sh (P=401, NSH=512, DEPTH=5, default engine settings, E17ENV empty)
+engine17.c sha256 2d7f6a8231565d0a3fee705483319c1fdfaad751c4eed3d788894a9c1ba7f595 (-O3 -march=native -DWFIX=4), gcc 13.3.0
+sha256 (first 16 hex) of the binaries: expand 19c73c572dfa69cf, xcascq 56d38cf505492dd4, cv 4e8a9e8496bf1805, e17_4 8679a8dcc4264e50
+expand and xcascq have the hashes of the earlier runs; cv has the hash of the 383 run; e17_4 is a new build (WFIX=4, since 401 needs 4 words).
+run in resumable ranges; one range and a later one were stopped by the harness (time limit, then a container restart) and resumed from times.txt: the interrupted shards were rerun from scratch; no failed.txt was ever written
