@@ -10,7 +10,7 @@ Labels follow `README.md`. The result is a **certificate-checked computation**, 
 
 ## 0. Result
 
-Run 2026-12-13 and 14 on 4 cores in resumable ranges of at most 48 shards (about 45 minutes each). **No shard failed. Every base closes.**
+Run 2026-12-13 on 4 cores in resumable ranges of at most 48 shards (about 45 minutes each). **No shard failed. Every base closes.**
 
 | item | value |
 | --- | --- |
