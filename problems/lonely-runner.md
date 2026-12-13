@@ -1092,6 +1092,8 @@ See `notes/lonely-runner/asymptotic17.md`.
 - **Label:** certificate-checked computation; dependencies as at $p = 359$ plus Lemmas A, A9, B, C of `engine17b.md` (refereed, still draft). The orbit counts with 15 and 16 classes ($81$ and $538{,}717$) equal Silver's page counts (untrusted data); the $758{,}702{,}019$ seventeen-class orbits have no independent reference. About $15.8$ CPU-h; all 512 shards pass, totals re-summed with separate code. The level-2 and level-3 closures outside the 1% sample rest on `closefam` alone.
 - **Details:** `notes/lonely-runner/gate331.md`, `gate331/results/`.
 
+**Gate $p = 271$ (18 runners): paused, not closed** (2026-12-13; agent run, unreviewed). With `engine17b`, 261 of 512 shards are finished, no shard failed and no base is open in them, but the remaining shards are far heavier than the cost model predicted ($47.3$ CPU-h so far against an estimate of about $140$ for the whole gate; several `xcascq` calls have run for hours). No claim about $p = 271$ follows. Details: `notes/lonely-runner/gate271.md`, `gate271/partial/`.
+
 **Structural lemmas** (`notes/lonely-runner/structure.md`):
 
 - **Lemma S (proved).** For a prime $k+2 \le p \le 2k+1$, a tuple is improper at level one iff its $\pm$ classes cover all $(p-1)/2$ classes. This gives tiny level-one sets at the smallest primes; for $k = 17$ the orbit counts are 1430, 728, 40, 8 at $p = 19, 23, 29, 31$. Allikvere has the same lemma for $k = 15$; ours was derived before we read it.
