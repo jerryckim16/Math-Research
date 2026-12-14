@@ -1041,6 +1041,10 @@ See `notes/lonely-runner/asymptotic17.md`.
 - **Label:** certificate-checked computation; dependencies as at $p = 359$. Orbit counts by size ($364$ / $4{,}341{,}885$) equal Silver's page counts (untrusted data). About $83.8$ CPU-h; all 512 shards pass, totals re-summed with separate code.
 - **Details:** `notes/lonely-runner/gate421.md`, `gate421/results/`.
 
+**Closed 18-runner gate: $p = 433$** (2026-12-14; agent run, not yet checked by the coordinator). Run with `engine17b` (`GEN=b`, default re-check policy). All $40{,}727{,}725$ minimal-cover orbits of $I(17,433,1)$ expanded ($41{,}737{,}365$ level-one bases, with repeats); every base closes under the extended cascade, at level 2, 3, 9 (the near-tight tuple $(1,\dots,15,17,32)$) or 18 (the tight orbit). By Remark L, $433$ divides $v_1\cdots v_{17}$ for every counterexample to $\mathrm{LRC}(17)$.
+- **Label:** certificate-checked computation; dependencies as at $p = 397$. Orbit counts by size ($4{,}696$ / $40{,}723{,}029$) equal Silver's stated counts (untrusted data; first full count of ours at this prime). About $97.9$ CPU-h; all 512 shards pass, totals re-summed with separate code.
+- **Details:** `notes/lonely-runner/gate433.md`, `gate433/results/`.
+
 **Closed 18-runner gate: $p = 419$** (2026-12-13; agent run, not yet checked by the coordinator). Run with `engine17b` (`GEN=b`, `closefam` for levels 2, 3, 9, default re-check policy). All $7{,}135{,}793$ minimal-cover orbits of $I(17,419,1)$ expanded ($7{,}264{,}337$ level-one bases, with repeats); every base closes under the extended cascade, at level 2, 3 or 18 (the tight orbit; none at level 9). By Remark L, $419$ divides $v_1\cdots v_{17}$ for every counterexample to $\mathrm{LRC}(17)$.
 - **Label:** certificate-checked computation; dependencies as at $p = 397$. Orbit counts by size ($618$ / $7{,}135{,}175$) equal Silver's page counts (untrusted data). About $57.6$ CPU-h; all 512 shards pass, totals re-summed with separate code. Shards 0 and 3 were redone after an overlap of two runs of mine produced spurious failure records (`gate419.md` §1).
 - **Details:** `notes/lonely-runner/gate419.md`, `gate419/results/`.
