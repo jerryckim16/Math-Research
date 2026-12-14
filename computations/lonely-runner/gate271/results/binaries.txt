@@ -1,0 +1,6 @@
+all shards 0-511: built by engine17b/run_gate_e17b.sh (GEN=b, P=271, NSH=512, DEPTH=5, EVERY=100, default L9EVERY=1, E17ENV and CFENV empty)
+sources (source_sha256.txt of the work directory): engine17b.c sha256 59809ec8e70d263ae11fb7a0b5cb54ba05f4ce525ddaa34cab5348007dc4fc90, closefam.c sha256 7eb335488758c5f7cea02fada6d21d657174718f15093bf4f8df048f032687a3
+gcc 13.3.0 (Ubuntu 13.3.0-6ubuntu2~24.04.1)
+sha256 (first 16 hex) of the binaries: genb_3 863ac55404af0683, closefam b3f9b116b0a797ae, xcascq 56d38cf505492dd4, cv 1d94f2afd8e1418d (same as the 311 run)
+run in resumable ranges between 2026-12-11 18:03 and 2026-12-14 18:32 UTC; many ranges were stopped by the 2-hour background limit or by container recycling and the unfinished shards were redone from scratch on resume; a coordinator request to pause (2026-12-13) came while the detached run was still alive: it was not killed, finished the remaining shards by itself, and no new range was launched after the request; no failed.txt was ever written
+level-9 closures of closefam (not in level_ge9_bases.jsonl.gz, not committed for size): 5,707,792 with repeats, 5,431,094 distinct bases (per-shard l9_<i>.txt.gz in the work directory, merged with LC_ALL=C sort -u, one base per line, space-separated, 289,128,077 bytes); sha256 of that sorted list a33cf7cdcbb675d43a61f05bc93c5e2c7dc0e7ea736b0162c52d8eb0172d963a
