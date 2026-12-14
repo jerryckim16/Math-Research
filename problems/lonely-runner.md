@@ -1092,7 +1092,10 @@ See `notes/lonely-runner/asymptotic17.md`.
 - **Label:** certificate-checked computation; dependencies as at $p = 359$ plus Lemmas A, A9, B, C of `engine17b.md` (refereed, still draft). The orbit counts with 15 and 16 classes ($81$ and $538{,}717$) equal Silver's page counts (untrusted data); the $758{,}702{,}019$ seventeen-class orbits have no independent reference. About $15.8$ CPU-h; all 512 shards pass, totals re-summed with separate code. The level-2 and level-3 closures outside the 1% sample rest on `closefam` alone.
 - **Details:** `notes/lonely-runner/gate331.md`, `gate331/results/`.
 
-**Gate $p = 271$ (18 runners): paused, not closed** (2026-12-13; agent run, unreviewed). With `engine17b`, 261 of 512 shards are finished, no shard failed and no base is open in them, but the remaining shards are far heavier than the cost model predicted ($47.3$ CPU-h so far against an estimate of about $140$ for the whole gate; several `xcascq` calls have run for hours). No claim about $p = 271$ follows. Details: `notes/lonely-runner/gate271.md`, `gate271/partial/`.
+**Closed 18-runner gate: $p = 271$** (2026-12-14; agent run, not yet checked by the coordinator). Run with the new pipeline `engine17b` (`GEN=b`, `closefam` for levels 2, 3, 9, default re-check policy). All $10{,}266{,}726{,}069$ minimal-cover orbits of $I(17,271,1)$ expanded ($14{,}478{,}482{,}414$ level-one bases, with repeats); every base closes under the extended cascade, at level 2, 3, 9 ($5{,}707{,}792$ bases, with repeats) or 18 (the tight orbit). By Remark L, $271$ divides $v_1\cdots v_{17}$ for every counterexample to $\mathrm{LRC}(17)$.
+
+- **Label:** certificate-checked computation; dependencies as at $p = 359$ plus Lemmas A, A9, B, C of `engine17b.md` (refereed, still draft). The orbit counts were not compared with a second implementation (Silver has no list at 271); the cost was $176.8$ CPU-h against an estimate of about $140$.
+- **Details:** `notes/lonely-runner/gate271.md`, `gate271/results/`.
 
 **Structural lemmas** (`notes/lonely-runner/structure.md`):
 
