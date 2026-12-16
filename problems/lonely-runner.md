@@ -1041,6 +1041,10 @@ See `notes/lonely-runner/asymptotic17.md`.
 - **Label:** certificate-checked computation; dependencies as at $p = 359$. Orbit counts by size ($364$ / $4{,}341{,}885$) equal Silver's page counts (untrusted data). About $83.8$ CPU-h; all 512 shards pass, totals re-summed with separate code.
 - **Details:** `notes/lonely-runner/gate421.md`, `gate421/results/`.
 
+**Closed 18-runner gate: $p = 463$** (2026-12-16; agent run, draft, not reviewed by the coordinator). Run with `engine17b` (`GEN=b`, default re-check policy). All $423{,}091$ minimal-cover orbits of $I(17,463,1)$ expanded ($424{,}701$ level-one bases, with repeats); every base closes under the extended cascade, at level 2 ($424{,}696$), 3 ($4$) or 18 (the tight orbit, $1$). By Remark L, $463$ divides $v_1\cdots v_{17}$ for every counterexample to $\mathrm{LRC}(17)$.
+- **Label:** certificate-checked computation; dependencies as at $p = 449$. Orbit counts by size ($7$ / $423{,}084$) and the closing-level histogram equal Silver's stated counts (untrusted data). About $85.9$ CPU-h; all 512 shards pass every check.
+- **Details:** `notes/lonely-runner/gate463.md`, `gate463/results/`.
+
 **Closed 18-runner gate: $p = 449$** (2026-12-15; agent run, draft, not reviewed by the coordinator). Run with `engine17b` (`GEN=b`, default re-check policy). All $804{,}231$ minimal-cover orbits of $I(17,449,1)$ expanded ($816{,}273$ level-one bases, with repeats); every base closes under the extended cascade, at level 2 ($816{,}138$), 3 ($134$) or 18 (the tight orbit, $1$). By Remark L, $449$ divides $v_1\cdots v_{17}$ for every counterexample to $\mathrm{LRC}(17)$.
 - **Label:** certificate-checked computation; dependencies as at $p = 433$. Orbit counts by size ($54$ / $804{,}177$) and the closing-level histogram equal Silver's stated counts (untrusted data). About $49.7$ CPU-h; all 512 shards pass every check.
 - **Details:** `notes/lonely-runner/gate449.md`, `gate449/results/`.
