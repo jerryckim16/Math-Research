@@ -1049,6 +1049,10 @@ See `notes/lonely-runner/asymptotic17.md`.
 - **Label:** certificate-checked computation; dependencies as at $p = 449$. Orbit counts by size ($2$ / $78{,}837$) and the closing-level histogram equal Silver's stated counts (untrusted data). About $52.8$ CPU-h; all 512 shards pass every check. A container restart interrupted one range; it was resumed.
 - **Details:** `notes/lonely-runner/gate467.md`, `gate467/results/`.
 
+**Closed 18-runner gate: $p = 479$** (2026-12-18; agent run, draft, not reviewed by the coordinator). Run with `engine17b` (`GEN=b`, default re-check policy). All $175{,}279$ minimal-cover orbits of $I(17,479,1)$ expanded ($181{,}229$ level-one bases, with repeats); every base closes under the extended cascade, at level 2 ($181{,}154$), 3 ($74$) or 18 (the tight orbit, $1$). By Remark L, $479$ divides $v_1\cdots v_{17}$ for every counterexample to $\mathrm{LRC}(17)$.
+- **Label:** certificate-checked computation; dependencies as at $p = 449$. Orbit counts by size ($25$ / $175{,}254$) and the closing-level histogram equal Silver's stated counts (untrusted data). About $100.6$ CPU-h; all 512 shards pass every check. Two container restarts interrupted ranges; each was resumed.
+- **Details:** `notes/lonely-runner/gate479.md`, `gate479/results/`.
+
 **Closed 18-runner gate: $p = 449$** (2026-12-15; agent run, draft, not reviewed by the coordinator). Run with `engine17b` (`GEN=b`, default re-check policy). All $804{,}231$ minimal-cover orbits of $I(17,449,1)$ expanded ($816{,}273$ level-one bases, with repeats); every base closes under the extended cascade, at level 2 ($816{,}138$), 3 ($134$) or 18 (the tight orbit, $1$). By Remark L, $449$ divides $v_1\cdots v_{17}$ for every counterexample to $\mathrm{LRC}(17)$.
 - **Label:** certificate-checked computation; dependencies as at $p = 433$. Orbit counts by size ($54$ / $804{,}177$) and the closing-level histogram equal Silver's stated counts (untrusted data). About $49.7$ CPU-h; all 512 shards pass every check.
 - **Details:** `notes/lonely-runner/gate449.md`, `gate449/results/`.
