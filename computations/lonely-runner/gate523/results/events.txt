@@ -1,0 +1,1 @@
+2026-12-23 p523: range LO=0 HI=19 (background) stopped at the 2 h limit; shards 0-3 finished, 4-19 to be regenerated; no failed.txt.
