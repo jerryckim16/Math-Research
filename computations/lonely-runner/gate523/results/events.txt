@@ -1,1 +1,2 @@
 2026-12-23 p523: range LO=0 HI=19 (background) stopped at the 2 h limit; shards 0-3 finished, 4-19 to be regenerated; no failed.txt.
+2026-12-24 ~21:00 UTC p523: container restart killed the driver (108 shards finished, no failed.txt); driver relaunched with LO=0, resuming from times.txt; unfinished shards regenerated.
