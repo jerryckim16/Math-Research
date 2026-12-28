@@ -1,0 +1,9 @@
+all shards 0-511: built by engine17b/run_gate_e17b.sh (GEN=b, P=523, NSH=512, DEPTH=5, EVERY=100, default L9EVERY=1, E17ENV and CFENV empty)
+sources (source_sha256.txt of the work directory): engine17b.c sha256 59809ec8e70d263ae11fb7a0b5cb54ba05f4ce525ddaa34cab5348007dc4fc90, closefam.c sha256 7eb335488758c5f7cea02fada6d21d657174718f15093bf4f8df048f032687a3 (same as the 449-521 runs)
+gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0; generator -O3 -march=native -DWFIX=5
+sha256 of xcascq: 74317ce6264eca2b313afb0533fc0d1451c37958b91bf2a8d1020517e1a59038; cv: ae8abfcbe9046586a614cfd65f8e0f5472d01e99eb7eaabb84971e78a0d09600 (not the hashes of the 521 run; the compiler package there was 24.04.1)
+run history (work directory outside the repository, UTC):
+- background command, LO=0 HI=19: stopped at the harness's 2 h limit with shards 0-3 finished
+- background command, LO=4 HI=7: finished
+- detached driver (setsid nohup), LO=4 then LO=0, HI=511: five container restarts killed it (2026-12-24 ~21:00, 12-25 13:29, 12-26 23:06, 12-27 03:26, 12-27 04:17); each time relaunched, resuming from times.txt; unfinished shards regenerated from scratch
+- driver exit rc=0 on 2026-12-28 15:12; no failed.txt at any point
