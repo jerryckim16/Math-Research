@@ -1,0 +1,5 @@
+all shards 0-511: built by engine17b/run_gate_e17b.sh (GEN=b, P=593, NSH=512, DEPTH=5, EVERY=100, default L9EVERY=1, E17ENV and CFENV empty, JOBS=4)
+sources (source_sha256.txt of the work directory): engine17b.c sha256 59809ec8e70d263ae11fb7a0b5cb54ba05f4ce525ddaa34cab5348007dc4fc90, closefam.c sha256 7eb335488758c5f7cea02fada6d21d657174718f15093bf4f8df048f032687a3 (same as the 557 run)
+gcc 13.3.0 (Ubuntu 13.3.0-6ubuntu2~24.04.2); generator -O3 -march=native -DWFIX=5
+sha256 of xcascq: 74317ce6264eca2b313afb0533fc0d1451c37958b91bf2a8d1020517e1a59038; cv: ae8abfcbe9046586a614cfd65f8e0f5472d01e99eb7eaabb84971e78a0d09600 (both as in the 557 run)
+run by one detached driver over the full range; no container restart, no process killed, no failed.txt written.
