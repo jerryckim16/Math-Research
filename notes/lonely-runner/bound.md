@@ -166,7 +166,7 @@ The three cases are exhaustive: even sum; odd sum with $L\ge5$; odd sum with $L=
   - Step 4 gives $H_1(t_0)\ge1278.448>T$, with $t_0\in(2529/40000,\,63227/1000000)$.
   - One change: the constant $a>8/5$ of Step 2 fails at $n=17$ ($a(\alpha)\approx1.55$), and $a>3/2$ is used instead. It enters only Step 0 (compactness) and Step 3, where $H\ge4(3/2)^{15}=1751.5>T$.
   - The true minimum of $R_{17}$ is $\approx0.475439$ (numeric), so $951/2000$ loses only $0.002$ of target.
-- $\ln\prod v<686.602944$.
+- $\ln\prod v<686.602945$ (the value is $686.6029444\ldots$, rounded up).
 - **Forced divisor.** For $2\le d\le18$, if $d\nmid v_i$ for all $i$, then $\tau=1/d$ is a witness, because $\lVert a/d\rVert\ge1/d\ge1/18$ for $d\nmid a$ (checked for all $a$, $d$).
   - So the maximal prime powers $16, 9, 5, 7, 11, 13, 17$ each divide $\prod v$.
   - $\operatorname{lcm}(2..18)=12252240$.
